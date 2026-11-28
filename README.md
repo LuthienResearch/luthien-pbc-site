@@ -1,6 +1,6 @@
 # Luthien PBC Website
 
-Public website for [Luthien](https://github.com/LuthienResearch/luthien-proxy) — open-source AI control for coding agents.
+Public website for [Luthien](https://luthienresearch.org). What Luthien does is stated on the home page (`site/index.html`), not here.
 
 ## Quick Start
 
@@ -40,7 +40,7 @@ Append `?ref=<token>` to any `luthienresearch.org` or `luthien.cc` URL to log a 
 
 | Repo                                                              | Purpose                                                      |
 | ----------------------------------------------------------------- | ------------------------------------------------------------ |
-| [luthien-proxy](https://github.com/LuthienResearch/luthien-proxy) | Core product (Python proxy)                                  |
+| [luthien-proxy](https://github.com/LuthienResearch/luthien-proxy) | Luthien Proxy (Python), described on the Tools page          |
 | [luthien-org](https://github.com/LuthienResearch/luthien-org)     | Org docs, feedback synthesis, landing page iteration history |
 | [luthien_site](https://github.com/LuthienResearch/luthien_site)   | Jai's old Eleventy site; luthienresearch.org is now served by this repo |
 

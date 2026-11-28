@@ -8,7 +8,7 @@ Public website for Luthien (Public Benefit Corporation). Marketing landing page,
 
 ## Sibling Repos
 
-- **luthien-proxy** (`LuthienResearch/luthien-proxy`): The core product. Backend Python proxy.
+- **luthien-proxy** (`LuthienResearch/luthien-proxy`): Luthien Proxy (Python), described on the Tools page (`site/tools/`).
 - **luthien-org** (`LuthienResearch/luthien-org`): Private org docs, feedback synthesis, user interview notes. Landing page iteration history lives here.
 - **luthien_site** (`LuthienResearch/luthien_site`): Jai's old Eleventy site. This repo now serves luthienresearch.org.
 - **personal-site** (`scottwofford/personal-site`): Scott's personal site. Previous home of the landing page (landing_v8).
