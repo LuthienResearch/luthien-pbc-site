@@ -56,10 +56,23 @@ jobs:
           gh label create automated --color EDEDED --description "Opened by scheduled automation" 2>/dev/null || true
 
           if [[ -n "$existing" ]]; then
-            echo "Issue #$existing already tracks the invitation refresh"
+            # An issue left open from an earlier failure used to swallow new failures silently
+            # (issue #201 sat open from Sep 26 and hid the Nov 27 outage). A comment notifies the assignee.
+            gh issue comment "$existing" --body "$body"
           else
             gh issue create --title "$title" --assignee scottwofford --label slack-invite,automated --body "$body"
           fi
+
+      - name: Close the expiry issue once the link is healthy
+        if: steps.invite.outputs.status == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          # Without this, a resolved issue stays open and the next failure has nothing new to announce.
+          for number in $(gh issue list --state open --search 'in:title "Check the Seattle AI Safety Slack link"' --json number --jq '.[].number'); do
+            gh issue close "$number" --comment "The automated check passed on $(date -u +%Y-%m-%dT%H:%M:%SZ). Closing."
+          done
 
       - name: Fail when the invitation needs attention
         if: steps.invite.outputs.status != '0'
