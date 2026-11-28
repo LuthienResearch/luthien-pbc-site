@@ -1,6 +1,6 @@
 # Luthien PBC Website
 
-Public website for [Luthien](https://luthienresearch.org). What Luthien does is stated on the home page (`site/index.html`), not here.
+Public website for [Luthien](https://luthienresearch.org).
 
 ## Quick Start
 
@@ -18,7 +18,7 @@ No build step. No dependencies. Edit HTML, push, it's live.
 ## Structure
 
 - `site/` — Everything that gets deployed (served as root by both Cloudflare Pages and GitHub Pages)
-- `dev/` — Development tracking (objectives, notes, TODO)
+- `dev/` — Development tracking (objectives, notes)
 - `scripts/` — Developer helpers
 - `tracker-worker/` — Cloudflare Worker that logs `?ref=` clicks to Analytics Engine
 - `tracker-dashboard/` — Cloudflare Worker serving `luthien.cc/_t`, the tracking dashboard
@@ -40,7 +40,7 @@ Append `?ref=<token>` to any `luthienresearch.org` or `luthien.cc` URL to log a 
 
 | Repo                                                              | Purpose                                                      |
 | ----------------------------------------------------------------- | ------------------------------------------------------------ |
-| [luthien-proxy](https://github.com/LuthienResearch/luthien-proxy) | Luthien Proxy (Python), described on the Tools page          |
+| [luthien-proxy](https://github.com/LuthienResearch/luthien-proxy) | Luthien Proxy (Python)                                       |
 | [luthien-org](https://github.com/LuthienResearch/luthien-org)     | Org docs, feedback synthesis, landing page iteration history |
 | [luthien_site](https://github.com/LuthienResearch/luthien_site)   | Jai's old Eleventy site; luthienresearch.org is now served by this repo |
 
