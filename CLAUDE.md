@@ -4,43 +4,14 @@
 
 Public website for Luthien (Public Benefit Corporation). Marketing landing page, QA trial instructions, and future pages.
 
-**Tech stack:** Plain HTML/CSS/JS. No build system. Push to main = live: deployed to Cloudflare Pages (primary; serves luthien.cc) and GitHub Pages (fallback origin) via `.github/workflows/deploy.yml`.
+**Tech stack:** Plain HTML/CSS/JS. No build system. Deployed to Cloudflare Pages (primary; serves luthien.cc) and GitHub Pages (fallback origin) via `.github/workflows/deploy.yml`.
 
 ## Sibling Repos
 
-- **luthien-proxy** (`LuthienResearch/luthien-proxy`): The core product. Backend Python proxy.
+- **luthien-proxy** (`LuthienResearch/luthien-proxy`): Luthien Proxy (Python).
 - **luthien-org** (`LuthienResearch/luthien-org`): Private org docs, feedback synthesis, user interview notes. Landing page iteration history lives here.
 - **luthien_site** (`LuthienResearch/luthien_site`): Jai's old Eleventy site. This repo now serves luthienresearch.org.
 - **personal-site** (`scottwofford/personal-site`): Scott's personal site. Previous home of the landing page (landing_v8).
-
-## Project Structure
-
-```
-site/                        # Deployed to Cloudflare Pages + GitHub Pages (this is the root)
-├── index.html               # Main landing page
-├── about.html               # About / team page
-├── blog.html                # Blog index
-├── blog/                    # Blog posts (each in own directory)
-├── incidents.html           # Linked incidents/quotes page
-├── robots.txt               # Noindex for feedback/
-├── assets/
-│   └── images/              # All image assets (SVGs, PNGs, etc.)
-├── feedback/
-│   └── index.html           # QA trial instructions (noindexed)
-└── hackathon/
-    └── index.html           # Hackathon page
-
-dev/                         # Development tracking (not deployed)
-├── OBJECTIVE.md             # Current objective
-├── NOTES.md                 # Scratchpad
-├── TODO.md                  # DEPRECATED — task tracking is in Trello now
-└── context/
-    ├── decisions.md          # Why we chose X over Y
-    └── gotchas.md            # Non-obvious things
-
-scripts/                     # Developer helpers
-└── dev_checks.sh            # HTML validation
-```
 
 ## Development Workflow
 
@@ -59,10 +30,9 @@ Same objective workflow as luthien-proxy:
 - All pages are self-contained HTML with inline CSS/JS
 - Images live in `site/assets/images/`
 - Reference images with relative paths: `assets/images/filename.ext`
-- No build step — edit HTML directly, push, it's live
 - Test locally by opening `site/index.html` in a browser
 
-**Pitch deck (`site/pitch/`) has its own scoped CLAUDE.md** with deck-specific patterns: `data-slide-name` hash convention, `data-slide-abbr` letter-chip system, `data-stages` staged-build mechanism, `?mode=<playlist>` URL routing for deck variations (e.g. `/pitch?mode=story`), and the deep-link + cache-bust rule for iteration. See `site/pitch/CLAUDE.md`.
+**The pitch deck (`site/pitch/`) is frozen:** it is the April 2026 Demo Day deck, kept as it was.
 
 ## Adding New Pages
 
@@ -81,29 +51,6 @@ Same objective workflow as luthien-proxy:
 ## One PR = One Concern
 
 Same rule as luthien-proxy: keep PRs focused. Bug fix? Separate PR. New page? Separate PR.
-
-## Task Tracking (Trello, not TODO.md)
-
-All action items live in Trello (board: "Luthien"). The repo's `dev/TODO.md` is historical — don't add to it.
-
-Add a card via MCP:
-
-```
-mcp__trello__get_lists                # discover list IDs on the active board
-mcp__trello__add_card_to_list
-    listId: "<list id from above>"
-    name:   "[COE] Short, action-shaped title"
-    description: "Context + linked PR/COE path. Markdown OK."
-```
-
-**Routing defaults** (pick without asking):
-- Human decision that blocks something → `Top Priority`
-- Claude-automatable from a COE or PR → `This Sprint`
-- Future / Scott-triage → `uncategorized`
-
-**Gotcha:** the `labels` parameter wants label IDs, not color strings. Omit unless you already have real IDs.
-
-Full reference (board ID, all list IDs, other tools, error patterns) is in the global `~/build/CLAUDE.md` "Task Tracking: Trello Only" section.
 
 ## Writing Voice (READ THIS BEFORE YOU WRITE ANY COPY)
 

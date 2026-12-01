@@ -4,6 +4,7 @@
 
 | Version | Date | Summary |
 |---------|------|---------|
+| v12.41 | 2026-11-28 | Pitch deck (`/pitch/`): add a note that the deck was used for Seldon Lab Demo Day in April 2026 and is preserved for posterity. Repo docs trimmed: README, CLAUDE.md and the design brief no longer describe the proxy as Luthien's product; `dev/TODO.md` and the pitch deck's own CLAUDE.md are removed. |
 | v12.40 | 2026-11-16 | Blog: add "Announcing Control Tower" (Scott Wofford, Tyler Tracy, Henri Lemoine) at `/blog/announcing-control-tower/`, cross-posted from LessWrong with a link back, and list it in both blog indexes. |
 | v12.39 | 2026-11-16 | Blog: add "The Missing Product Layers in AI Safety" (Paul Davidson, Scott Wofford, Cibi Sounder) at `/blog/missing-product-layers-in-ai-safety/`, cross-posted from LessWrong with a link back, and list it in both blog indexes. |
 | v12.39 | 2026-11-18 | Remove Jai Dhyani from the home page advisors section for legal reasons. He stays credited in Scott's bio ("Built, with Jai, luthien-proxy"), in blog bylines and on the hackathon page. |
