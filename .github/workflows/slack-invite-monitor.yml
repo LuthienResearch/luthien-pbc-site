@@ -50,7 +50,7 @@ jobs:
 
           Result: \`$details\`
 
-          If the invitation is invalid, check the local renewal automation and renew the same invitation. If the deployed page is stale or unreachable, inspect the Cloudflare deployment. Run both check scripts and close this issue after the link is healthy."
+          If the invitation is invalid, check the local renewal automation and renew the same invitation. If the deployed page is stale or unreachable, inspect the Cloudflare deployment. This issue closes itself once the check passes."
 
           gh label create slack-invite --color C47B42 --description "Seattle AI Safety Slack invitation" 2>/dev/null || true
           gh label create automated --color EDEDED --description "Opened by scheduled automation" 2>/dev/null || true
@@ -60,6 +60,19 @@ jobs:
           else
             gh issue create --title "$title" --assignee scottwofford --label slack-invite,automated --body "$body"
           fi
+
+      - name: Close the expiry issue once the link is healthy
+        if: steps.invite.outputs.status == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          # Without this, a resolved issue stays open and the next failure opens no new one, so nobody
+          # is told (issue #201 sat open from Sep 26 and hid the Nov 27 outage). The label limits this
+          # to issues this workflow opened.
+          for number in $(gh issue list --state open --label slack-invite --search 'in:title "Check the Seattle AI Safety Slack link"' --json number --jq '.[].number'); do
+            gh issue close "$number" --comment "The automated check passed on $(date -u +%Y-%m-%dT%H:%M:%SZ). Closing."
+          done
 
       - name: Fail when the invitation needs attention
         if: steps.invite.outputs.status != '0'
