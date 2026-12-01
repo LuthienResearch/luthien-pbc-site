@@ -9,10 +9,7 @@ const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = path.resolve(scriptDirectory, "..");
 const pageScript = fs.readFileSync(path.join(repositoryRoot, "site/slack/slack.js"), "utf8");
 const pageHtml = fs.readFileSync(path.join(repositoryRoot, "site/slack/index.html"), "utf8");
-const liveInvite = JSON.parse(fs.readFileSync(path.join(repositoryRoot, "site/slack/invite.json"), "utf8"));
-// The clock below is pinned to 2026-08-30T00:00Z (Aug 29 in Los Angeles). Keep the live URL, but pin the
-// dates to match that clock; reading the live dates made this test fail after every real renewal.
-const currentInvite = { ...liveInvite, updatedAt: "2026-08-29", expiresAt: "2026-09-28T00:00:00Z" };
+const currentInvite = JSON.parse(fs.readFileSync(path.join(repositoryRoot, "site/slack/invite.json"), "utf8"));
 const pageScriptHash = crypto.createHash("sha256").update(pageScript).digest("hex").slice(0, 12);
 
 class FixedDate extends Date {
