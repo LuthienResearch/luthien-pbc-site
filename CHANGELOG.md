@@ -4,6 +4,7 @@
 
 | Version | Date | Summary |
 |---------|------|---------|
+| v12.42 | 2026-12-08 | Careers: the "project briefs" link goes straight to the four First Projects briefs in the 2026 Theory of Change (new `#first-projects` anchor) instead of the top of Impact Strategy, and Apply asks for links to your best pull requests or other public work, since we read work before scheduling a call. |
 | v12.41 | 2026-11-28 | Pitch deck (`/pitch/`): add a note that the deck was used for Seldon Lab Demo Day in April 2026 and is preserved for posterity. Repo docs trimmed: README, CLAUDE.md and the design brief no longer describe the proxy as Luthien's product; `dev/TODO.md` and the pitch deck's own CLAUDE.md are removed. |
 | v12.40 | 2026-11-16 | Blog: add "Announcing Control Tower" (Scott Wofford, Tyler Tracy, Henri Lemoine) at `/blog/announcing-control-tower/`, cross-posted from LessWrong with a link back, and list it in both blog indexes. |
 | v12.39 | 2026-11-16 | Blog: add "The Missing Product Layers in AI Safety" (Paul Davidson, Scott Wofford, Cibi Sounder) at `/blog/missing-product-layers-in-ai-safety/`, cross-posted from LessWrong with a link back, and list it in both blog indexes. |
