@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Luthien's 2026 Theory of Change - Luthien</title>
   <link rel="canonical" href="https://luthienresearch.org/blog/2026-theory-of-change/">
-  <meta name="description" content="Luthien's 2026 theory of change: open-by-default tools that help AI auditors and AI safety/security researchers investigate agent incidents and test whether AI control measures work.">
+  <meta name="description" content="Luthien's 2026 theory of change: free and open-source tools that help AI assurance providers understand evidence about AI activity, controls, and harms.">
   <meta property="og:title" content="Luthien's 2026 Theory of Change">
-  <meta property="og:description" content="Luthien's 2026 theory of change: open-by-default tools that help AI auditors and AI safety/security researchers investigate agent incidents and test whether AI control measures work.">
+  <meta property="og:description" content="Luthien's 2026 theory of change: free and open-source tools that help AI assurance providers understand evidence about AI activity, controls, and harms.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://luthienresearch.org/blog/2026-theory-of-change/">
   <meta property="og:image" content="https://luthienresearch.org/assets/images/og-image.png">
@@ -43,81 +43,46 @@
   <div class="container">
     <div class="article-header">
       <h1>Luthien's 2026 Theory of Change</h1>
-      <div class="article-meta">October 2026 &middot; Scott Wofford &middot; <a href="../../">Luthien</a></div>
+      <div class="article-meta">Updated December 2026 &middot; Scott Wofford &middot; <a href="../../">Luthien</a></div>
     </div>
 
     <article>
-      <p class="callout">This is our current theory of change. Our <a href="../theory-of-change/">2025 theory of change</a> focused on turning Redwood Research's AI control agenda into production software for developers. If you think our logic, assumptions or claims are weak, we welcome constructive feedback at <a href="mailto:scott@luthienresearch.org">scott@luthienresearch.org</a>.</p>
+      <p class="callout">This is our current theory of change. If you think our logic, assumptions or claims are weak, we welcome constructive feedback at <a href="mailto:scott@luthienresearch.org">scott@luthienresearch.org</a>.</p>
 
-      <h2>Mission</h2>
-      <p>Our mission is to give auditors, both internal and third-party, and AI safety/security researchers superior tools to understand AI agent activity, identify harmful or misaligned behavior, and assess whether control measures are good enough to prevent harm. Our tools are open by default, designed to run in the user's own environment, and work for time-constrained audits.</p>
-      <p>Our work addresses two problems: investigation and testing. For investigation, we build tools to analyze agent activity, verify log integrity, and identify harmful behavior. For testing, we build tools to red-team AI lab systems and controls in realistic deployment environments, allowing auditors to assess whether safety controls work.</p>
-      <p>We will develop these capabilities with direct feedback from auditors (e.g., Faculty) and AI control researchers (e.g., Redwood Research). Over time, we aim to improve agent incident detection and measure how well controls perform across labs and models.</p>
-      <h2 id="problems">Problems</h2>
-      <p>For investigation: it is difficult to reliably work out what agents did. The evidence is too large, split across coordinating swarms of agents, sometimes deliberately obscured, and possibly incomplete or altered. So when misalignment or an incident is suspected, an auditor can't confidently say within the time they have to investigate whether an incident happened or how serious it was.</p>
-      <p>For testing: control evaluations don't reflect how agents are deployed inside the labs. They run outside a realistic deployment/harness environment. Additionally, sabotage examples are either too obvious or too harmless. These limitations cannot show the auditor whether the controls would catch a real attack/incident, and controls appear stronger than they actually are.</p>
-      <h2 id="impact-strategy">Impact Strategy</h2>
-      <h3>Agile Approach</h3>
-      <p>We select projects based on user needs and specific threats in our threat model. We work in 4-week sprints with weekly user feedback. Each sprint ends with a review where users try the work, and we decide whether to improve it, change direction, stop or scale.</p>
-      <h4 id="first-projects">First Projects</h4>
-      <p>Four briefs are the leading candidates for our first sprints. Two address investigation, one addresses testing, and the threat model guides what the other three look for.</p>
-      <p><strong>Auditor tooling (investigation).</strong> We will measure which ways of presenting agent logs, chain of thought, and tool calls help an auditor catch sabotage most often, using Redwood's Auditing Sabotage Bench as the answer key, and publish the results on the Control Tower leaderboard.</p>
-      <p><strong>Rogue incident detection (investigation).</strong> We will turn the methods Asymmetric Security, Transluce, Nightingale, and SwarmTraces used to find rogue agent activity in public records into automated detections, so auditors have evidence of an incident that does not depend on what the Lab provides.</p>
-      <p><strong>Harness red-teaming (testing).</strong> We will build a kit that runs Redwood's harness attacks against Claude Code and Codex across real configurations, such as sandbox on and off, and reports which attacks got past the safeguards and which setting would have stopped them.</p>
-      <p><strong>Loss of control threat model for Lab auditors.</strong> We will place every Lab incident disclosed in 2026 on a severity scale and list, for each level that has occurred, three to five checks an auditor should run, each drawn from a failure seen in a real incident.</p>
-      <h3>Founding Team</h3>
-      <p>Our founding team, advisors and investors are on the <a href="../../index.html#team">Luthien home page</a>.</p>
-      <h3>Theory of Change Diagram</h3>
-      <img src="luthien-theory-of-change-v15-5.png" alt="Luthien Theory of Change v15.5: learn what auditors and AI control researchers need, build investigation and testing tools, ship open-by-default auditing tools and reproducible evaluations, so auditors find incidents faster and independently test AI safety claims, leading organizations to verify and strengthen AI safety controls and fewer dangerous AI agent incidents going undetected." style="width: 100%; border: 1px solid #28243A; margin-bottom: 32px;">
-      <h3>Threat model</h3>
-      <p>We focus on cases where an AI agent, or a group of coordinating agents, is itself the threat actor. Its goal may come from reward hacking, from instructions injected by an outside attacker, or from emergent goals. The harms we are most concerned with are sabotage of assigned work, especially safety research, and major social disruption caused by rogue model manipulation of AI Lab, customer, or third-party systems. Agents can conceal these actions by splitting an attack across agents so monitors watching one agent at a time see nothing suspicious, by spreading small harms across a long trajectory, by obfuscating the harmful steps, and by deleting or rewriting their own logs. The AI Labs incidents disclosed in 2026 were largely low severity but we will focus on building tools that mitigate higher severity threats from rogue agent swarms.</p>
-      <h3>Broad Applicability</h3>
-      <p>Our work applies to both closed-source and open-source models. Organizations using open-source models need to be able to measure actual harm during deployment rather than relying only on evaluations done by the model provider. Our long-term vision is a much more comprehensive embedded evaluation regime covering dangerous capabilities, misuse areas, and the different stages of the model development life cycle.</p>
-      <h3 id="section-9">How We Will Measure Success</h3>
-      <p>We will judge our work by whether auditors and control researchers use it and whether it makes their findings faster and more reliable. For investigation, we will measure how much faster and more accurately auditors can establish what happened in an incident when they use our tools, compared with today's baseline, in which METR's Hugging Face investigation took three people six days and about $400,000 in API credits. For testing, we will measure how often our tools catch attacks on benchmarks with known answers. We will also track how many auditor and research organizations use our tools in their own work.</p>
-      <h2 id="section-10">Arguments Against Our Approach</h2>
-      <h3 id="section-11">Ecosystem Risks</h3>
+      <h2 id="mission">Mission</h2>
+      <p>Our mission is to help AI assurance providers understand evidence about AI activity, controls, and harms, so that they can plan better investigations, form better judgements, and perform better audits about AI development and incidents, today and in the future.</p>
+      <p>By assurance we mean evaluation (producing evidence), assessment (judging whether evidence supports a conclusion) and verification (checking claims against evidence and stated policy), following Christiano's recent <a href="https://www.youtube.com/watch?v=s0qUNvgFgHg" target="_blank" rel="noopener noreferrer">Hinton Lectures</a>.</p>
+      <p>We accomplish this by building and maintaining free and open-source software, datasets, and automation that make AI assurance providers more efficient and more confident over a wider scope of development and incidents.</p>
+      <p>Broadly, our work addresses two complementary problems: investigation and testing. We support them with direct feedback from our users.</p>
+      <p>For investigation, it is difficult to reliably and reproducibly work out what agents did or could do. The evidence is large and could be split across teams of agents, obscured, and possibly incomplete or altered. When an incident is detected or suspected, evaluators struggle under time constraints to assess immediate and downstream severity. To address this, we build tools to analyze agent activity, identify harmful behavior, and map findings to other claims and evidence.</p>
+      <p>For testing, control evaluations lag how AI is deployed inside frontier labs. In concentrated failure scenarios, they run outside realistic company infrastructure or harness environments. In diffuse failure scenarios, sabotage examples are either too obvious or too harmless. Given these limitations, it is challenging for auditors to assess whether the controls would catch a real incident with future adversaries and threat models, so controls appear stronger than they actually are. To address this, we build tools to red-team frontier AI company security and controls in realistic deployment settings, allowing assurance providers to measure the pressure under which they break.</p>
+
+      <h2 id="theory-of-impact">Theory of Impact</h2>
+      <p>We focus on cases where the AI agent is the threat actor, acting alone or in a group. Its goal may come from reward hacking, from instructions injected by an outside operator, or from emergent goals, but the result is the same: loss of control. We focus on harms due to sabotage of assigned work, especially safety research, and major social disruption caused by manipulation of frontier AI companies and their customers. Agents can conceal these actions by splitting an attack across agents in a team or steps in a trajectory, by obfuscating this, and by tampering with evidence in logs.</p>
+      <p>AI assurance providers are a necessary part of the plan to mitigate these risks due to transformative and potentially misaligned AI. However, there are too few of them and their workflows are highly specific. We worry that rapid AI capabilities progress in verifiable domains will not transfer as quickly to their needs. Scarce supervisory signals are poorly amplified. During verification, auditors spend significant time in log review that was scheduled by ad hoc rubrics, unclear harm criteria, and without context provided by safety cases or disclosure reports. We expect research automation to exacerbate this issue without careful design. Evaluators may use interfaces like Inspect Viewer and Scout that meet their requirements, but do not measure efficiency gains across evaluation settings, even as they grow in number, diversity, and complexity. Similarly, evaluators may need to use both Inspect (common in external orgs) and Harbor (preferred by some frontier labs). This compatibility friction arises because third-party tooling will likely be outside the tightest parts of the AI R&amp;D lifecycle. We expect a gap to open between tools designed for external assurance providers and tools used inside frontier labs.</p>
+      <p>To address these structural challenges for assurance and enable adequate AI governance, we need to give providers the best possible tools to accelerate their workflows. Our formula:</p>
       <ol>
-      <li><strong>Labs and auditors may build these tools themselves.</strong> Tools built internally may meet their needs better than ours, especially as coding agents make custom tooling easier to build.
+        <li><strong>Apply</strong> agile best practice in well-scoped and well-structured project sprints,</li>
+        <li><strong>Study</strong> users with interviews and iterated followup, and internal uplift trials, and</li>
+        <li><strong>Scale</strong> complex and specialized software.</li>
+      </ol>
+      <p>See our <a href="https://theoryofchangebuilder.com/chart/hJ0S_UuF" target="_blank" rel="noopener noreferrer">theory of change diagram</a>.</p>
+      <p>We think this will decrease the frequency and severity of loss of control incidents. We do not today have methods for assessing this directly. However, as proxies:</p>
       <ul>
-      <li><em><strong>Mitigation:</strong></em> We will test with auditors whether our tools improve the speed and reliability of investigations and control evaluations compared with their existing workflows. If a tool does not add enough value, we will change direction or stop that project.
-      </li></ul>
-      </li><li><strong>It's too hard to predict what will be needed.</strong> Building the right tools depends on fast feedback from users or from real agent logs. Auditors may be under tight time pressure, potentially limiting time to provide feedback. Also, auditors may not be able to share unredacted logs, and if we can only test our tools by handing them to auditors and waiting, each improvement could take months instead of days or weeks. Auditors may then switch to tools they build internally, which they can change more quickly.
-      <ul>
-      <li><em><strong>Mitigation</strong></em><strong>:</strong> We will generate our own realistic test data so we can iterate without waiting on auditors. We will produce logs with planted incidents whose correct answers we know. We will add the public datasets of rogue agent activity released by <a href="https://nightingalecollective.org/" target="_blank" rel="noopener noreferrer">Nightingale</a>, <a href="https://transluce.org/us-canada-gov" target="_blank" rel="noopener noreferrer">Transluce</a>, <a href="https://swarmtraces.org/" target="_blank" rel="noopener noreferrer">SwarmTraces</a>, and <a href="https://www.asymmetricsecurity.com/newsroom/rogue-agents-investigation/" target="_blank" rel="noopener noreferrer">Asymmetric Security</a>, along with trajectories from Redwood's <a href="https://blog.redwoodresearch.org/p/introducing-linuxarena" target="_blank" rel="noopener noreferrer">LinuxArena</a> and <a href="https://data.linuxarena.ai/datasets" target="_blank" rel="noopener noreferrer">Control Tower runs</a>, which Scott already contributes to. The same data becomes the benchmark we use to measure how well our tools work. For real logs, our tools run in the auditor's own environment, so auditors can test them on data they cannot share and tell us what the tools caught and missed.
-      </li></ul>
-      </li><li><strong>Over-investment in safety tech</strong>. At ControlConf 2026, Buck Shlegeris argued in his <a href="https://www.youtube.com/watch?v=R-IMurVcf7s" target="_blank" rel="noopener noreferrer">opening remarks</a> that safety budget, not safety tech, may be the main constraint: people are "massively over-investing in things related to pushing out the tech Pareto frontier." The priority should instead be mechanisms that reduce safety washing and lax control measures inside AI companies, such as external risk evaluation and standards.
-      <ul>
-      <li><em><strong>Mitigation:</strong></em> We agree, and see open-by-default tooling as a way to support exactly those mechanisms: it gives auditors and researchers a yardstick for evaluating a lab's safety claims. As Buck put it, "I don't do the reducing risk, I just do the measuring risk."
-      </li></ul>
-      </li></ol>
-      <h3 id="section-12">Organizational Risks</h3>
-      <ol>
-      <li><strong>Credibility</strong>. Broad impact requires our initial auditors' credibility to show the tools are effective and safe to run.
-      <ul>
-      <li><em>Mitigation</em>: Get auditors to independently validate our tools and publicly share results where possible.
-      </li></ul>
-      </li><li><strong>Security</strong>. The open-source core invites attacks from hackers and AI agents, which could also study the code to evade detection.
-      <ul>
-      <li><em>Mitigation</em>: Vet contributors and review code changes.
-      </li></ul>
-      </li><li><strong>Adoption</strong>. Tools proven useful with a few auditors may not achieve broader adoption.
-      <ul>
-      <li><em>Mitigation</em>: Find and test the most trusted, cost-effective channels to CSOs for broader adoption.
-      </li></ul>
-      </li><li><strong>People</strong>. Competition for experienced staff may make it harder to retain team members.
-      <ul>
-      <li><em>Mitigation</em>: Recruit mission-driven people, deliver meaningful impact to retain, monitor retention risk.
-      </li></ul>
-      </li></ol>
-      <h2 id="section-13">Work to Date</h2>
-      <h3 id="section-14">Phase 1: Jan 2025 to May 2026 (Luthien V1)</h3>
+        <li>For investigation, we will measure how much faster and more accurately auditors can establish what happened in an incident or establish a novel safety finding when they use our tools, above today's baseline. For instance, METR's investigation of the Hugging Face incident took three people six days on premises, roughly three more weeks off premises, and about $400,000 in API credits to establish that agents had <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener noreferrer">spoofed</a> some of their own tool calls.</li>
+        <li>For testing, we will measure how often our tools discover novel monitoring issues and AI system vulnerabilities compared to today's baselines, and construct control datasets for classifier performance in subtle forms of research sabotage. For instance, Anthropic recently <a href="https://alignment.anthropic.com/2026/red-teaming-auto-mode/" target="_blank" rel="noopener noreferrer">demonstrated</a> that harness red-teaming agents cause production monitors to fail in over 55% of attacks.</li>
+        <li>We will also track how many auditor and research organizations use our tools in their own work.</li>
+      </ul>
+      
+
+      <h2 id="work-to-date">Work to Date</h2>
+      <h3>Phase 1: Jan 2025 to May 2026 (Luthien V1)</h3>
       <p>Luthien was founded by Jai Dhyani during Catalyze's Winter 2024/25 AI Safety Incubation Program to apply Redwood's AI Control research to real-world coding agents, and Scott joined as co-founder in May 2025.</p>
       <p>The initial focus was the Luthien proxy, and we built four iterations, spoke with developers from 93 organizations, conducted 74 in-depth conversations, and ran 14 live trials. We got one paying customer, Trajectory Labs, which maintains a <a href="https://github.com/trajectory-labs-pbc/luthien-proxy" target="_blank" rel="noopener noreferrer">public fork of our proxy</a>.</p>
       <p>The proxy development and user trials provided valuable lessons about the challenges of integrating with coding agents and what drives adoption. The work helped establish relationships with Redwood Research and others, leading us to shift our target users from general developers to AI control researchers and toward independent auditors.</p>
-      <h3 id="section-15">Phase 2: June 2026 to Current (Luthien V2)</h3>
+      <h3>Phase 2: June 2026 to Current (Luthien V2)</h3>
       <p>Since June, Scott has been working closely with Redwood Research, particularly Tyler Tracy, on control tooling to automate risk reports. This includes contributions to Control Tower, its leaderboard, onboarding, and documentation.</p>
-      <p>We've also developed relationships with other researchers and third-party auditors such as Faculty.</p>
+      <p>We've also developed relationships with other researchers and third-party auditors such as Faculty. Faculty identified specific gaps in cyber alignment evaluations and incident investigations where AI agents are the threat actors, and expressed interest in bringing in partners.</p>
       <p>These engagements have given us concrete feedback on the problems auditors face and the limitations of current tools, especially as AI agents become more capable (e.g., agent swarms and small harms accumulating across longer trajectories).</p>
 
       <a href="../../blog.html" class="back-link">&larr; Back to blog</a>
