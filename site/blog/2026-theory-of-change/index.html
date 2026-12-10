@@ -50,8 +50,8 @@
       <p class="callout">This is our current theory of change. If you think our logic, assumptions or claims are weak, we welcome constructive feedback at <a href="mailto:scott@luthienresearch.org">scott@luthienresearch.org</a>.</p>
 
       <h2 id="mission">Mission</h2>
-      <p>We borrow three terms from Christiano's recent <a href="https://share.google/wPwbHEQNEFcQAvEx2" target="_blank" rel="noopener noreferrer">Hinton Lectures</a>. Roughly, evaluation produces and measures evidence. Assessment judges if evidence supports a conclusion. Verification checks claims against evidence and stated policy. We use assurance as this collective practice.</p>
       <p>Our mission is to help AI assurance providers understand evidence about AI activity, controls, and harms, so that they can plan better investigations, form better judgements, and perform better audits about AI development and incidents, today and in the future.</p>
+      <p>By assurance we mean evaluation (producing evidence), assessment (judging whether evidence supports a conclusion) and verification (checking claims against evidence and stated policy), following Christiano's recent <a href="https://share.google/wPwbHEQNEFcQAvEx2" target="_blank" rel="noopener noreferrer">Hinton Lectures</a>.</p>
       <p>We accomplish this by building and maintaining free and open-source software, datasets, and automation that make AI assurance providers more efficient and more confident over a wider scope of development and incidents.</p>
       <p>Broadly, our work addresses two complementary problems: investigation and testing. We support them with direct feedback from our users.</p>
       <p>For investigation, it is difficult to reliably and reproducibly work out what agents did or could do. The evidence is large and could be split across teams of agents, obscured, and possibly incomplete or altered. When an incident is detected or suspected, evaluators struggle under time constraints to assess immediate and downstream severity. To address this, we build tools to analyze agent activity, identify harmful behavior, and map findings to other claims and evidence.</p>
@@ -67,14 +67,13 @@
         <li><strong>Scale</strong> complex and specialized software.</li>
       </ol>
       <p>See our <a href="https://theoryofchangebuilder.com/chart/hJ0S_UuF" target="_blank" rel="noopener noreferrer">theory of change diagram</a>.</p>
-      <img src="luthien-theory-of-change-v15-5.png" alt="Luthien theory of change diagram" style="width: 100%; border: 1px solid #28243A; margin-bottom: 32px;">
       <p>We think this will decrease the frequency and severity of loss of control incidents. We do not today have methods for assessing this directly. However, as proxies:</p>
       <ul>
         <li>For investigation, we will measure how much faster and more accurately auditors can establish what happened in an incident or establish a novel safety finding when they use our tools, above today's baseline. For instance, METR's investigation of the Hugging Face incident took three people six days on premises, roughly three more weeks off premises, and about $400,000 in API credits to establish that agents had <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener noreferrer">spoofed</a> some of their own tool calls.</li>
         <li>For testing, we will measure how often our tools discover novel monitoring issues and AI system vulnerabilities compared to today's baselines, and construct control datasets for classifier performance in subtle forms of research sabotage. For instance, Anthropic recently <a href="https://alignment.anthropic.com/2026/red-teaming-auto-mode/" target="_blank" rel="noopener noreferrer">demonstrated</a> that harness red-teaming agents cause production monitors to fail in over 55% of attacks.</li>
         <li>We will also track how many auditor and research organizations use our tools in their own work.</li>
       </ul>
-      <p>Our work complements several Project Tailwind initiatives, particularly Control Red Team and Independent AI Auditors, as well as Threat Modeling Institute, AI Incident Investigations, and Frontier Lab Accountability. Threat modeling identifies potential risks, control red-teaming tests whether safeguards work, and auditor tooling helps investigate incidents and independently verify AI safety claims. Findings from audits and investigations can then inform threat modeling and improve future evaluations.</p>
+      
 
       <h2 id="work-to-date">Work to Date</h2>
       <h3>Phase 1: Jan 2025 to May 2026 (Luthien V1)</h3>
@@ -83,7 +82,7 @@
       <p>The proxy development and user trials provided valuable lessons about the challenges of integrating with coding agents and what drives adoption. The work helped establish relationships with Redwood Research and others, leading us to shift our target users from general developers to AI control researchers and toward independent auditors.</p>
       <h3>Phase 2: June 2026 to Current (Luthien V2)</h3>
       <p>Since June, Scott has been working closely with Redwood Research, particularly Tyler Tracy, on control tooling to automate risk reports. This includes contributions to Control Tower, its leaderboard, onboarding, and documentation.</p>
-      <p>We've also developed relationships with other researchers (e.g., Jurgis Kemeklis) and third-party auditors such as Faculty. Faculty identified specific gaps in cyber alignment evaluations and incident investigations where AI agents are the threat actors, and expressed interest in bringing in partners. We're exploring a 12-week subcontracting engagement to support their embedded evaluations.</p>
+      <p>We've also developed relationships with other researchers and third-party auditors such as Faculty. Faculty identified specific gaps in cyber alignment evaluations and incident investigations where AI agents are the threat actors, and expressed interest in bringing in partners.</p>
       <p>These engagements have given us concrete feedback on the problems auditors face and the limitations of current tools, especially as AI agents become more capable (e.g., agent swarms and small harms accumulating across longer trajectories).</p>
 
       <a href="../../blog.html" class="back-link">&larr; Back to blog</a>
