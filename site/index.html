@@ -583,6 +583,9 @@
     .build-card .k.build { color: #3B9494; }
     .build-card p { font-size: 0.95rem; color: #C9C1D6; line-height: 1.65; margin-bottom: 16px; }
     .build-card p:last-child { margin-bottom: 0; }
+    .build-list { list-style: none; margin: 6px 0 0; padding: 0; }
+    .build-list li { position: relative; padding-left: 18px; font-size: 0.95rem; color: #C9C1D6; line-height: 1.75; }
+    .build-list li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 7px; height: 7px; border-radius: 50%; background: #3B9494; }
     .how-we-work { margin: 28px 0 0; font-size: 1rem; color: #C9C1D6; line-height: 1.7; max-width: 820px; }
     .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
     .tile {
@@ -747,14 +750,22 @@
           <div class="k">The problem</div>
           <p>It is difficult to reliably and reproducibly work out what agents did or could do. The evidence is large, split across teams of agents, obscured, and possibly incomplete or altered.</p>
           <div class="k build">What we build</div>
-          <p>Tools to analyze agent activity, identify harmful behavior, and map findings to other claims and evidence.</p>
+          <ul class="build-list">
+            <li>Analyze agent activity</li>
+            <li>Identify harmful behavior</li>
+            <li>Map findings to other claims and evidence</li>
+          </ul>
         </div>
         <div class="build-card">
           <h3>Testing</h3>
           <div class="k">The problem</div>
           <p>Control evaluations lag how AI is deployed inside frontier labs, and sabotage examples are either too obvious or too harmless. As a result, controls appear stronger than they actually are.</p>
           <div class="k build">What we build</div>
-          <p>Tools to red-team frontier AI lab security and controls in realistic deployment settings, so assurance providers can measure the pressure under which they break.</p>
+          <ul class="build-list">
+            <li>Red-team frontier AI lab security and controls</li>
+            <li>Test controls in realistic deployment settings</li>
+            <li>Measure the pressure under which controls break</li>
+          </ul>
         </div>
       </div>
       <p class="how-we-work">We build both with direct feedback from our users, including Redwood Research.</p>
