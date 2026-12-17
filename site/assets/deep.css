@@ -398,3 +398,13 @@ button.go { font-family: inherit; cursor: pointer; }
 
 /* Section links (/careers/#mts, #fde) land below the fixed nav, not under it */
 details[id] { scroll-margin-top: 96px; }
+
+/* Skip to content: hidden until a keyboard user tabs to it */
+.skip-link {
+  position: fixed; top: 16px; left: var(--edge); z-index: 300;
+  padding: 12px 20px; background: var(--turq); color: var(--abyss);
+  font-family: var(--display); font-weight: 500; font-size: 1rem;
+  transform: translateY(-160%); transition: transform 0.2s var(--ease);
+}
+.skip-link:focus { transform: none; outline: 2px solid var(--white); outline-offset: 3px; }
+main:focus { outline: none; }

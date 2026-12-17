@@ -43,6 +43,7 @@
 .post-side-in { position: sticky; top: 110px; padding: 40px 40px 40px 0; }
 .side-back { display: inline-block; color: var(--mist-2); font-size: 1rem; transition: color 0.2s; }
 .side-back:hover { color: var(--white); }
+.side-also { display: block; margin-top: 12px; }
 .post-toc { margin-top: 28px; display: grid; gap: 2px; }
 .post-toc a { display: grid; grid-template-columns: 32px 1fr; gap: 8px; padding: 7px 0; color: var(--mist-3); font-size: 1rem; line-height: 1.35; transition: color 0.2s; }
 .post-toc a .n { font-family: var(--mono); font-size: 0.875rem; padding-top: 2px; }
