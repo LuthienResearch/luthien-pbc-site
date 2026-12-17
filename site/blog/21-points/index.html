@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Luthien's Approach to Prosaic AI Control in 21 Points - Luthien</title>
   <link rel="canonical" href="https://luthienresearch.org/blog/21-points/">
-  <meta name="description" content="Why AI Control matters now, even without scheming AIs. 21 points on prosaic threats, classification advantages, and how production deployment builds toward stronger safety.">
+  <meta name="description" content="This post sets out in 21 points why AI control matters now, even without scheming AIs, from prosaic threats to classification advantages and production deployment.">
   <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +37,7 @@
 <div class="article-meta">March 17, 2025 · Jai Dhyani · <a href="../../">Luthien</a></div>
 </div>
     <div class="post-grid"><aside class="post-side"><div class="post-side-in"><a href="../../blog.html" class="side-back">&larr; All posts</a><nav class="post-toc" aria-label="Sections"><a href="#introduction" data-sec="introduction"><span class="n">01</span><span class="t">Introduction</span></a><a href="#the-21-points" data-sec="the-21-points"><span class="n">02</span><span class="t">The 21 Points</span></a></nav></div></aside><article class="post-body"><section class="psec" data-sec="introduction"><span class="psec-num" aria-hidden="true">01</span><h2 class="psec-h" id="introduction">Introduction</h2>
-<p>AI Control was originally developed to mitigate risks from “scheming” AIs: systems acting as highly capable adversaries optimizing for harmful outcomes. However, as of early 2025, scheming does not represent an immediate practical threat from frontier models.</p>
+<p>AI Control was originally developed to mitigate risks from "scheming" AIs: systems acting as highly capable adversaries optimizing for harmful outcomes. However, as of early 2025, scheming does not represent an immediate practical threat from frontier models.</p>
 <p>This raises an important question: <strong>why should Luthien develop and deploy practical AI Control mechanisms now?</strong></p>
 <p>The distinction matters: AI Control focuses on mitigating risks from misaligned AI rather than aligning it. Control mechanisms assume the AI is misaligned and will cause harm unless prevented. While scheming represents the most dangerous form of misalignment, negative outcomes can result from <em>any</em> form of misalignment. Therefore, control systems can significantly reduce harms across diverse deployment scenarios regardless of scheming risk.</p>
 <p>Redwood Research's January publication, <a href="https://redwoodresearch.substack.com/p/extending-control-evaluations-to" rel="noopener noreferrer" target="_blank">Extending control evaluations to non-scheming threats</a>, explored how scenarios like jailbreaking, data poisoning, alignment-faking, and low-frequency stochastic misbehavior could result in model failure modes that emerge only in production. These constitute immediate, practical threats that AI Control can address.</p></section><section class="psec" data-sec="the-21-points"><span class="psec-num" aria-hidden="true">02</span><h2 class="psec-h" id="the-21-points">The 21 Points</h2>
@@ -53,10 +53,10 @@
 <li>AI excels at classifying difficult-to-precisely-define categories.</li>
 <li>Classification generally presents an easier problem than generation.</li>
 <li>This principle may not apply to adversarial examples.</li>
-<li>Strategies exist that substantially reduce “attack surface” for adversarial examples involving AI outputs within context without significantly harming system usefulness.</li>
+<li>Strategies exist that substantially reduce "attack surface" for adversarial examples involving AI outputs within context without significantly harming system usefulness.</li>
 <li>Specific strategies, including output paraphrasing and rejection of non-conforming formats, drastically reduce adversarial attack surfaces while maintaining usefulness.</li>
 <li>AI systems paired with effective adversarial screening mechanisms can effectively classify other AI outputs as dangerous or safe.</li>
-<li>“Output” means “output in context”: identical strings may be safe or dangerous depending on receiving system states.</li>
+<li>"Output" means "output in context": identical strings may be safe or dangerous depending on receiving system states.</li>
 <li>Iterated red/blue teaming, where red teams minimize safety and blue teams maximize usefulness while maintaining safety, effectively identifies and mitigates failure modes before production, assuming production adversaries remain sub-superhuman.</li>
 <li>Contemporary AI systems can plausibly automate iterated red/blue teaming through novel strategy generation and effective testing frameworks. Success doesn't require high individual team success rates, only continuous strategy discovery preventing novel production attacks.</li>
 <li>AI Control likely addresses prosaic alignment issues effectively.</li>
