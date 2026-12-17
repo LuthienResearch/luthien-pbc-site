@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control Tower bottlenecks - Luthien</title>
+  <link rel="canonical" href="https://luthienresearch.org/bottlenecks/control-tower.html">
+  <meta name="description" content="What slows down the shared open-source software for AI control research.">
+  <meta property="og:title" content="Control Tower bottlenecks - Luthien">
+  <meta property="og:description" content="What slows down the shared open-source software for AI control research.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://luthienresearch.org/bottlenecks/control-tower.html">
+  <meta property="og:image" content="https://luthienresearch.org/assets/images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&family=Lora:wght@400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="bottlenecks.css">
+</head>
+<body>
+  <nav class="top-nav">
+    <a href="../"><img src="../assets/images/luthien-new.svg" alt="Luthien"></a>
+    <div class="nav-right">
+      <a href="../" class="nav-link">mission</a>
+      <a href="../index.html#team" class="nav-link">team</a>
+      <a href="../tools/" class="nav-link">tools</a>
+      <a href="../blog.html" class="nav-link">blog</a>
+      <a href="../careers/" class="nav-link">careers</a>
+    </div>
+  </nav>
+  <div class="page">
+  <!-- Contents: a disclosure on small screens, a sticky sidebar on desktop (script keeps it open there) -->
+  <nav class="toc" aria-label="Contents">
+    <details id="toc-details">
+      <summary>Contents</summary>
+      <div class="toc-head">Contents</div>
+      <ol>
+        <li><a href="#control-tower">The problem</a></li>
+        <li><a href="#review">Constraint 1: human review</a>
+          <ol>
+            <li><a href="#ct-numbers">How long it waits</a></li>
+            <li><a href="#ct-reviews">Why reviewers push back</a></li>
+            <li><a href="#review-loosen">What would loosen it</a></li>
+          </ol>
+        </li>
+        <li><a href="#feedback">Constraint 2: user feedback</a>
+          <ol>
+            <li><a href="#ct-feedback">Where feedback shows up</a></li>
+            <li><a href="#feedback-loosen">What would loosen it</a></li>
+          </ol>
+        </li>
+        <li><a href="#ct-loop">How the two connect</a></li>
+        <li><a href="#ct-theory">Theory of change</a></li>
+        <li><a href="#data">Data and sources</a></li>
+      </ol>
+    </details>
+  </nav>
+
+  <main>
+  <div class="section-nav">
+    <a href="../">← home</a> / <a href="./">bottlenecks</a> / <span class="section-name">control tower</span>
+  </div>
+
+  <h1>Control Tower bottlenecks</h1>
+  <p class="subtitle">What slows down the shared open-source software for AI control research.</p>
+
+  <hr>
+
+  <p class="lead">Two things slow Control Tower down: <a class="c" href="#review">human review</a>, and <a class="c" href="#feedback">how rarely users are asked what they need</a>. The team has discussed two fixes: agreeing on the design before writing the code, and asking users specific questions.</p>
+
+  <h2 id="control-tower">The problem</h2>
+  <div class="problem">
+    <p>AI control researchers, and increasingly their agents, need shared, well-maintained tooling: arenas, a leaderboard, docs and data. Almost no one else maintains it, so a small team carries it. When reviews wait and docs lag, using Control Tower is painful, new users stall, and the team often can't tell who a change will affect.</p>
+  </div>
+
+  <h2 id="review">Constraint 1: human review</h2>
+  <h3 class="con" id="ct-numbers">How long it waits</h3>
+  <div class="stats two">
+    <div class="stat"><div class="v">16 h</div><div class="l">median wait for first human review (20 h in October)</div></div>
+    <div class="stat"><div class="v">1 in 4</div><div class="l">reviewed PRs waited 57 hours or more</div></div>
+  </div>
+  <p><strong>Correction:</strong> in October this page led with "55% of merges had no human review." That overstated the queue. Nearly all of those were maintainers merging their own PRs: 194 of 203 then, and 243 of 246 in the last 30 days. Those PRs weren't waiting for anyone.</p>
+  <p>Agents also make PRs cheap to write, so there is more code than people can review.</p>
+
+  <h3 class="con" id="ct-reviews">Why reviewers push back</h3>
+  <p>In 20 of the most discussed PRs since November 1, reviewers pushed back for these reasons. A PR can have more than one.</p>
+  <ul>
+    <li><strong>The design wasn't agreed before the code was written:</strong> 14 of 20.</li>
+    <li><strong>The reviewer found a bug by running it:</strong> 10 of 20.</li>
+    <li><strong>More code, options or docs than the change needs:</strong> 8 of 20.</li>
+    <li><strong>The reviewer couldn't tell why a change was there:</strong> 5 of 20.</li>
+  </ul>
+  <p>These were the most debated PRs, so design disagreements are over-represented.</p>
+
+  <h3 class="con" id="review-loosen">What would loosen it</h3>
+  <ul>
+    <li><strong>Agree on the design first:</strong> get a decision from the reviewers before writing the code, live if possible. A note on its own can sit unread.</li>
+    <li><strong>Review out loud:</strong> a reviewer records their screen on a PR they haven't seen and says what they're thinking, so the rest of us learn to prepare PRs that are easier to review.</li>
+    <li><strong>Review capacity:</strong> more people trusted to approve changes, and automated review for simple fixes. Design changes still need a person.</li>
+  </ul>
+
+  <h3 id="ct-other">What else slows it</h3>
+  <p>Releases grow while they are being built. The team named growing scope as a main reason version 6 took longer than planned.</p>
+
+  <h2 id="feedback">Constraint 2: user feedback</h2>
+  <p>Maintainers sometimes have to run evals for a user, and some changes have broken environments built on Control Tower.</p>
+  <h3 class="con" id="ct-feedback">Where feedback shows up</h3>
+  <p>Counting GitHub issues misses most of it. Since July 1, users started 27 threads in the project's chat channel with questions, requests or bug reports, and 26 got at least one reply.</p>
+  <p>It mostly runs one way. In the same period Control Tower shipped 12 major and minor releases, and 3 were announced in that channel. We found no post asking users how they use a specific feature before changing it.</p>
+
+  <h3 class="con" id="feedback-loosen">What would loosen it</h3>
+  <ul>
+    <li><strong>Ask users:</strong> treat the chat channel as more than a mailbox that only receives mail. Post regular release notes, and ask one specific question when the answer would change what gets built or fixed.</li>
+    <li><strong>Docs:</strong> good enough that a new researcher finishes a first eval run alone, then reports what broke.</li>
+  </ul>
+
+  <details class="sub" id="ct-loop" open>
+    <summary>How the two connect</summary>
+    <div class="body">
+      <div class="diagram" role="img" aria-label="Control Tower loop: researchers use Control Tower, send feedback (constraint), maintainers review and merge (constraint), release, and the release goes back to researchers. Poor docs form a reinforcing loop.">
+        <div class="diagram-title">The loop, and where it gets stuck</div>
+        <div class="flow">
+          <div class="node">Researchers use Control Tower<small>docs, setup, run evals</small></div>
+          <div class="link"><span class="arrow"></span></div>
+          <div class="node crit"><div class="tag">⚠ constraint</div>Feedback<small>bugs and gaps reported back</small></div>
+          <div class="link"><span class="arrow"></span></div>
+          <div class="node crit"><div class="tag">⚠ constraint</div>Maintainers review and merge<small>human PR review</small></div>
+          <div class="link"><span class="arrow"></span></div>
+          <div class="node">Release<small>new version reaches users</small></div>
+        </div>
+        <div class="returns"><span>↺</span> each release goes back to researchers, and the loop repeats</div>
+        <div class="rloop">
+          <div class="r" aria-hidden="true">R</div>
+          <p>Docs stay poor → fewer new users succeed → less good feedback → maintainers guess, more support load → less time for docs and review → docs stay poor.</p>
+        </div>
+      </div>
+      <div class="legend">
+        <span><span class="sw" style="background:var(--critbg);border:2px solid var(--crit)"></span>constraint</span>
+        <span><span class="sw" style="background:none;border-radius:50%;border:2px solid #888"></span>R = reinforcing loop (each step makes the next worse)</span>
+      </div>
+      <p>Improving any one link (better docs, or protected review time) should help the others.</p>
+    </div>
+  </details>
+
+  <details class="sub" id="ct-theory">
+    <summary>Theory of change <span class="hint">(image)</span></summary>
+    <div class="body">
+      <figure class="toc-img">
+        <a href="control-tower-toc.png" title="Open full size"><img src="control-tower-toc.png" alt="Theory of change for Redwood's Control Tower and control tooling: activities, outputs, outcomes, impact" loading="lazy"></a>
+        <figcaption>Luthien's interpretation of Redwood's Control Tower and control tooling theory of change, Oct 2026. Click to enlarge.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <details class="sub" id="data">
+    <summary>Data and sources</summary>
+    <div class="body">
+      <div class="table-wrap"><table>
+        <tr><th>Stage</th><th>Measure</th><th>Sep 21 to Oct 21</th><th>Nov 17 to Dec 17</th></tr>
+        <tr><td>PR opened</td><td>PRs created</td><td>542</td><td>490</td></tr>
+        <tr><td>Human review (constraint 1)</td><td>PRs with a review from a human other than the author</td><td>207</td><td>121</td></tr>
+        <tr><td>Human review</td><td>Median hours, opened to first human review (75th percentile)</td><td>19.6 (70)</td><td>16.2 (57)</td></tr>
+        <tr><td>Merged</td><td>Merged PRs; with no human review</td><td>390; 203 (52%)</td><td>357; 246 (69%)</td></tr>
+        <tr><td>Merged</td><td>Of those with no human review, merged by their own author</td><td>194</td><td>243</td></tr>
+        <tr><td>Merged</td><td>Median hours, opened to merged</td><td>8.0</td><td>3.2</td></tr>
+        <tr><td>Feedback (constraint 2)</td><td>Issues filed by humans (github-actions excluded)</td><td>6 from 4 people</td><td>1 from 1 person</td></tr>
+        <tr><td>Trustworthy result</td><td>Outside users completing a first eval run</td><td>to measure</td><td>to measure</td></tr>
+      </table></div>
+      <p class="src">Data as of 2026-12-17, public Control Tower GitHub. Both periods were counted the same way on that date, so October differs a little from what was first published (reviews and merges kept arriving after October 21). Source: <code>gh pr list -R linuxarena/control-tower --state all --search "created:2026-11-17..2026-12-17"</code> and <code>gh issue list</code>. Reviews by bots and by the PR's own author don't count. Review that happens in chat or on a call isn't visible here.</p>
+      <p class="src">Reviewer reasons: Claude read the comments on the 19 PRs with the most human back-and-forth since November 1, plus one more, and sorted them, so the counts are approximate. Chat threads: posts by people who aren't on the Control Tower development team, from July 1 to December 17 that ask, request or report something; a reply means at least one message in the thread. Joins, announcements and event logistics don't count. Constraint 1 is several engineers' view; this data doesn't show what review slows down.</p>
+    </div>
+  </details>
+
+  <p class="foot">Working draft, Dec 17, 2026. First published Oct 21, 2026.</p>
+  </main>
+
+  <script src="bottlenecks.js"></script>
+  </div>
+  <footer class="site-foot">Luthien &middot; 2026 &middot; <a href="https://github.com/LuthienResearch">GitHub</a></footer>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Third-party evaluations of AI labs: bottlenecks - Luthien</title>
+  <link rel="canonical" href="https://luthienresearch.org/bottlenecks/third-party-evaluations.html">
+  <meta name="description" content="What slows down the outside organizations that evaluate AI labs.">
+  <meta property="og:title" content="Third-party evaluations of AI labs: bottlenecks - Luthien">
+  <meta property="og:description" content="What slows down the outside organizations that evaluate AI labs.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://luthienresearch.org/bottlenecks/third-party-evaluations.html">
+  <meta property="og:image" content="https://luthienresearch.org/assets/images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&family=Lora:wght@400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="bottlenecks.css">
+</head>
+<body>
+  <nav class="top-nav">
+    <a href="../"><img src="../assets/images/luthien-new.svg" alt="Luthien"></a>
+    <div class="nav-right">
+      <a href="../" class="nav-link">mission</a>
+      <a href="../index.html#team" class="nav-link">team</a>
+      <a href="../tools/" class="nav-link">tools</a>
+      <a href="../blog.html" class="nav-link">blog</a>
+      <a href="../careers/" class="nav-link">careers</a>
+    </div>
+  </nav>
+  <div class="page">
+  <!-- Contents: a disclosure on small screens, a sticky sidebar on desktop (script keeps it open there) -->
+  <nav class="toc" aria-label="Contents">
+    <details id="toc-details">
+      <summary>Contents</summary>
+      <div class="toc-head">Contents</div>
+      <ol>
+        <li><a href="#auditors">The problem</a></li>
+        <li><a href="#cyber-eval-talent">Cyber eval talent</a></li>
+      </ol>
+    </details>
+  </nav>
+
+  <main>
+  <div class="section-nav">
+    <a href="../">← home</a> / <a href="./">bottlenecks</a> / <span class="section-name">third-party evaluations</span>
+  </div>
+
+  <h1>Third-party evaluations of AI labs</h1>
+  <p class="subtitle">What slows down the outside organizations that evaluate AI labs.</p>
+
+  <p class="lead">The biggest limit on outside evaluation of AI labs is people: there are too few evaluators, and growing a sector takes a long time. Luthien builds free, open-source tools and methods that help evaluators investigate incidents and test controls. Better evaluations give policymakers and the public better evidence to act on.</p>
+
+  <hr>
+
+  <h2 id="auditors">The problem</h2>
+  <div class="problem">
+    <p><strong>Investigation:</strong> it is difficult to reliably and reproducibly work out what agents did. The evidence is large and could be split across swarms of agents, obscured, and possibly incomplete or altered. When an incident is suspected, evaluators struggle to assess how serious it was in the time they have, whether the agents acted on their own or someone misused them.</p>
+    <p><strong>Testing:</strong> control evaluations don't reflect how agents are deployed inside the labs. They run outside a realistic deployment/harness environment. Additionally, sabotage examples are either too obvious or too harmless. So it is hard for evaluators to assess whether the controls would catch a real incident, and controls appear stronger than they actually are.</p>
+  </div>
+  <p class="src">Adapted from Luthien's mission.</p>
+
+  <details class="sub" id="cyber-eval-talent" open>
+    <summary><span id="talent"></span>Who can build the tools: cyber eval talent</summary>
+    <div class="body">
+      <div class="diagram" role="img" aria-label="Stock and flow: capable security engineers flow into a stock of people interested with no scoped role, some leak away. The scoped-roles valve moves them to contributing. The senior maintainer review valve turns their work into working software.">
+        <div class="diagram-title">How security engineers become working software</div>
+        <div class="flow">
+          <div class="node cloud">Capable security engineers</div>
+          <div class="link"><span class="lbl">inflow</span><span class="arrow"></span></div>
+          <div class="node stock">Interested, no scoped role<div class="leak">↓ leaks away to other work</div></div>
+          <div class="link wide"><span class="lbl c">⚠ valve: scoped roles</span><span class="arrow"></span></div>
+          <div class="node stock">Contributing</div>
+          <div class="link wide"><span class="lbl c">⚠ valve: senior maintainer review</span><span class="arrow"></span></div>
+          <div class="node out">Working software</div>
+        </div>
+        <div class="returns">The second valve is the same human-review constraint as <a href="control-tower.html#review">Control Tower</a>.</div>
+      </div>
+      <div class="legend">
+        <span><span class="sw" style="border:2px solid #888"></span>stock (people waiting or working)</span>
+        <span><span class="sw" style="border:1px dashed #888"></span>outside the system</span>
+        <span style="color:var(--crit)">⚠ valve that limits the flow</span>
+      </div>
+    </div>
+  </details>
+
+
+
+  <p class="foot">Working draft, Oct 21, 2026. Moved to its own page Dec 17, 2026.</p>
+  </main>
+
+  <script src="bottlenecks.js"></script>
+  </div>
+  <footer class="site-foot">Luthien &middot; 2026 &middot; <a href="https://github.com/LuthienResearch">GitHub</a></footer>
+</body>
+</html>
