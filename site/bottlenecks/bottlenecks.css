@@ -159,3 +159,8 @@ a.c { color: var(--crit); }
 .card p { margin: 0 0 0.5rem; color: #C9C1D6; }
 .card .go { color: var(--flow); font-size: 0.95rem; margin: 0; }
 h3.con { margin: 1.5rem 0 0.4rem; color: #EDE5D8; }
+
+/* Vibe-coded notice: same shape as the careers eligibility note, placed right under the page title. */
+.vibe-note { display: flex; gap: 0.6rem; align-items: flex-start; margin: 0 0 1.25rem; padding: 0.7rem 0.9rem; background: #201C2A; border: 1px solid #28243A; border-left: 2px solid #C47B42; border-radius: 3px; color: #C9C1D6; font-size: 0.9rem; line-height: 1.5; }
+.vibe-note svg { flex: 0 0 20px; margin-top: 0.1rem; color: #C47B42; }
+.vibe-note strong { color: #EDE5D8; font-family: 'JetBrains Mono', monospace; font-weight: 600; }
