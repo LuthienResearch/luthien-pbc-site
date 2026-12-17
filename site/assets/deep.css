@@ -111,21 +111,6 @@ a { color: inherit; text-decoration: none; }
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 60%, transparent 100%);
           mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 60%, transparent 100%);
 }
-.seal {
-  position: absolute; left: 70%; top: min(25vw, 74%); width: 40px; height: 40px;
-  transform: translate(-50%, -50%);
-  animation: settle 0.9s var(--ease) 2.2s both;
-}
-.seal img { width: 100%; height: 100%; }
-.seal::before, .seal::after {
-  content: ''; position: absolute; left: 50%; top: 50%; width: 40px; height: 40px;
-  border: 1px solid rgba(23, 247, 201, 0.55); border-radius: 50%;
-  transform: translate(-50%, -50%) scale(1); opacity: 0;
-  animation: ping 3.6s ease-out 3s infinite;
-}
-.seal::after { animation-delay: 4.8s; }
-@keyframes settle { from { opacity: 0; transform: translate(-50%, -50%) scale(1.6); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
-@keyframes ping { 0% { opacity: 0.8; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(4.2); } }
 
 .hero-text { padding-top: clamp(140px, 19vh, 190px); }
 .hero-sub { font-family: var(--serif); font-weight: 300; font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.35; color: var(--mist); max-width: 26em; margin-top: 28px; }
@@ -142,7 +127,6 @@ h1 {
   font-size: clamp(3.25rem, 8.2vw, 7.5rem); line-height: 0.98; letter-spacing: -0.035em;
 }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-.hero-foot { padding-bottom: 48px; }
 .working-with { max-width: 760px; color: var(--mist); line-height: 2; }
 .caption { color: var(--mist-2); font-size: 1rem; white-space: nowrap; }
 .working-with .org { display: inline-flex; vertical-align: middle; margin: 0 4px; }
@@ -311,8 +295,7 @@ footer { position: relative; margin-top: 0; }
   }
   .nav-right.open .nav-link { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 1.1875rem; }
   .hero-ground { height: 55%; }
-  .seal { left: 72%; top: 40%; width: 30px; height: 30px; }
-  .build { grid-template-columns: 1fr; gap: 72px; }
+    .build { grid-template-columns: 1fr; gap: 72px; }
   .team { grid-template-columns: 1fr 1fr; }
   .people { grid-template-columns: 1fr 1fr; gap: 40px 20px; }
   .angels { grid-template-columns: 1fr; }
