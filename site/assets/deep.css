@@ -80,7 +80,7 @@ a { color: inherit; text-decoration: none; }
 .top-nav.scrolled .nav-blur { opacity: 1; }
 .top-nav.scrolled { height: 68px; }
 .nav-logo { justify-self: start; display: flex; }
-.nav-logo img { height: 32px; width: auto; transition: opacity 0.2s; }
+.nav-logo img { height: 38px; width: auto; transition: opacity 0.2s; }
 .nav-logo:hover img { opacity: 0.85; }
 .nav-right { display: flex; gap: 44px; justify-self: center; }
 .nav-link { font-size: 1.0625rem; color: rgba(217, 226, 232, 0.82); transition: color 0.2s; position: relative; }
@@ -272,7 +272,7 @@ footer { position: relative; margin-top: 0; }
 .floor { width: 100%; height: clamp(120px, 18vw, 260px); object-fit: cover; object-position: 50% 30%; opacity: 0.9;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%); mask-image: linear-gradient(to bottom, transparent, #000 45%); }
 .foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; padding-block: 40px 56px; }
-.foot img { height: 30px; width: auto; }
+.foot img { height: 36px; width: auto; }
 .foot .tag { margin-top: 14px; color: var(--mist-2); font-size: 1rem; }
 .foot .tag:hover { color: var(--white); }
 .foot-right { display: flex; gap: 28px; align-items: baseline; color: var(--mist-2); font-size: 1rem; }
@@ -301,7 +301,7 @@ footer { position: relative; margin-top: 0; }
 @media (max-width: 680px) {
   body { font-size: 1.125rem; }
   .top-nav { height: 64px; grid-template-columns: 1fr auto; }
-  .nav-logo img { height: 26px; }
+  .nav-logo img { height: 30px; }
   .nav-link::after { display: none; }
   .nav-hamburger { display: flex; }
   .nav-right { display: none; }
