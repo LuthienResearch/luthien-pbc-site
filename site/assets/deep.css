@@ -395,3 +395,6 @@ button.go { font-family: inherit; cursor: pointer; }
 .quote-meta .where { display: inline-flex; align-items: center; gap: 7px; color: var(--mist); font-weight: 600; }
 .quote-meta .where svg { width: 17px; height: 17px; display: block; flex: none; }
 .quote-meta .where-web { font-weight: 500; }
+
+/* Section links (/careers/#mts, #fde) land below the fixed nav, not under it */
+details[id] { scroll-margin-top: 96px; }
