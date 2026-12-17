@@ -8,33 +8,36 @@
   <!-- Cloudflare Pages serves this with a 404 status for any unknown path. Without it, unknown
        paths (including old luthienresearch.org URLs) returned the home page with a 200. Paths are
        absolute because this page is served at whatever URL was requested. -->
-  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <meta name="theme-color" content="#050B14">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/deep/seal.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&family=Lora:wght@400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300;400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Atkinson+Hyperlegible+Next:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/deep.css">
   <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: #141216; color: #EDE5D8; font-family: 'Lora', Georgia, serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
-    main { max-width: 520px; text-align: center; }
-    .code { font-family: 'JetBrains Mono', monospace; color: #C47B42; font-size: 0.9rem; letter-spacing: 0.06em; margin: 28px 0 10px; }
-    h1 { font-family: 'Raleway', sans-serif; font-size: clamp(1.8rem, 5vw, 2.4rem); margin-bottom: 12px; }
-    p { color: #C9C1D6; line-height: 1.6; margin-bottom: 24px; }
-    nav { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    nav a { color: #EDE5D8; border: 1px solid #28243A; border-radius: 4px; padding: 8px 16px; font-family: 'Raleway', sans-serif; font-weight: 600; font-size: 0.9rem; text-decoration: none; }
-    nav a:hover { border-color: #3B9494; }
+    body { min-height: 100svh; display: flex; flex-direction: column; }
+    .nf { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: 120px 64px; }
+    .nf .k { color: var(--mist-2); font-size: 1.0625rem; }
+    .nf h1 { margin-top: 12px; font-size: clamp(2.75rem, 6vw, 5rem); line-height: 1.05; }
+    .nf p { margin-top: 20px; font-family: var(--serif); font-size: clamp(1.375rem, 2vw, 1.75rem); color: var(--mist); max-width: 30em; }
+    .nf .actions { margin-top: 40px; }
+    .nf-logo { position: absolute; top: 28px; left: var(--edge); }
+    .nf-logo img { height: 32px; width: auto; }
+    .nf-floor { width: 100%; height: auto; display: block; opacity: 0.9; }
   </style>
 </head>
 <body>
-  <main>
-    <a href="/"><img src="/assets/images/luthien-new.svg" alt="Luthien" style="height: 40px; width: auto;"></a>
-    <div class="code">404</div>
+  <a class="nf-logo" href="/" aria-label="Luthien home"><img src="/assets/images/deep/luthien-lockup.svg" alt="Luthien"></a>
+  <main class="wrap nf">
+    <div class="k">404</div>
     <h1>We couldn't find that page.</h1>
     <p>It may have moved when we reorganized the site.</p>
-    <nav>
-      <a href="/">Mission and team</a>
-      <a href="/tools/">Tools</a>
-      <a href="/blog.html">Blog</a>
-    </nav>
+    <div class="actions">
+      <a class="go primary" href="/">Mission and team</a>
+      <a class="go" href="/tools/">Tools</a>
+      <a class="go" href="/blog.html">Blog</a>
+    </div>
   </main>
+  <img class="nf-floor" src="/assets/images/deep/floor.webp" alt="" width="2000" height="433">
 </body>
 </html>
