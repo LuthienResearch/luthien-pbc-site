@@ -164,3 +164,37 @@ h3.con { margin: 1.5rem 0 0.4rem; color: #EDE5D8; }
 .vibe-note { display: flex; gap: 0.6rem; align-items: flex-start; margin: 0 0 1.25rem; padding: 0.7rem 0.9rem; background: #201C2A; border: 1px solid #28243A; border-left: 2px solid #C47B42; border-radius: 3px; color: #C9C1D6; font-size: 0.9rem; line-height: 1.5; }
 .vibe-note svg { flex: 0 0 20px; margin-top: 0.1rem; color: #C47B42; }
 .vibe-note strong { color: #EDE5D8; font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+
+/* ---- Diagram fixes for the Luthien fonts ----
+   Lora and JetBrains Mono are wider than the fonts these diagrams were drawn with, so:
+   boxes never shrink below their longest word, labels use the narrower Raleway and may wrap,
+   and the row stacks vertically as soon as it would get cramped (below 1100px, not 760px). */
+.node { min-width: min-content; font-family: 'Raleway', sans-serif; font-size: 0.9rem; padding: 0.7rem 0.75rem; }
+.node small, .leak { font-family: 'Lora', Georgia, serif; }
+.link { flex: 0 0 2.5rem; }
+.link.wide { flex: 0 1 8rem; min-width: 5.5rem; padding: 0 0.5rem; }
+.link .lbl, .node .tag { font-family: 'Raleway', sans-serif; font-size: 0.78rem; letter-spacing: 0.01em; }
+.link .lbl { overflow-wrap: break-word; }
+.diagram { padding: 1.25rem 1.1rem 1.1rem; }
+.diagram-title { margin-bottom: 0.9rem; }
+.legend { margin-top: 0.6rem; }
+
+@media (max-width: 1100px) {
+  .flow { flex-direction: column; }
+  .node { flex: none; min-width: 0; }
+  .link, .link.wide { flex: none; min-width: 0; flex-direction: row; justify-content: flex-start; align-items: center; gap: 0.6rem; padding: 0.45rem 0 0.45rem 1rem; }
+  .link .arrow::before { content: "\2193"; }
+  .link .lbl { text-align: left; margin: 0; order: 2; }
+}
+
+/* Phones: tighter page padding, stacked stats, tables scroll inside their own box. */
+@media (max-width: 640px) {
+  html { font-size: 16px; }
+  .page { padding: 1.25rem 1rem 2.5rem; }
+  h1 { font-size: 1.6rem; }
+  .top-nav { padding: 0.6rem 1rem; }
+  .top-nav img { height: 32px; }
+  .top-nav .nav-right { gap: 0.2rem 0.9rem; }
+  .vibe-note { font-size: 0.85rem; }
+  th, td { padding: 0.4rem 0.45rem; }
+}
