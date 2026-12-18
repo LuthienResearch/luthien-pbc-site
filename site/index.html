@@ -28,10 +28,14 @@
   <style>
     /* EVENTS: two Luma registration cards side by side, stacked on narrow screens.
        Each card is tall enough to show the date, time and register button.
+       Under the meetup card is the speaker row: photo, name and talk title.
        These styles live here, not in assets/, so this change does not rebuild the frozen pitch deck PDF. */
     .events { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 40px; }
     .event { display: flex; flex-direction: column; }
-    .event p { color: var(--mist); max-width: 34em; margin-bottom: 24px; flex: 1; }
+    .speaker { display: flex; align-items: center; gap: 18px; margin-top: 24px; }
+    .speaker img { width: 72px; height: 72px; object-fit: cover; filter: grayscale(1) contrast(1.05) brightness(0.92); }
+    .speaker .name { font-weight: 600; color: var(--white); }
+    .speaker .talk { color: var(--mist); }
     .event iframe { display: block; width: 100%; max-width: 600px; border: 1px solid var(--line); }
     @media (max-width: 900px) { .events { grid-template-columns: 1fr; } }
   </style>
@@ -283,17 +287,19 @@
       </div>
     </section>
 
-    <!-- EVENTS: each event has its own line of text and its own Luma registration card. -->
+    <!-- EVENTS: one Luma registration card per event; the meetup card has the speaker row under it. -->
     <section class="block rule" id="events">
       <div class="wrap">
         <h2 class="reveal">Events</h2>
         <div class="events reveal">
           <div class="event">
-            <p><a class="link" href="https://luma.com/claude-6tdu" target="_blank" rel="noopener noreferrer">Seattle AI Safety/Alignment Claude Meetup: Invited Research Talks</a> is on Friday, December 18 at 6pm at Thinkspace Seattle. Scott Wofford is one of the speakers.</p>
             <iframe src="https://luma.com/embed/event/evt-D7yzPpADVi1BveI/simple" title="Seattle AI Safety/Alignment Claude Meetup: register on Luma" width="600" height="780" allow="fullscreen; payment" loading="lazy"></iframe>
+            <div class="speaker">
+              <img src="assets/images/team/scott-wofford.jpg" alt="" width="72" height="72" loading="lazy">
+              <div><div class="name">Scott Wofford</div><div class="talk">"Lessons building applied AI control"</div></div>
+            </div>
           </div>
           <div class="event">
-            <p><a class="link" href="https://luma.com/ry3azi9q" target="_blank" rel="noopener noreferrer">Celebrate new AI Safety Co-working space</a> is on Wednesday, January 20, 2027 at 12:30pm.</p>
             <iframe src="https://luma.com/embed/event/evt-Ppv5miW5LJBWhZE/simple" title="Celebrate new AI Safety Co-working space: register on Luma" width="600" height="780" allow="fullscreen; payment" loading="lazy"></iframe>
           </div>
         </div>
