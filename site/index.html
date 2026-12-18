@@ -42,6 +42,8 @@
     .event { display: flex; flex-direction: column; }
     .speaker { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; }
     .speaker img { width: 96px; height: 96px; object-fit: cover; filter: grayscale(1) contrast(1.05) brightness(0.92); }
+    /* A small version of the Slack growth chart, in a box the same size as the speaker photo. */
+    .spark { display: block; width: 96px; height: 96px; flex: none; background: var(--abyss-2); border: 1px solid var(--line); }
     .speaker .k { color: var(--mist-2); font-size: 1rem; }
     .speaker .name { font-family: var(--display); font-size: 1.625rem; color: var(--white); line-height: 1.15; margin-top: 2px; }
     .speaker .talk { color: var(--mist); margin-top: 4px; }
@@ -297,7 +299,7 @@
       </div>
     </section>
 
-    <!-- EVENTS: one Luma registration card per event; the meetup card has the speaker row above it. -->
+    <!-- EVENTS: one Luma registration card per event; the meetup card has the speaker row above it, and the co-working card has a link to the Slack growth chart. -->
     <section class="block rule" id="events">
       <div class="wrap">
         <h2 class="reveal">Events</h2>
@@ -310,6 +312,10 @@
             <iframe src="https://luma.com/embed/event/evt-D7yzPpADVi1BveI/simple" title="Seattle AI Safety/Alignment Claude Meetup: register on Luma" width="600" height="780" allow="fullscreen; payment" loading="lazy"></iframe>
           </div>
           <div class="event">
+            <div class="speaker">
+              <a class="spark" href="slack/growth/" aria-label="Seattle AI Safety Slack members over time"><svg viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Line chart: Seattle AI Safety Slack members, flat through August 2026, then rising to 126 by December 17, 2026"><path d="M10 86 L10 84.8 L10.2 84.8 L10.2 84.2 L12.4 84.2 L12.4 83.6 L19.3 83.6 L19.3 83 L36.7 83 L36.7 82.4 L52.3 82.4 L52.3 81.8 L52.5 81.8 L52.5 81.2 L52.9 81.2 L52.9 80.6 L55.9 80.6 L55.9 79.4 L73.7 79.4 L73.7 78.8 L73.8 78.8 L73.8 78.2 L74 78.2 L74 77.6 L74.4 77.6 L74.4 77 L74.5 77 L74.5 76.3 L74.6 76.3 L74.6 75.7 L74.7 75.7 L74.7 75.1 L75.1 75.1 L75.1 73.3 L75.3 73.3 L75.3 70.9 L75.4 70.9 L75.4 69.1 L76 69.1 L76 68.5 L76.1 68.5 L76.1 67.3 L76.3 67.3 L76.3 65.5 L76.6 65.5 L76.6 64.9 L76.9 64.9 L76.9 63.7 L77.3 63.7 L77.3 63.1 L77.6 63.1 L77.6 62.5 L77.7 62.5 L77.7 61.9 L78 61.9 L78 60.1 L78.1 60.1 L78.1 58.9 L78.2 58.9 L78.2 58.3 L78.3 58.3 L78.3 57 L78.5 57 L78.5 54 L78.6 54 L78.6 53.4 L79 53.4 L79 52.8 L79.1 52.8 L79.1 52.2 L79.3 52.2 L79.3 51 L79.4 51 L79.4 48 L79.6 48 L79.6 45 L79.7 45 L79.7 43.8 L79.8 43.8 L79.8 43.2 L80 43.2 L80 42 L80.3 42 L80.3 37.7 L80.4 37.7 L80.4 34.1 L80.8 34.1 L80.8 32.9 L80.9 32.9 L80.9 32.3 L81.1 32.3 L81.1 31.7 L81.2 31.7 L81.2 31.1 L81.3 31.1 L81.3 30.5 L81.6 30.5 L81.6 29.9 L81.7 29.9 L81.7 29.3 L82 29.3 L82 28.7 L82.2 28.7 L82.2 28.1 L82.3 28.1 L82.3 26.9 L82.6 26.9 L82.6 26.3 L82.9 26.3 L82.9 25.7 L83 25.7 L83 25.1 L83.2 25.1 L83.2 24.5 L83.5 24.5 L83.5 23.9 L83.6 23.9 L83.6 22.7 L83.9 22.7 L83.9 21.5 L84.2 21.5 L84.2 19.7 L84.3 19.7 L84.3 18.4 L84.4 18.4 L84.4 17.8 L84.5 17.8 L84.5 17.2 L85 17.2 L85 16 L85.1 16 L85.1 14.2 L85.3 14.2 L85.3 13 L85.4 13 L85.4 12.4 L85.7 12.4 L85.7 11.2 L85.8 11.2 L85.8 10.6 L86 10.6 L86 10 L86 86 L10 86 Z" fill="rgba(23,247,201,0.14)"/><path d="M10 86 L10 84.8 L10.2 84.8 L10.2 84.2 L12.4 84.2 L12.4 83.6 L19.3 83.6 L19.3 83 L36.7 83 L36.7 82.4 L52.3 82.4 L52.3 81.8 L52.5 81.8 L52.5 81.2 L52.9 81.2 L52.9 80.6 L55.9 80.6 L55.9 79.4 L73.7 79.4 L73.7 78.8 L73.8 78.8 L73.8 78.2 L74 78.2 L74 77.6 L74.4 77.6 L74.4 77 L74.5 77 L74.5 76.3 L74.6 76.3 L74.6 75.7 L74.7 75.7 L74.7 75.1 L75.1 75.1 L75.1 73.3 L75.3 73.3 L75.3 70.9 L75.4 70.9 L75.4 69.1 L76 69.1 L76 68.5 L76.1 68.5 L76.1 67.3 L76.3 67.3 L76.3 65.5 L76.6 65.5 L76.6 64.9 L76.9 64.9 L76.9 63.7 L77.3 63.7 L77.3 63.1 L77.6 63.1 L77.6 62.5 L77.7 62.5 L77.7 61.9 L78 61.9 L78 60.1 L78.1 60.1 L78.1 58.9 L78.2 58.9 L78.2 58.3 L78.3 58.3 L78.3 57 L78.5 57 L78.5 54 L78.6 54 L78.6 53.4 L79 53.4 L79 52.8 L79.1 52.8 L79.1 52.2 L79.3 52.2 L79.3 51 L79.4 51 L79.4 48 L79.6 48 L79.6 45 L79.7 45 L79.7 43.8 L79.8 43.8 L79.8 43.2 L80 43.2 L80 42 L80.3 42 L80.3 37.7 L80.4 37.7 L80.4 34.1 L80.8 34.1 L80.8 32.9 L80.9 32.9 L80.9 32.3 L81.1 32.3 L81.1 31.7 L81.2 31.7 L81.2 31.1 L81.3 31.1 L81.3 30.5 L81.6 30.5 L81.6 29.9 L81.7 29.9 L81.7 29.3 L82 29.3 L82 28.7 L82.2 28.7 L82.2 28.1 L82.3 28.1 L82.3 26.9 L82.6 26.9 L82.6 26.3 L82.9 26.3 L82.9 25.7 L83 25.7 L83 25.1 L83.2 25.1 L83.2 24.5 L83.5 24.5 L83.5 23.9 L83.6 23.9 L83.6 22.7 L83.9 22.7 L83.9 21.5 L84.2 21.5 L84.2 19.7 L84.3 19.7 L84.3 18.4 L84.4 18.4 L84.4 17.8 L84.5 17.8 L84.5 17.2 L85 17.2 L85 16 L85.1 16 L85.1 14.2 L85.3 14.2 L85.3 13 L85.4 13 L85.4 12.4 L85.7 12.4 L85.7 11.2 L85.8 11.2 L85.8 10.6 L86 10.6 L86 10" fill="none" stroke="#17F7C9" stroke-width="1.5" stroke-linejoin="round"/></svg></a>
+              <div><div class="k">Seattle AI Safety Slack</div><div class="name"><a class="link" href="slack/growth/">Members over time</a></div><div class="talk">11 to 126 members since September 1, 2026</div></div>
+            </div>
             <iframe src="https://luma.com/embed/event/evt-Ppv5miW5LJBWhZE/simple" title="Celebrate new AI Safety Co-working space: register on Luma" width="600" height="780" allow="fullscreen; payment" loading="lazy"></iframe>
           </div>
         </div>
