@@ -25,6 +25,16 @@
   <link rel="preload" as="image" href="assets/images/deep/hero-seabed.webp">
 
   <link rel="stylesheet" href="assets/deep.css">
+  <style>
+    /* EVENTS: two Luma registration cards side by side, stacked on narrow screens.
+       Each card is tall enough to show the date, time and register button.
+       These styles live here, not in assets/, so this change does not rebuild the frozen pitch deck PDF. */
+    .events { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 40px; }
+    .event { display: flex; flex-direction: column; }
+    .event p { color: var(--mist); max-width: 34em; margin-bottom: 24px; flex: 1; }
+    .event iframe { display: block; width: 100%; max-width: 600px; border: 1px solid var(--line); }
+    @media (max-width: 900px) { .events { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -270,6 +280,23 @@
           <li><a href="https://www.linkedin.com/in/espinlaura/" target="_blank" rel="noopener noreferrer">Laura Espin</a> <span>Sr Dir Growth, Eventbrite</span></li>
           <li><a href="https://www.linkedin.com/in/afazoli/" target="_blank" rel="noopener noreferrer">Ana Fazoli</a> <span>Dep Dir Fin, Gates Foundation</span></li>
         </ul>
+      </div>
+    </section>
+
+    <!-- EVENTS: each event has its own line of text and its own Luma registration card. -->
+    <section class="block rule" id="events">
+      <div class="wrap">
+        <h2 class="reveal">Events</h2>
+        <div class="events reveal">
+          <div class="event">
+            <p><a class="link" href="https://luma.com/claude-6tdu" target="_blank" rel="noopener noreferrer">Seattle AI Safety/Alignment Claude Meetup: Invited Research Talks</a> is on Friday, December 18 at 6pm at Thinkspace Seattle. Scott Wofford is one of the speakers.</p>
+            <iframe src="https://luma.com/embed/event/evt-D7yzPpADVi1BveI/simple" title="Seattle AI Safety/Alignment Claude Meetup: register on Luma" width="600" height="780" allow="fullscreen; payment" loading="lazy"></iframe>
+          </div>
+          <div class="event">
+            <p><a class="link" href="https://luma.com/ry3azi9q" target="_blank" rel="noopener noreferrer">Celebrate new AI Safety Co-working space</a> is on Wednesday, January 20, 2027 at 12:30pm.</p>
+            <iframe src="https://luma.com/embed/event/evt-Ppv5miW5LJBWhZE/simple" title="Celebrate new AI Safety Co-working space: register on Luma" width="600" height="780" allow="fullscreen; payment" loading="lazy"></iframe>
+          </div>
+        </div>
       </div>
     </section>
 

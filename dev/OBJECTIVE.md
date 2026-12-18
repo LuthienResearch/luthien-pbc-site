@@ -1,3 +1,3 @@
 # Objective
 
-Move the bottlenecks pages from scottwofford.com to `/bottlenecks/` on the Luthien site: a landing page, Control Tower, and third-party evaluations of AI labs.
+Add an events section to the home page: Luma registration cards for the December 18 meetup where Scott is speaking and for the co-working space celebration on January 20, 2027.
