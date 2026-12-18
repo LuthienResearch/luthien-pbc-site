@@ -1,3 +1,3 @@
 # Objective
 
-Move the bottlenecks pages from scottwofford.com to `/bottlenecks/` on the Luthien site: a landing page, Control Tower, and third-party evaluations of AI labs.
+Add Events, Blog and Tools sections to the home page and make the nav read Mission, Team, Events, Blog, Tools, Careers on every page.

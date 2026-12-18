@@ -25,6 +25,24 @@
   <link rel="preload" as="image" href="assets/images/deep/hero-seabed.webp">
 
   <link rel="stylesheet" href="assets/deep.css">
+  <style>
+    /* Teaser lists sit closer to their heading than the default row list does. */
+    .teaser .rows { margin-top: 40px; }
+    .teaser .actions { margin-top: 40px; }
+    /* EVENTS: two Luma registration cards side by side, stacked on narrow screens.
+       Each card is tall enough to show the date, time and register button.
+       Above the meetup card is the speaker row: photo, name and talk title.
+       These styles live here, not in assets/, so this change does not rebuild the frozen pitch deck PDF. */
+    .events { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 40px; align-items: end; }
+    .event { display: flex; flex-direction: column; }
+    .speaker { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; }
+    .speaker img { width: 96px; height: 96px; object-fit: cover; filter: grayscale(1) contrast(1.05) brightness(0.92); }
+    .speaker .k { color: var(--mist-2); font-size: 1rem; }
+    .speaker .name { font-family: var(--display); font-size: 1.625rem; color: var(--white); line-height: 1.15; margin-top: 2px; }
+    .speaker .talk { color: var(--mist); margin-top: 4px; }
+    .event iframe { display: block; width: 100%; max-width: 600px; border: 1px solid var(--line); }
+    @media (max-width: 900px) { .events { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -34,8 +52,9 @@
     <div class="nav-right" id="navRight">
       <a href="#mission" class="nav-link">Mission</a>
       <a href="#team" class="nav-link">Team</a>
-      <a href="tools/" class="nav-link">Tools</a>
+      <a href="#events" class="nav-link">Events</a>
       <a href="blog.html" class="nav-link">Blog</a>
+      <a href="tools/" class="nav-link">Tools</a>
       <a href="careers/" class="nav-link">Careers</a>
     </div>
     <div class="nav-end">
@@ -119,7 +138,6 @@
           <a href="https://www.redwoodresearch.org/" target="_blank" rel="noopener noreferrer"><img src="assets/images/deep/redwood.svg" alt="Redwood Research"></a>
         </div>
         <div class="rows reveal">
-          <a class="row" href="tools/"><span class="t">Tools</span><span class="d">Luthien Proxy and Control Tower</span><span class="arr">&rarr;</span></a>
           <a class="row" href="blog/2026-theory-of-change/"><span class="t">Our theory of change</span><span class="d">Mission, theory of impact and work to date</span><span class="arr">&rarr;</span></a>
         </div>
       </div>
@@ -270,6 +288,49 @@
           <li><a href="https://www.linkedin.com/in/espinlaura/" target="_blank" rel="noopener noreferrer">Laura Espin</a> <span>Sr Dir Growth, Eventbrite</span></li>
           <li><a href="https://www.linkedin.com/in/afazoli/" target="_blank" rel="noopener noreferrer">Ana Fazoli</a> <span>Dep Dir Fin, Gates Foundation</span></li>
         </ul>
+      </div>
+    </section>
+
+    <!-- EVENTS: one Luma registration card per event; the meetup card has the speaker row above it. -->
+    <section class="block rule" id="events">
+      <div class="wrap">
+        <h2 class="reveal">Events</h2>
+        <div class="events reveal">
+          <div class="event">
+            <div class="speaker">
+              <img src="assets/images/team/scott-wofford.jpg" alt="" width="96" height="96" loading="lazy">
+              <div><div class="k">Featured speaker</div><div class="name">Scott Wofford</div><div class="talk">"Lessons building applied AI control"</div></div>
+            </div>
+            <iframe src="https://luma.com/embed/event/evt-D7yzPpADVi1BveI/simple" title="Seattle AI Safety/Alignment Claude Meetup: register on Luma" width="600" height="780" allow="fullscreen; payment" loading="lazy"></iframe>
+          </div>
+          <div class="event">
+            <iframe src="https://luma.com/embed/event/evt-Ppv5miW5LJBWhZE/simple" title="Celebrate new AI Safety Co-working space: register on Luma" width="600" height="780" allow="fullscreen; payment" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG TEASER: the three newest posts; the full list is on the blog page. -->
+    <section class="block rule teaser" id="blog">
+      <div class="wrap">
+        <h2 class="reveal">Blog</h2>
+        <div class="rows reveal">
+          <a class="row" href="blog/announcing-control-tower/"><span class="t">Announcing Control Tower</span><span class="d">Nov 2026</span><span class="arr">&rarr;</span></a>
+          <a class="row" href="blog/missing-product-layers-in-ai-safety/"><span class="t">The Missing Product Layers in AI Safety</span><span class="d">Nov 2026</span><span class="arr">&rarr;</span></a>
+          <a class="row" href="blog/2026-theory-of-change/"><span class="t">Luthien's 2026 Theory of Change</span><span class="d">Oct 2026</span><span class="arr">&rarr;</span></a>
+        </div>
+        <div class="actions reveal"><a class="go" href="blog.html">All posts</a></div>
+      </div>
+    </section>
+
+    <!-- TOOLS TEASER: one row per tool; details are on the Tools page. -->
+    <section class="block rule teaser" id="tools">
+      <div class="wrap">
+        <h2 class="reveal">Tools</h2>
+        <div class="rows reveal">
+          <a class="row" href="tools/#proxy"><span class="t">Luthien Proxy</span><span class="d">An open-source proxy between Claude Code and the Anthropic API</span><span class="arr">&rarr;</span></a>
+          <a class="row" href="tools/#control-tower"><span class="t">Control Tower</span><span class="d">A framework for AI control evaluations built on Inspect</span><span class="arr">&rarr;</span></a>
+        </div>
       </div>
     </section>
 
