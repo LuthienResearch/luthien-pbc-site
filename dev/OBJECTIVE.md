@@ -1,3 +1,3 @@
 # Objective
 
-Home page copy: new hero line, three-row team bios that line up, and a surname fix.
+Home page mission sentence matches v6 of the CG application.
