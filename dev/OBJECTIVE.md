@@ -1,3 +1,3 @@
 # Objective
 
-Add Events, Blog and Tools sections to the home page and make the nav read Mission, Team, Events, Blog, Tools, Careers on every page.
+Home page copy: new hero line, three-row team bios that line up, and a surname fix.
