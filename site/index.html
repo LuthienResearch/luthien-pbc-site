@@ -26,6 +26,9 @@
 
   <link rel="stylesheet" href="assets/deep.css">
   <style>
+    /* Teaser lists sit closer to their heading than the default row list does. */
+    .teaser .rows { margin-top: 40px; }
+    .teaser .actions { margin-top: 40px; }
     /* EVENTS: two Luma registration cards side by side, stacked on narrow screens.
        Each card is tall enough to show the date, time and register button.
        Above the meetup card is the speaker row: photo, name and talk title.
@@ -49,8 +52,9 @@
     <div class="nav-right" id="navRight">
       <a href="#mission" class="nav-link">Mission</a>
       <a href="#team" class="nav-link">Team</a>
-      <a href="tools/" class="nav-link">Tools</a>
+      <a href="#events" class="nav-link">Events</a>
       <a href="blog.html" class="nav-link">Blog</a>
+      <a href="tools/" class="nav-link">Tools</a>
       <a href="careers/" class="nav-link">Careers</a>
     </div>
     <div class="nav-end">
@@ -134,7 +138,6 @@
           <a href="https://www.redwoodresearch.org/" target="_blank" rel="noopener noreferrer"><img src="assets/images/deep/redwood.svg" alt="Redwood Research"></a>
         </div>
         <div class="rows reveal">
-          <a class="row" href="tools/"><span class="t">Tools</span><span class="d">Luthien Proxy and Control Tower</span><span class="arr">&rarr;</span></a>
           <a class="row" href="blog/2026-theory-of-change/"><span class="t">Our theory of change</span><span class="d">Mission, theory of impact and work to date</span><span class="arr">&rarr;</span></a>
         </div>
       </div>
@@ -303,6 +306,30 @@
           <div class="event">
             <iframe src="https://luma.com/embed/event/evt-Ppv5miW5LJBWhZE/simple" title="Celebrate new AI Safety Co-working space: register on Luma" width="600" height="780" allow="fullscreen; payment" loading="lazy"></iframe>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG TEASER: the three newest posts; the full list is on the blog page. -->
+    <section class="block rule teaser" id="blog">
+      <div class="wrap">
+        <h2 class="reveal">Blog</h2>
+        <div class="rows reveal">
+          <a class="row" href="blog/announcing-control-tower/"><span class="t">Announcing Control Tower</span><span class="d">Nov 2026</span><span class="arr">&rarr;</span></a>
+          <a class="row" href="blog/missing-product-layers-in-ai-safety/"><span class="t">The Missing Product Layers in AI Safety</span><span class="d">Nov 2026</span><span class="arr">&rarr;</span></a>
+          <a class="row" href="blog/2026-theory-of-change/"><span class="t">Luthien's 2026 Theory of Change</span><span class="d">Oct 2026</span><span class="arr">&rarr;</span></a>
+        </div>
+        <div class="actions reveal"><a class="go" href="blog.html">All posts</a></div>
+      </div>
+    </section>
+
+    <!-- TOOLS TEASER: one row per tool; details are on the Tools page. -->
+    <section class="block rule teaser" id="tools">
+      <div class="wrap">
+        <h2 class="reveal">Tools</h2>
+        <div class="rows reveal">
+          <a class="row" href="tools/#proxy"><span class="t">Luthien Proxy</span><span class="d">An open-source proxy between Claude Code and the Anthropic API</span><span class="arr">&rarr;</span></a>
+          <a class="row" href="tools/#control-tower"><span class="t">Control Tower</span><span class="d">A framework for AI control evaluations built on Inspect</span><span class="arr">&rarr;</span></a>
         </div>
       </div>
     </section>
