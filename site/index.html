@@ -33,9 +33,10 @@
     .events { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 40px; align-items: end; }
     .event { display: flex; flex-direction: column; }
     .speaker { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; }
-    .speaker img { width: 72px; height: 72px; object-fit: cover; filter: grayscale(1) contrast(1.05) brightness(0.92); }
-    .speaker .name { font-weight: 600; color: var(--white); }
-    .speaker .talk { color: var(--mist); }
+    .speaker img { width: 96px; height: 96px; object-fit: cover; filter: grayscale(1) contrast(1.05) brightness(0.92); }
+    .speaker .k { color: var(--mist-2); font-size: 1rem; }
+    .speaker .name { font-family: var(--display); font-size: 1.625rem; color: var(--white); line-height: 1.15; margin-top: 2px; }
+    .speaker .talk { color: var(--mist); margin-top: 4px; }
     .event iframe { display: block; width: 100%; max-width: 600px; border: 1px solid var(--line); }
     @media (max-width: 900px) { .events { grid-template-columns: 1fr; } }
   </style>
@@ -294,8 +295,8 @@
         <div class="events reveal">
           <div class="event">
             <div class="speaker">
-              <img src="assets/images/team/scott-wofford.jpg" alt="" width="72" height="72" loading="lazy">
-              <div><div class="name">Scott Wofford</div><div class="talk">"Lessons building applied AI control"</div></div>
+              <img src="assets/images/team/scott-wofford.jpg" alt="" width="96" height="96" loading="lazy">
+              <div><div class="k">Featured speaker</div><div class="name">Scott Wofford</div><div class="talk">"Lessons building applied AI control"</div></div>
             </div>
             <iframe src="https://luma.com/embed/event/evt-D7yzPpADVi1BveI/simple" title="Seattle AI Safety/Alignment Claude Meetup: register on Luma" width="600" height="780" allow="fullscreen; payment" loading="lazy"></iframe>
           </div>
