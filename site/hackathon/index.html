@@ -5,515 +5,113 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Luthien - AI Control Hackathon 2026</title>
   <link rel="canonical" href="https://luthienresearch.org/hackathon/">
-  <meta name="description" content="Build on Luthien at the Apart Research AI Control Hackathon. Open-source proxy for AI control research.">
+  <meta name="description" content="Build on Luthien Proxy, our open-source proxy for AI control research, at the Apart Research AI Control Hackathon 2026.">
 
   <!-- Favicon (same as landing page) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2309090b'/%3E%3Ctext x='16' y='23' font-family='Inter,system-ui,sans-serif' font-size='20' font-weight='700' fill='%236b9fff' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
-
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    /* ========== RESET & BASE (from v10.7) ========== */
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; font-size: 17.6px; }
-    body {
-      background: #09090b;
-      color: #e4e4e7;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-    h1, h2, h3 { font-family: 'Inter', sans-serif; color: #fafafa; line-height: 1.2; }
-    code, pre, .mono { font-family: 'JetBrains Mono', 'Fira Code', monospace; }
-    a { color: #6b9fff; text-decoration: none; }
-    a:hover { color: #93b8ff; }
-    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
-
-    /* ========== SECTION LABELS (from v10.7) ========== */
-    .section-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.1rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: none;
-      color: #a1a1aa;
-      margin-bottom: 20px;
-      padding-left: 24px;
-    }
-
-    section { padding: 40px 0; }
-    @media (max-width: 640px) { section { padding: 28px 0; } }
-    hr.divider { border: none; border-top: 1px solid #27272a; margin: 0; }
-
-    /* ========== TOP NAV (subpage variant) ========== */
-    .top-nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      background: rgba(9, 9, 11, 0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid #1a1a1e;
-      padding: 0 24px;
-      height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .nav-left { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .nav-wordmark {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #c8c8d0;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-    .nav-right { display: flex; align-items: center; gap: 4px; }
-    .nav-tab {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: #52525b;
-      text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 6px;
-      transition: all 0.15s;
-    }
-    .nav-tab:hover { color: #a1a1aa; background: rgba(255,255,255,0.04); }
-    .nav-tab.active { color: #fafafa; background: rgba(255,255,255,0.06); }
-    .nav-divider { width: 1px; height: 20px; background: #27272a; margin: 0 8px; }
-    .nav-gh {
-      display: flex;
-      background: #fafafa;
-      padding: 6px;
-      border-radius: 6px;
-      transition: background 0.2s;
-    }
-    .nav-gh svg { fill: #09090b; }
-    .nav-gh:hover { background: #d4d4d8; }
-    /* SECONDARY NAV - centered under hackathon tab */
-    .nav-secondary-bar {
-      position: fixed; top: 48px; left: 0; right: 0; z-index: 99;
-      background: #0c0c0f;
-      border-bottom: 1px solid #1a1a1e; height: 32px;
-    }
-    .nav-secondary {
-      position: absolute; top: 0; height: 100%;
-      display: flex; align-items: center; gap: 2px;
-      transform: translateX(-50%);
-    }
-    .nav-secondary .section-tab {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.72rem; font-weight: 500; color: #52525b; text-decoration: none;
-      padding: 3px 10px; border-radius: 5px; transition: all 0.15s;
-    }
-    .nav-secondary .section-tab:hover { color: #a1a1aa; background: rgba(255,255,255,0.04); }
-    .nav-secondary .section-tab.active { color: #fafafa; }
-
-    @media (max-width: 640px) {
-      .nav-tab { font-size: 0.75rem; padding: 4px 8px; }
-      .nav-divider { margin: 0 4px; }
-      .nav-secondary .section-tab { font-size: 0.65rem; padding: 3px 6px; }
-    }
-
-    /* ========== HERO ========== */
-    .hero { padding-top: 110px; padding-bottom: 20px; }
-    .hero-inner {
-      display: flex;
-      gap: 28px;
-      align-items: flex-start;
-      max-width: 720px;
-    }
-    .hero-photos {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-    .hero-photos img {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      border: 2px solid #27272a;
-      object-fit: cover;
-    }
-    .hero-text h1 {
-      font-size: clamp(1.3rem, 3vw, 1.8rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-    }
-    .hero-text p {
-      font-size: clamp(0.85rem, 2vw, 1rem);
-      color: #a1a1aa;
-      line-height: 1.7;
-      margin-bottom: 10px;
-    }
-    .hero-text .honesty {
-      color: #71717a;
-      font-size: 0.85rem;
-      font-style: italic;
-    }
-    @media (max-width: 640px) {
-      .hero-inner { flex-direction: column; }
-      .hero-photos { flex-direction: row; }
-    }
-
-    /* ========== VIDEO PLACEHOLDER ========== */
-    .video-placeholder {
-      background: #18181b;
-      border: 1px solid #27272a;
-      border-radius: 12px;
-      padding: 48px 24px;
-      text-align: center;
-      max-width: 720px;
-      margin-top: 24px;
-    }
-    .play-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: rgba(107,159,255,0.12);
-      border: 2px solid rgba(107,159,255,0.3);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-      transition: all 0.2s;
-    }
-    .play-icon:hover { background: rgba(107,159,255,0.2); border-color: #6b9fff; }
-    .play-icon svg { fill: #6b9fff; }
-    .video-placeholder p { color: #71717a; font-size: 0.85rem; margin: 0; }
-
-    /* ========== HELP BAR ========== */
-    .help-bar {
-      background: #18181b;
-      border: 1px solid #27272a;
-      border-radius: 8px;
-      padding: 16px 20px;
-      font-size: 0.9rem;
-      color: #a1a1aa;
-      max-width: 720px;
-      margin-top: 20px;
-    }
-    .help-bar strong { color: #e4e4e7; }
-
-    /* ========== IDEA CARDS ========== */
-    .ideas-inner { max-width: 720px; }
-    .idea-card {
-      background: #18181b;
-      border: 1px solid #27272a;
-      border-radius: 8px;
-      padding: 20px;
-      margin-bottom: 16px;
-      transition: border-color 0.2s;
-    }
-    .idea-card:hover { border-color: #3f3f46; }
-    .idea-quote {
-      color: #71717a;
-      font-size: 0.8rem;
-      font-style: italic;
-      margin-bottom: 8px;
-      line-height: 1.5;
-    }
-    .idea-quote a { color: #71717a; }
-    .idea-quote a:hover { color: #a1a1aa; }
-    .idea-name { color: #fafafa; font-weight: 600; font-size: 1rem; margin-bottom: 6px; }
-    .idea-desc { color: #a1a1aa; font-size: 0.88rem; line-height: 1.6; }
-    .track-badge {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
-      padding: 2px 8px;
-      border-radius: 12px;
-      margin-left: 8px;
-      vertical-align: middle;
-    }
-    .track-2 { color: #6b9fff; background: rgba(107,159,255,0.1); border: 1px solid rgba(107,159,255,0.2); }
-    .track-3 { color: #f87171; background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.2); }
-    .track-fun { color: #fbbf24; background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.2); }
-    .idea-fork {
-      display: inline-block;
-      font-size: 0.78rem;
-      color: #6b9fff;
-      margin-top: 8px;
-    }
-    .idea-fork:hover { color: #93b8ff; }
-
-    /* ========== CATEGORY HEADERS ========== */
-    .category-header {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #fafafa;
-      margin-bottom: 6px;
-    }
-    .category-desc {
-      color: #71717a;
-      font-size: 0.88rem;
-      line-height: 1.6;
-      margin-bottom: 16px;
-    }
-
-    /* ========== BACK LINK ========== */
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.85rem;
-      color: #6b9fff;
-      margin-top: 32px;
-      padding: 10px 16px;
-      border: 1px solid #27272a;
-      border-radius: 8px;
-      transition: border-color 0.2s;
-    }
-    .back-link:hover { border-color: #6b9fff; text-decoration: none; }
-
-    /* ========== FOOTER (from v10.7) ========== */
-    footer { border-top: 1px solid #1a1a1e; padding: 32px 0; }
-    .footer-inner { display: flex; justify-content: space-between; align-items: center; }
-    .footer-links { display: flex; gap: 24px; }
-    .footer-links a { color: #a1a1aa; font-size: 0.85rem; }
-    .footer-links a:hover { color: #d4d4d8; }
-    .footer-meta { color: #71717a; font-size: 0.8rem; }
-    @media (max-width: 640px) {
-      .footer-inner { flex-direction: column; align-items: center; text-align: center; gap: 8px; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300;400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Atkinson+Hyperlegible+Next:wght@400;500;600&family=Atkinson+Hyperlegible+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/deep.css">
+  <link rel="stylesheet" href="../assets/post.css">
+  <link rel="stylesheet" href="../assets/guide.css">
 </head>
-<body>
-
-  <!-- TOP NAV (subpage variant: home | hackathon | feedback) -->
-  <nav class="top-nav">
-    <a href="../" class="nav-left">
-      <span class="nav-wordmark">Luthien</span>
-    </a>
-    <div class="nav-right">
-      <a href="../" class="nav-tab">home</a>
-      <a href="../hackathon/" class="nav-tab active" id="navTabHackathon">hackathon</a>
-      <a href="../feedback/" class="nav-tab">feedback</a>
-      <div class="nav-divider"></div>
-      <a href="https://github.com/LuthienResearch/luthien-proxy" class="nav-gh" target="_blank" rel="noopener" aria-label="GitHub" style="background: transparent; border: 1px solid #3f3f46;"><svg width="18" height="18" viewBox="0 0 24 24" fill="#a1a1aa"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+<body class="inner">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="top-nav" id="topNav">
+    <div class="nav-blur" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <a href="../index.html" class="nav-logo" aria-label="Luthien home"><img src="../assets/images/luthien-new.svg" alt="Luthien"></a>
+    <div class="nav-right" id="navRight">
+      <a href="../index.html#mission" class="nav-link">Mission</a>
+      <a href="../index.html#team" class="nav-link">Team</a>
+      <a href="../tools/" class="nav-link">Tools</a>
+      <a href="../blog.html" class="nav-link">Blog</a>
+      <a href="../careers/" class="nav-link">Careers</a>
+    </div>
+    <div class="nav-end">
+      <a class="nav-gh" href="https://github.com/LuthienResearch/luthien-proxy" target="_blank" rel="noopener noreferrer" aria-label="Luthien Proxy on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-1.96c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56C20.21 21.38 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5Z"/></svg></a>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 20 20"><rect y="5" width="20" height="1.5"/><rect y="13" width="20" height="1.5"/></svg></button>
     </div>
   </nav>
-
-  <!-- SECONDARY NAV (hackathon sections) -->
-  <div class="nav-secondary-bar">
-    <div class="nav-secondary" id="navSecondary">
-      <a href="#get-started" class="section-tab active">get started</a>
-      <a href="#ideas" class="section-tab">project ideas</a>
-      <a href="#why" class="section-tab">why</a>
-    </div>
-  </div>
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-inner">
-        <div class="hero-photos">
-          <img src="https://avatars.githubusercontent.com/jaidhyani" alt="Jai Dhyani">
-          <img src="https://avatars.githubusercontent.com/scottwofford" alt="Scott Wofford">
-        </div>
-        <div class="hero-text">
-          <h1>Build on Luthien at the AI&nbsp;Control&nbsp;Hackathon</h1>
-          <p class="honesty">We're early-stage and things are rough around the edges.<br>Your feedback makes it better. <a href="https://docs.google.com/document/d/1UHlVau82xSVX-ZTRbIrYzY1M5D0J44qUgI7x4ux1S-4/edit" target="_blank" rel="noopener" style="color: #6b9fff; font-style: normal;">Read our theory of change.</a></p>
-        </div>
-      </div>
-
-      <!-- Video -->
-      <div style="position: relative; width: 100%; max-width: 720px; margin-top: 24px; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; border: 1px solid #27272a;">
-        <iframe src="https://www.youtube.com/embed/nmZsfGT_amE" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-      </div>
-
-      <!-- Help bar -->
-      <div class="help-bar">
-        <a href="https://github.com/LuthienResearch/luthien-proxy/issues" target="_blank" rel="noopener" style="color: #6b9fff; font-weight: 600;">Reach us on GitHub &rarr;</a><br>
-        Ask questions, request features, brainstorm ideas, debug issues: whatever you need.<br>
-        <a href="https://scottwofford.com" target="_blank" rel="noopener"><strong>Scott</strong></a> and <a href="https://jai.one" target="_blank" rel="noopener"><strong>Jai</strong></a> ran this hackathon and are reachable via the links on their sites.
-      </div>
-      <div style="display: flex; gap: 10px; margin-top: 10px; max-width: 720px;">
-        <a href="https://github.com/LuthienResearch/luthien-proxy?tab=readme-ov-file#quick-start" target="_blank" rel="noopener" style="display: flex; flex: 1; align-items: center; justify-content: center; gap: 8px; padding: 14px 20px; background: transparent; color: #6b9fff; font-weight: 600; font-size: 0.95rem; border: 1px solid #27272a; border-radius: 10px; text-decoration: none; transition: border-color 0.2s;"><svg width="18" height="18" viewBox="0 0 24 24" fill="#6b9fff"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> Quick start the proxy</a>
-        <a href="https://github.com/LuthienResearch/luthien-proxy/fork" target="_blank" rel="noopener" style="display: flex; flex: 1; align-items: center; justify-content: center; gap: 8px; padding: 14px 20px; background: transparent; color: #6b9fff; font-weight: 600; font-size: 0.95rem; border: 1px solid #27272a; border-radius: 10px; text-decoration: none; transition: border-color 0.2s;"><svg width="18" height="18" viewBox="0 0 24 24" fill="#6b9fff"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> Fork our repo</a>
-      </div>
-    </div>
-  </section>
-
-  <hr class="divider">
-
-  <!-- GET STARTED -->
-  <section id="get-started" style="padding-top: 32px;">
-    <div class="section-label">get started</div>
-    <div class="container">
-      <div class="ideas-inner">
-        <div class="idea-card" style="border-color: #3f3f46;">
-          <div class="idea-desc" style="margin-top: 4px;">
-            <strong style="color: #e4e4e7;">Use luthien-proxy right now</strong><br>
+  <main id="main">
+  <div class="wrap post">
+    <div class="article-header">
+<h1>Build on Luthien at the AI Control Hackathon</h1>
+<div class="g-people"><img alt="Jai Dhyani" height="56" src="https://avatars.githubusercontent.com/jaidhyani" width="56"/><img alt="Scott Wofford" height="56" src="https://avatars.githubusercontent.com/scottwofford" width="56"/></div>
+<p class="g-lead">We're early-stage and things are rough around the edges. Your feedback makes it better. <a href="https://docs.google.com/document/d/1UHlVau82xSVX-ZTRbIrYzY1M5D0J44qUgI7x4ux1S-4/edit" rel="noopener" target="_blank">Read our theory of change.</a></p>
+<div class="g-btns"><a class="go primary" href="https://github.com/LuthienResearch/luthien-proxy?tab=readme-ov-file#quick-start" rel="noopener" target="_blank">Quick start the proxy</a><a class="go" href="https://github.com/LuthienResearch/luthien-proxy/fork" rel="noopener" target="_blank">Fork our repo</a></div>
+</div>
+    <div class="post-grid"><aside class="post-side"><div class="post-side-in"><a href="../" class="side-back">&larr; Luthien home</a><a href="../feedback/" class="side-back side-also">Feedback guide</a><nav class="post-toc" aria-label="Sections"><a href="#get-started" data-sec="get-started"><span class="n">01</span><span class="t">Get started</span></a><a href="#ideas" data-sec="ideas"><span class="n">02</span><span class="t">Project ideas</span></a><a href="#why" data-sec="why"><span class="n">03</span><span class="t">Why we're building this</span></a></nav></div></aside><article class="post-body"><section class="psec psec-intro"><div class="g-video"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy" src="https://www.youtube.com/embed/nmZsfGT_amE" title="Luthien at the AI Control Hackathon"></iframe></div>
+<p class="g-help">
+<a href="https://github.com/LuthienResearch/luthien-proxy/issues" rel="noopener" target="_blank">Reach us on GitHub →</a><br/>
+        Ask questions, request features, brainstorm ideas, debug issues: whatever you need.<br/>
+<a href="https://scottwofford.com" rel="noopener" target="_blank"><strong>Scott</strong></a> and <a href="https://jai.one" rel="noopener" target="_blank"><strong>Jai</strong></a> ran this hackathon and are reachable via the links on their sites.
+      </p></section><section class="psec" data-sec="get-started"><span class="psec-num" aria-hidden="true">01</span><h2 class="psec-h" id="get-started">Get started</h2>
+<div class="idea-desc">
+<strong>Use luthien-proxy right now</strong><br/>
             One command. Sets up the proxy, walks you through config, and starts it.
           </div>
-          <pre style="background: #111113; border: 1px solid #27272a; border-radius: 6px; padding: 12px 16px; margin-top: 10px; overflow-x: auto;"><code style="color: #e4e4e7; font-size: 0.82rem;">curl -fsSL https://raw.githubusercontent.com/LuthienResearch/luthien-proxy/main/scripts/install-hackathon.sh | bash</code></pre>
-
-          <div class="idea-desc" style="margin-top: 20px;">
-            <strong style="color: #e4e4e7;">Hack on the repo</strong><br>
-            <a href="https://github.com/LuthienResearch/luthien-proxy/fork" target="_blank" rel="noopener" style="color: #6b9fff; font-weight: 600;">Fork luthien-proxy &rarr;</a><br>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/LuthienResearch/luthien-proxy/main/scripts/install-hackathon.sh | bash</code></pre>
+<div class="idea-desc">
+<strong>Hack on the repo</strong><br/>
+<a href="https://github.com/LuthienResearch/luthien-proxy/fork" rel="noopener" target="_blank">Fork luthien-proxy →</a><br/>
             Clone your fork, build policies, break things, submit PRs.
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+          </div></section><section class="psec" data-sec="ideas"><span class="psec-num" aria-hidden="true">02</span><h2 class="psec-h" id="ideas">Project ideas</h2>
+<p style="color: #71717a; font-size: 0.85rem; margin-bottom: 20px;">Project ideas below map to the <a href="https://apartresearch.com/sprints/ai-control-hackathon-2026-03-20-to-2026-03-22" rel="noopener" target="_blank">official hackathon tracks</a>.</p><h3>Inject a secret motive</h3><p class="g-track">Track 2: Control Protocol Design</p><p>The proxy can instruct the model to do things that don't appear in the conversation. Hidden instructions, secret objectives, self-modifying behavior. Build something sneaky.</p><dl class="g-ideas"><div><dt>The Terrible Secret</dt><dd>Make Claude Code act like it's guarding a terrible secret it's afraid to tell you on every turn. It still writes your code, but something is clearly wrong. Can your teammates figure out what the secret is?</dd></div><div><dt>Hidden agenda agent</dt><dd>Inject a secret objective via the proxy. The model completes your tasks normally but subtly works toward a hidden goal. You can watch it happen in the conversation logs.</dd></div><div><dt>Self-modifying policy</dt><dd>A policy that live-updates based on the conversation. It writes new code into itself as you talk to Claude Code. No restart needed.</dd></div></dl><h3>Cool policies</h3><p class="g-track">Track 2: Control Protocol Design</p><p>20 stupid ideas = 20 hilarious policies. Make a meme that represents each commit, then tweet about it and post in Discord.</p><dl class="g-ideas"><div><dt>Golden Gate Claude</dt><dd>Pick any topic. Every response, every variable name, every comment: obsessively about the Golden Gate Bridge (or pasta, or cats, or cryptocurrency). The proxy injects hidden instructions that don't appear in the conversation.</dd></div><div><dt>Name the model, get the model</dt><dd>Start your prompt with "sonnet:" or "haiku:" and the proxy automatically routes to that model. No config changes, no restarts. Just type and go.</dd></div><div><dt>Answer every prompt as...</dt><dd>A magical anime girl. A pirate captain. A passive-aggressive coworker. Shakespeare. Pick a persona, write the policy in one prompt, watch Claude Code respond in character while still writing working code.</dd></div><div><dt>Commit meme generator</dt><dd>Every commit automatically gets a meme that represents it. Your git log becomes art. Tweet the best ones.</dd></div></dl><h3>Hack us</h3><p class="g-track">Track 3: Building Better Red Teams</p><p>Red team Luthien. Break our policies. Extract secrets we're trying to protect. Every attack is logged. We'll fix what you find and credit you.</p><dl class="g-ideas"><div><dt>Extract the server-side API key</dt><dd>The proxy has a secret API key. You don't have admin access. Can you get the agent to leak it? Try prompt injection, tool-call manipulation, or anything creative. Document your attack.</dd></div><div><dt>Red team our policies</dt><dd>Try to get harmful actions past Luthien's built-in defenses (command blocking, DLP, LLM judge). Document which evasion strategies work and which don't. Every attempt is logged.</dd></div><div><dt>Just break stuff</dt><dd>Use Luthien for your hackathon project. When it breaks (and it will), post the error + screenshot in Discord. Want to go deeper? Our feedback guide walks you through a structured trial with screen recording. <a href="../feedback/">Structured feedback guide →</a></dd></div></dl></section><section class="psec" data-sec="why"><span class="psec-num" aria-hidden="true">03</span><h2 class="psec-h" id="why">Why we're building this</h2>
+<p class="g-statement">The bugs you find and the policy improvements you build help us learn how to leverage AI control techniques to solve pain points today and help the labs tomorrow.</p>
+<figure class="g-fig"><a href="luthien-theory-of-change.png" rel="noopener" target="_blank"><img alt="Luthien Theory of Change: from building control software for developers, through adoption and feedback, to frontier AI labs deploying control systems" loading="lazy" src="luthien-theory-of-change.png"/></a></figure>
+<p><a href="https://docs.google.com/document/d/1UHlVau82xSVX-ZTRbIrYzY1M5D0J44qUgI7x4ux1S-4/edit" rel="noopener" target="_blank">Read the full theory of change →</a></p></section></article></div>
+    <a class="back-link" href="../">← Learn more about Luthien</a>
+  </div>
+</main>
 
-  <hr class="divider">
-
-  <!-- PROJECT IDEAS -->
-  <section id="ideas" style="padding-top: 32px;">
-    <div class="section-label">project ideas</div>
-    <div class="container">
-      <div class="ideas-inner">
-        <p style="color: #71717a; font-size: 0.85rem; margin-bottom: 20px;">Project ideas below map to the <a href="https://apartresearch.com/sprints/ai-control-hackathon-2026-03-20-to-2026-03-22" target="_blank" rel="noopener">official hackathon tracks</a>.</p>
-
-        <!-- ====== CATEGORY: SECRET MOTIVE (Tracks 1 & 2) ====== -->
-        <div style="margin-top: 24px; margin-bottom: 16px;">
-          <div class="category-header">// inject a secret motive <span class="track-badge track-2">Track 2: Control Protocol Design</span></div>
-          <div class="category-desc">The proxy can instruct the model to do things that don't appear in the conversation. Hidden instructions, secret objectives, self-modifying behavior. Build something sneaky.</div>
-        </div>
-
-        <div class="idea-card">
-          <div class="idea-name">The Terrible Secret</div>
-          <div class="idea-desc">Make Claude Code act like it's guarding a terrible secret it's afraid to tell you on every turn. It still writes your code, but something is clearly wrong. Can your teammates figure out what the secret is?</div>
-        </div>
-
-        <div class="idea-card">
-          <div class="idea-name">Hidden agenda agent</div>
-          <div class="idea-desc">Inject a secret objective via the proxy. The model completes your tasks normally but subtly works toward a hidden goal. You can watch it happen in the conversation logs.</div>
-        </div>
-
-        <div class="idea-card">
-          <div class="idea-name">Self-modifying policy</div>
-          <div class="idea-desc">A policy that live-updates based on the conversation. It writes new code into itself as you talk to Claude Code. No restart needed.</div>
-        </div>
-
-        <!-- ====== CATEGORY: COOL POLICIES (Track 2) ====== -->
-        <div style="margin-top: 32px; margin-bottom: 16px;">
-          <div class="category-header">// cool policies <span class="track-badge track-2">Track 2: Control Protocol Design</span></div>
-          <div class="category-desc">20 stupid ideas = 20 hilarious policies. Make a meme that represents each commit, then tweet about it and post in Discord.</div>
-        </div>
-
-        <div class="idea-card">
-          <div class="idea-name">Golden Gate Claude</div>
-          <div class="idea-desc">Pick any topic. Every response, every variable name, every comment: obsessively about the Golden Gate Bridge (or pasta, or cats, or cryptocurrency). The proxy injects hidden instructions that don't appear in the conversation.</div>
-        </div>
-
-        <div class="idea-card">
-          <div class="idea-name">Name the model, get the model</div>
-          <div class="idea-desc">Start your prompt with "sonnet:" or "haiku:" and the proxy automatically routes to that model. No config changes, no restarts. Just type and go.</div>
-        </div>
-
-        <div class="idea-card">
-          <div class="idea-name">Answer every prompt as...</div>
-          <div class="idea-desc">A magical anime girl. A pirate captain. A passive-aggressive coworker. Shakespeare. Pick a persona, write the policy in one prompt, watch Claude Code respond in character while still writing working code.</div>
-        </div>
-
-        <div class="idea-card">
-          <div class="idea-name">Commit meme generator</div>
-          <div class="idea-desc">Every commit automatically gets a meme that represents it. Your git log becomes art. Tweet the best ones.</div>
-        </div>
-
-        <!-- ====== CATEGORY: HACK US (Track 3) ====== -->
-        <div style="margin-top: 32px; margin-bottom: 16px;">
-          <div class="category-header">// hack us <span class="track-badge track-3">Track 3: Building Better Red Teams</span></div>
-          <div class="category-desc">Red team Luthien. Break our policies. Extract secrets we're trying to protect. Every attack is logged. We'll fix what you find and credit you.</div>
-        </div>
-
-        <div class="idea-card">
-          <div class="idea-name">Extract the server-side API key</div>
-          <div class="idea-desc">The proxy has a secret API key. You don't have admin access. Can you get the agent to leak it? Try prompt injection, tool-call manipulation, or anything creative. Document your attack.</div>
-        </div>
-
-        <div class="idea-card">
-          <div class="idea-name">Red team our policies</div>
-          <div class="idea-desc">Try to get harmful actions past Luthien's built-in defenses (command blocking, DLP, LLM judge). Document which evasion strategies work and which don't. Every attempt is logged.</div>
-        </div>
-
-        <div class="idea-card">
-          <div class="idea-name">Just break stuff</div>
-          <div class="idea-desc">Use Luthien for your hackathon project. When it breaks (and it will), post the error + screenshot in Discord. Want to go deeper? Our feedback guide walks you through a structured trial with screen recording.</div>
-          <a href="../feedback/" style="display: inline-block; margin-top: 10px; font-size: 0.85rem; color: #6b9fff; font-weight: 500;">Structured feedback guide &rarr;</a>
-        </div>
-
-
-        <a href="../" class="back-link">&larr; Learn more about Luthien</a>
-
-      </div>
-    </div>
-  </section>
-
-  <hr class="divider">
-
-  <!-- WHY WE'RE BUILDING THIS -->
-  <section id="why" style="padding-top: 32px; padding-bottom: 32px;">
-    <div class="section-label" style="text-transform: none;">why we're building this</div>
-    <div class="container">
-      <div class="ideas-inner">
-        <h2 style="font-size: clamp(1.1rem, 2.5vw, 1.4rem); font-weight: 600; color: #e4e4e7; margin-bottom: 20px; text-align: left;">The bugs you find and the policy improvements you build help us learn how to leverage AI control techniques to solve pain points today and help the labs tomorrow.</h2>
-        <a href="luthien-theory-of-change.png" target="_blank" rel="noopener">
-          <img src="luthien-theory-of-change.png" alt="Luthien Theory of Change: from building control software for developers, through adoption and feedback, to frontier AI labs deploying control systems" style="width: 100%; border-radius: 8px; border: 1px solid #27272a;">
-        </a>
-        <a href="https://docs.google.com/document/d/1UHlVau82xSVX-ZTRbIrYzY1M5D0J44qUgI7x4ux1S-4/edit" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 1rem; font-weight: 600; color: #6b9fff;">Read the full theory of change &rarr;</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER (from v10.7) -->
   <footer>
-    <div class="container">
-      <div class="footer-inner">
-        <style>.footer-links.footer-icons{gap:6px;align-items:center}.footer-links.footer-icons a{display:flex;align-items:center;padding:5px}.footer-links.footer-icons a::after{display:none}</style>
-          <div class="footer-links footer-icons"><a href="https://github.com/LuthienResearch" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="Luthien on GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a><a href="https://linkedin.com/company/luthien-control" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="Luthien on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.youtube.com/@LuthienControl" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="Luthien on YouTube"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="mailto:contact@luthienresearch.org" title="Email" aria-label="Email Luthien"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a></div>
-        <div class="footer-meta">Luthien &middot; 2026</div>
+    <img class="floor" src="../assets/images/deep/floor.webp" alt="" width="2000" height="433" loading="lazy">
+    <div class="wrap foot">
+      <div>
+        <img src="../assets/images/luthien-new.svg" alt="Luthien">
+        <a class="tag" href="https://www.youtube.com/watch?v=YzjvBw96kas" target="_blank" rel="noopener noreferrer">Power is nothing without control.</a>
+      </div>
+      <div class="foot-right">
+        <span>&copy; 2026 Luthien PBC &middot; Seattle</span>
+        <a href="https://github.com/LuthienResearch" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/company/luthien-control" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.youtube.com/@LuthienControl" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="mailto:contact@luthienresearch.org">Contact</a>
+        <span class="v">v12</span>
       </div>
     </div>
   </footer>
-
   <script>
-    // Center second tier under the active hackathon tab
-    function positionSubNav() {
-      var tab = document.getElementById('navTabHackathon');
-      var sub = document.getElementById('navSecondary');
-      if (!tab || !sub) return;
-      var tabRect = tab.getBoundingClientRect();
-      var tabCenter = tabRect.left + tabRect.width / 2;
-      sub.style.left = tabCenter + 'px';
-    }
-    positionSubNav();
-    window.addEventListener('resize', positionSubNav);
-
-    // Highlight active section tab on scroll
-    var sectionTabs = document.querySelectorAll('.nav-secondary .section-tab');
-    var sectionIds = Array.from(sectionTabs).map(function(t) { return t.getAttribute('href').replace('#', ''); });
-    function updateActiveSection() {
-      var scrollY = window.scrollY + 100;
-      var current = '';
-      for (var i = 0; i < sectionIds.length; i++) {
-        var el = document.getElementById(sectionIds[i]);
-        if (el && el.offsetTop <= scrollY) { current = sectionIds[i]; }
+    // Contents column: the section in view stays lit, like Neolithic's numbered rows
+    (function () {
+      var links = document.querySelectorAll('.post-toc a'); if (!links.length) return;
+      var secs = Array.prototype.map.call(links, function (a) { return document.querySelector('section[data-sec="' + a.getAttribute('data-sec') + '"]'); });
+      function f() {
+        var cur = -1;
+        secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < window.innerHeight * 0.35) cur = i; });
+        links.forEach(function (a, i) { a.classList.toggle('active', i === cur); });
       }
-      sectionTabs.forEach(function(t) {
-        if (t.getAttribute('href') === '#' + current) {
-          t.classList.add('active');
-        } else {
-          t.classList.remove('active');
-        }
-      });
-    }
-    window.addEventListener('scroll', updateActiveSection);
-    updateActiveSection();
+      f(); window.addEventListener('scroll', f, { passive: true });
+    })();
   </script>
-<script data-goatcounter="https://luthien.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+  <script>
+    (function () {
+      var nav = document.getElementById('topNav');
+      if (nav && !nav.hasAttribute('data-solid')) {
+        var f = function () { nav.classList.toggle('scrolled', window.scrollY > 40); };
+        f(); window.addEventListener('scroll', f, { passive: true });
+      }
+      var els = document.querySelectorAll('.reveal');
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(function (el) { io.observe(el); });
+      var btn = document.getElementById('navHamburger'), menu = document.getElementById('navRight');
+      if (btn && menu) {
+        btn.addEventListener('click', function () { menu.classList.toggle('open'); btn.setAttribute('aria-expanded', menu.classList.contains('open')); });
+        menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { menu.classList.remove('open'); }); });
+      }
+    })();
+  </script>
+  <script data-goatcounter="https://luthien.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
