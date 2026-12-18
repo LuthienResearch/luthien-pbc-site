@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Luthien - Tools for AI assurance</title>
+  <title>Luthien - Tools for AI evaluators</title>
   <link rel="canonical" href="https://luthienresearch.org/">
   <meta name="description" content="Luthien builds free and open-source tools that help AI assurance providers understand evidence about AI activity, controls, and harms.">
-  <meta property="og:title" content="Luthien - Tools for AI assurance">
+  <meta property="og:title" content="Luthien - Tools for AI evaluators">
   <meta property="og:description" content="Luthien builds free and open-source tools that help AI assurance providers understand evidence about AI activity, controls, and harms.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://luthienresearch.org/">
@@ -14,7 +14,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Luthien - Tools for AI assurance">
+  <meta name="twitter:title" content="Luthien - Tools for AI evaluators">
   <meta name="twitter:description" content="Luthien builds free and open-source tools that help AI assurance providers understand evidence about AI activity, controls, and harms.">
   <meta name="twitter:image" content="https://luthienresearch.org/assets/images/og-image.png">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
@@ -26,6 +26,11 @@
 
   <link rel="stylesheet" href="assets/deep.css">
   <style>
+    /* TEAM: each card is a column whose bio list stretches, so the icon rows line up along the bottom of the row. */
+    .team .person { display: flex; flex-direction: column; }
+    .team .person ul { flex: 1; }
+    /* Narrower gaps in the four-across layout make each card wide enough for its longest bio row to stay on one line. */
+    @media (min-width: 1081px) { .team { gap: 16px; } }
     /* Teaser lists sit closer to their heading than the default row list does. */
     .teaser .rows { margin-top: 40px; }
     .teaser .actions { margin-top: 40px; }
@@ -70,8 +75,8 @@
         <img src="assets/images/deep/hero-seabed.webp" alt="" width="2400" height="1350" fetchpriority="high">
       </div>
       <div class="wrap hero-text">
-        <h1>Tools for<br>AI assurance</h1>
-        <p class="hero-sub">We build free and open-source software, datasets, and automation.</p>
+        <h1>Tools for<br>AI evaluators</h1>
+        <p class="hero-sub">We build open-source software, datasets and automation.</p>
         <div class="actions">
           <a class="go primary" href="mailto:contact@luthienresearch.org">Talk to us</a>
           <a class="go" href="blog/2026-theory-of-change/">Read our theory of change</a>
@@ -153,8 +158,9 @@
             <div class="name">Scott Wofford</div>
             <div class="role">Co-founder &amp; CEO</div>
             <ul>
-              <li>Built, with Jai, <a href="https://github.com/LuthienResearch/luthien-proxy" target="_blank" rel="noopener noreferrer">luthien-proxy</a>; raised $125k</li>
-              <li>Principal PMT, Amazon (9 years), $4.5B profit impact<sup class="fn" tabindex="0" role="button" aria-label="Footnote 1: All figures are based on A/B experiment results, annualized, and include long-term sales/profit based on synthetic controls ($1.6B) and NPV of future cash flows at a 10% discount rate ($3.5B)." data-tip="All figures are based on A/B experiment results, annualized, and include long-term sales/profit based on synthetic controls ($1.6B) and NPV of future cash flows at a 10% discount rate ($3.5B).">1</sup></li>
+              <li>Built, with Jai, <a href="https://github.com/LuthienResearch/luthien-proxy" target="_blank" rel="noopener noreferrer">luthien-proxy</a></li>
+              <li>Raised $125k</li>
+              <li>Principal PMT, Amazon, $4.5B profit<sup class="fn" tabindex="0" role="button" aria-label="Footnote 1: All figures are based on A/B experiment results, annualized, and include long-term sales/profit based on synthetic controls ($1.6B) and NPV of future cash flows at a 10% discount rate ($3.5B)." data-tip="All figures are based on A/B experiment results, annualized, and include long-term sales/profit based on synthetic controls ($1.6B) and NPV of future cash flows at a 10% discount rate ($3.5B).">1</sup></li>
             </ul>
             <div class="elsewhere">
               <a href="https://www.linkedin.com/in/scottwofford/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.83v1.5h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v6.43h-4v-5.7c0-1.36-.03-3.11-1.9-3.11-1.9 0-2.18 1.48-2.18 3.01v5.8h-4v-11Z"/></svg></a>
@@ -277,13 +283,13 @@
         <ul class="angels reveal">
           <li><a href="https://www.linkedin.com/in/swante-scholz-34519312a/" target="_blank" rel="noopener noreferrer">Swante Scholz</a> <span>SWE, Google</span></li>
           <li><a href="https://www.linkedin.com/in/jeremybrenner1/" target="_blank" rel="noopener noreferrer">Jeremy Brenner</a> <span>Product, Polygon</span></li>
-          <li><a href="https://www.linkedin.com/in/tom-divinnie-07964323/" target="_blank" rel="noopener noreferrer">Tom DiVinnie</a> <span>CDO, Habitat Health</span></li>
+          <li><a href="https://www.linkedin.com/in/tom-divinnie-07964323/" target="_blank" rel="noopener noreferrer">Tom Divinnie</a> <span>CDO, Habitat Health</span></li>
           <li><a href="https://www.linkedin.com/in/esteban-jaramillo-948a4119/" target="_blank" rel="noopener noreferrer">Esteban Jaramillo</a> <span>Sr Fin Mgr, Amazon</span></li>
           <li><a href="https://www.linkedin.com/in/chris-porter-25ab068b/" target="_blank" rel="noopener noreferrer">Chris Porter</a> <span>Sr Mgr, PMT, Amazon</span></li>
           <li><a href="https://www.linkedin.com/in/beth-anne-porter-5a491132/" target="_blank" rel="noopener noreferrer">Beth Anne Porter</a> <span>Sr Mgr, PMT, Amazon</span></li>
           <li><a href="https://www.linkedin.com/in/will-reuter-86741415/" target="_blank" rel="noopener noreferrer">Will Reuter</a> <span>Dir of Acct Mgmt, LIFE In The Air</span></li>
           <li><a href="https://www.linkedin.com/in/arjunmishra0491/" target="_blank" rel="noopener noreferrer">Arjun Mishra</a> <span>Applied Sci Mgr, Amazon</span></li>
-          <li><a href="https://www.linkedin.com/in/luisalbertocaballero/" target="_blank" rel="noopener noreferrer">Luis Caballero</a> <span>VP, HelloFresh</span></li>
+          <li><a href="https://www.linkedin.com/in/luisalbertocaballero/" target="_blank" rel="noopener noreferrer">Luis Caballero</a> <span>Head of Agentic Growth, Chewy</span></li>
           <li><a href="https://www.linkedin.com/in/saranya-selvamani/" target="_blank" rel="noopener noreferrer">Saranya Selvamani</a> <span>Founder, Sproutron AI</span></li>
           <li><a href="https://www.linkedin.com/in/espinlaura/" target="_blank" rel="noopener noreferrer">Laura Espin</a> <span>Sr Dir Growth, Eventbrite</span></li>
           <li><a href="https://www.linkedin.com/in/afazoli/" target="_blank" rel="noopener noreferrer">Ana Fazoli</a> <span>Dep Dir Fin, Gates Foundation</span></li>
