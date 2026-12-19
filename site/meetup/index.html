@@ -157,7 +157,7 @@
 
   <!-- ============ SLIDE LIBRARY ============
        Every slide is written once here and has an id.
-       The three options at the bottom of the file are just different orderings of these ids. -->
+       The OPTIONS list at the bottom of the file sets the order of these ids. -->
 
   <section class="slide" id="title">
     <div class="split">
@@ -171,27 +171,6 @@
     </div>
   </section>
 
-  <!-- About me, before Luthien. Time runs down the page (the y axis), one year = 4vmin.
-       Each coloured block is drawn to scale from its start and end year.
-       80,000 Hours is a single point at 2024, near where the timeline stops. No photo. -->
-  <section class="slide" id="about">
-    <p class="kicker">About me</p>
-    <div class="vt">
-      <!-- Year labels on the axis, placed at (year - 2011) * 4vmin from the top. -->
-      <div class="yr" style="top:0vmin">2011</div>
-      <div class="yr" style="top:12vmin">2014</div>
-      <div class="yr" style="top:20vmin">2016</div>
-      <div class="yr" style="top:52vmin">2024</div>
-      <div class="yr" style="top:56vmin">2025</div>
-      <div class="axis"></div>
-      <!-- Ranges -->
-      <div class="blk light" style="top:0vmin;height:12vmin"><img src="../assets/images/logos/fulbright.webp" alt="Fulbright"></div>
-      <div class="blk light" style="top:12vmin;height:8vmin"><img src="../assets/images/logos/uvadarden.svg" alt="UVA Darden"></div>
-      <div class="blk dark" style="top:20vmin;height:36vmin"><img src="../assets/images/logos/amazon-light.svg" alt="Amazon"></div>
-      <!-- Point: 80,000 Hours at 2024 -->
-      <div class="pt" style="top:52vmin"><span class="dot"></span><img src="../assets/images/logos/80000-hours.png" alt=""><span class="word">80,000 Hours</span></div>
-    </div>
-  </section>
 
   <!-- About me, horizontal version of the same timeline. Time runs left to right, one year = 8vmin, drawn to scale.
        Keep either this slide or the vertical one ("about") and delete the other id from the OPTIONS lists. -->
@@ -287,13 +266,6 @@
     <p class="src">Source: <a href="https://luthienresearch.org/blog/2026-theory-of-change/">Luthien, 2026 Theory of Change, Theory of Impact</a></p>
   </section>
 
-  <section class="slide" id="two-problems">
-    <p class="kicker">Two complementary problems</p>
-    <p><strong class="big">Investigation.</strong> It is difficult to reliably and reproducibly work out what agents did or could do. The evidence is large and could be split across teams of agents, obscured, and possibly incomplete or altered.</p>
-    <p><strong class="big">Testing.</strong> Control evaluations lag how AI is deployed inside frontier labs. It is challenging for evaluators to assess whether the controls would catch a real incident, so controls appear stronger than they actually are.</p>
-    <p>Anthropic recently demonstrated that harness red-teaming agents cause production monitors to fail in <strong>over 55% of attacks</strong>.</p>
-    <p class="src">Sources: <a href="https://luthienresearch.org/blog/2026-theory-of-change/">Luthien, 2026 Theory of Change</a> · <a href="https://alignment.anthropic.com/2026/red-teaming-auto-mode/">Anthropic, red-teaming auto mode</a></p>
-  </section>
 
   <section class="slide" id="what-to-do">
     <p class="kicker">What could I do about it?</p>
@@ -357,7 +329,7 @@
   <div id="overview" hidden>
     <h2>Where the deck stands</h2>
     <div class="ovwrap"><table id="ovtable"></table><div id="ovdec"></div></div>
-    <p class="ovnote">Filled cell = the slide is in that option, and the number is its position. Click a cell to open that slide. Press <strong>o</strong> to close.</p>
+    <p class="ovnote">Click a number to open that slide. Press <strong>o</strong> to close.</p>
   </div>
 
   <!-- Footer: pick an option (A, B or C) and see where you are. -->
@@ -369,9 +341,7 @@
   <script>
     // The three options. Each is a name plus the slide ids in the order they are shown.
     var OPTIONS = {
-      a: { name: "A: two questions", slides: ["title", "about-h", "map", "incident", "slop", "threat", "perplexity-metr", "big-deal", "evaluators", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
-      b: { name: "B: one incident", slides: ["title", "about-h", "map", "incident", "slop", "threat", "perplexity-metr", "big-deal", "two-problems", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
-      c: { name: "C: evaluators first", slides: ["title", "about-h", "map", "evaluators", "incident", "slop", "threat", "perplexity-metr", "two-problems", "proxy", "control-tower", "assurance", "close"] }
+      a: { name: "slides", slides: ["title", "about-h", "map", "incident", "slop", "threat", "perplexity-metr", "big-deal", "evaluators", "what-to-do", "proxy", "control-tower", "assurance", "close"] }
     };
 
     // The option and slide number live in the address bar (for example #b-3),
@@ -437,8 +407,7 @@
       "assurance": "done; Minerval screenshot", "close": "done" };
     // Decisions still open, listed under the table.
     var DECISIONS = [
-      "Which option: A (14 slides), B (14) or C (13).",
-      "What to cut: 14 slides is too many for 20 minutes. Candidates: METR extension chart, What's the big deal?",
+      "What to cut: 14 slides for 20 minutes is tight. Candidates: What's the big deal?, METR chart.",
             "Christiano's two Hinton slides (third-party engagements, legislation timeline): add or leave out.",
       "Publish: the deck is only on this laptop until the pull request is merged."
     ];
@@ -460,7 +429,7 @@
           var n = OPTIONS[k].slides.indexOf(id);
           html += n >= 0 ? "<td class='in' data-opt='" + k + "' data-pos='" + n + "'>" + (n + 1) + "</td>" : "<td></td>";
         });
-        html += "<td class='tag'>" + (count === keys.length ? "shared" : "only " + keys.filter(function (k) { return OPTIONS[k].slides.indexOf(id) >= 0; }).join(", ").toUpperCase()) + "</td><td class='st" + (/done/.test(STATUS[id] || "") ? "" : " warn") + "'>" + (STATUS[id] || "") + "</td></tr>";
+        html += "<td class='tag'>" + (count === keys.length ? "" : "only " + keys.filter(function (k) { return OPTIONS[k].slides.indexOf(id) >= 0; }).join(", ").toUpperCase()) + "</td><td class='st" + (/done/.test(STATUS[id] || "") ? "" : " warn") + "'>" + (STATUS[id] || "") + "</td></tr>";
       });
       document.getElementById("ovtable").innerHTML = html;
       document.getElementById("ovdec").innerHTML = "<h3>Decisions that remain</h3><ol>" + DECISIONS.map(function (d) { return "<li>" + d + "</li>"; }).join("") + "</ol>";
