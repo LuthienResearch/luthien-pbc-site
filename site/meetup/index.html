@@ -152,6 +152,12 @@
     .lessonline { font-size: 5.4vmin; line-height: 1.12; margin: 0 0 2.2vmin; max-width: none; padding-right: 26vmin; }
     .outline li { font-family: 'Raleway', sans-serif; font-weight: 700; color: var(--head); font-size: 5vmin; line-height: 1.2; margin-bottom: 3vmin; max-width: none; }
     .outline li::marker { color: var(--flow); }
+    .split.ct { grid-template-columns: 1fr 1fr; gap: 4vmin; align-items: center; }
+    .split.ct .shot { max-height: 52vmin; width: 100%; object-fit: contain; }
+    .subheads { margin: 0 0 0 1.2em; }
+    .subheads li { font-size: 3.2vmin; line-height: 1.3; margin-bottom: 1.8vmin; color: var(--head); max-width: none; }
+    .subheads li::marker { color: var(--flow); }
+    .subheads li.plain { list-style: none; margin-left: -1.2em; color: var(--text); }
     .logo { position: fixed; top: 3.5vmin; right: 4vmin; height: 4.5vmin; opacity: 0.8; }
   </style>
 </head>
@@ -303,10 +309,19 @@
 
   <section class="slide" id="control-tower">
     <p class="kicker">Lesson 2 · Control Tower, with Redwood Research</p>
-    <h2 class="lessonline">Safety tooling moves at the speed of its scarcest people, not its code.</h2>
-    <!-- Screenshot of the Control Leaderboard: safety against usefulness for each control protocol. -->
-    <img class="shot chart" style="max-height:54vmin" src="control-leaderboard.png" alt="Control Leaderboard, Control Evals tab: a Safety vs Usefulness chart at a 1% audit budget, with one line per control protocol and one marker shape per trusted model.">
-    <p class="src">Source: <a href="https://control-leaderboard.redwoodresearch.org">Control Leaderboard</a> · <a href="https://github.com/linuxarena/control-tower">github.com/linuxarena/control-tower</a></p>
+    <h2 class="lessonline">AI safety software infra is useful, but has unique development lifecycle</h2>
+    <!-- Left: the section headings of the "Announcing Control Tower" post, word for word. Right: the Control Leaderboard. -->
+    <div class="split ct">
+      <ol class="subheads">
+        <li>We port settings and protocols from existing research</li>
+        <li>Compare models, protocols and monitors plus download the data</li>
+        <li>We maintain the framework and the leaderboard, so ported work can be rerun as new models and environments arrive</li>
+        <li class="plain">Roadmap</li>
+        <li class="plain">Try it out and share your feedback</li>
+      </ol>
+      <img class="shot chart" src="control-leaderboard.png" alt="Control Leaderboard, Control Evals tab: a Safety vs Usefulness chart at a 1% audit budget, with one line per control protocol and one marker shape per trusted model.">
+    </div>
+    <p class="src">Source: <a href="https://www.lesswrong.com/posts/Yfm9AzioS9azgce8T/announcing-control-tower">Announcing Control Tower (LessWrong)</a> · <a href="https://control-leaderboard.redwoodresearch.org">Control Leaderboard</a> · <a href="https://github.com/linuxarena/control-tower">github.com/linuxarena/control-tower</a></p>
   </section>
 
   <section class="slide" id="assurance">
