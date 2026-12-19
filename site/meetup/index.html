@@ -87,6 +87,23 @@
     .vt .pt .dot { width: 2.4vmin; height: 2.4vmin; border-radius: 50%; background: var(--crit); margin-right: 1vmin; }
     .vt .pt img { height: 6vmin; }
     .vt .pt .word { font-family: 'Raleway', sans-serif; font-weight: 700; color: var(--head); font-size: 3.6vmin; white-space: nowrap; }
+    /* Title slide: talk title on the left, Luma event card on the right. */
+    .split { display: grid; grid-template-columns: 1fr 46vmin; gap: 5vmin; align-items: center; }
+    .split h1 { font-size: 6vmin; }
+    .luma { width: 46vmin; height: 74vmin; border: 1px solid var(--line); border-radius: 1.5vmin; background: var(--panel); }
+
+    /* Overview table. */
+    #overview { position: absolute; inset: 0; padding: 5vmin 9vmin 7vmin; overflow: auto; background: var(--bg); z-index: 4; }
+    #overview h2 { font-size: 4vmin; margin-bottom: 2vmin; }
+    #ovtable { border-collapse: collapse; font-family: 'JetBrains Mono', monospace; font-size: 2.1vmin; }
+    #ovtable th, #ovtable td { padding: 0.9vmin 1.6vmin; border-bottom: 1px solid var(--line); text-align: center; }
+    #ovtable th { color: var(--head); font-weight: 500; }
+    #ovtable td.name { text-align: left; color: var(--text); font-family: 'Lora', serif; font-size: 2.6vmin; }
+    #ovtable td.tag { color: var(--dim); text-align: left; }
+    #ovtable td.in { background: var(--flow); color: var(--bg); cursor: pointer; font-weight: 500; }
+    #ovtable tr.shared td.in { background: var(--panel); color: var(--head); outline: 1px solid var(--line); }
+    #ovtable tr.shared td.tag { color: var(--flow); }
+    .ovnote { font-size: 2.2vmin; color: var(--dim); margin-top: 2vmin; max-width: none; }
     .logo { position: fixed; top: 3.5vmin; right: 4vmin; height: 4.5vmin; opacity: 0.8; }
   </style>
 </head>
@@ -98,9 +115,15 @@
        The three options at the bottom of the file are just different orderings of these ids. -->
 
   <section class="slide" id="title">
-    <p class="kicker">Seattle AI Safety Meetup · Dec 18, 2026</p>
-    <h1>Lessons building applied AI control</h1>
-    <p>Scott Wofford, co-founder of <a href="https://luthienresearch.org">Luthien</a></p>
+    <div class="split">
+      <div>
+        <p class="kicker">Seattle AI Safety Meetup · Dec 18, 2026</p>
+        <h1>Lessons building applied AI control</h1>
+        <p>Scott Wofford, co-founder of <a href="https://luthienresearch.org">Luthien</a></p>
+      </div>
+      <!-- The event card from Luma. It is a live embed, so it needs an internet connection. -->
+      <iframe class="luma" src="https://luma.com/embed/event/evt-D7yzPpADVi1BveI/simple" title="Seattle AI Safety/Alignment Claude Meetup on Luma" allow="fullscreen"></iframe>
+    </div>
   </section>
 
   <!-- About me, before Luthien. Time runs down the page (the y axis), one year = 4vmin.
@@ -239,6 +262,15 @@
     <p style="margin-top:4vmin">Scott Wofford · scott@luthienresearch.org · these slides: luthienresearch.org/meetup</p>
   </section>
 
+
+  <!-- OVERVIEW: one row per slide, one column per option. A filled cell shows where that slide comes in that option.
+       Rows used by all three options are marked "shared". Click a cell to jump to that slide. Press o to open or close. -->
+  <div id="overview" hidden>
+    <h2>Which slides each option uses</h2>
+    <table id="ovtable"></table>
+    <p class="ovnote">Filled cell = the slide is in that option, and the number is its position. Click a cell to open that slide. Press <strong>o</strong> to close.</p>
+  </div>
+
   <!-- Footer: pick an option (A, B or C) and see where you are. -->
   <div class="bar">
     <div id="opts"></div>
@@ -298,6 +330,58 @@
       if (e.target.closest("a, button")) return;
       go(e.clientX < window.innerWidth / 3 ? -1 : 1);
     });
+
+
+    // ---- Overview ----
+    // Short human names for each slide id, used only in the overview table.
+    var NAMES = { "title": "Title, with the event card", "about": "About me: timeline", "map": "aisafety.com/map", "mission": "Our mission",
+      "incident": "Hugging Face incident", "big-deal": "What's the big deal?", "evaluators": "Who checks? Too few evaluators",
+      "two-problems": "Two problems: investigation and testing", "what-to-do": "What could I do about it?",
+      "proxy": "Lesson 1: the proxy", "control-tower": "Lesson 2: Control Tower", "assurance": "Lesson 3: tools for evaluators", "close": "Join us" };
+
+    function buildOverview() {
+      var keys = Object.keys(OPTIONS);
+      // Row order: follow option A, then add slides that only the other options use, each after the slide that precedes it there.
+      var rows = OPTIONS.a.slides.slice();
+      keys.forEach(function (k) {
+        OPTIONS[k].slides.forEach(function (id, i) {
+          if (rows.indexOf(id) < 0) { var prev = rows.indexOf(OPTIONS[k].slides[i - 1]); rows.splice(prev + 1, 0, id); }
+        });
+      });
+      var html = "<tr><th></th>" + keys.map(function (k) { return "<th>" + OPTIONS[k].name + "</th>"; }).join("") + "<th></th></tr>";
+      rows.forEach(function (id) {
+        var count = keys.filter(function (k) { return OPTIONS[k].slides.indexOf(id) >= 0; }).length;
+        html += "<tr class='" + (count === keys.length ? "shared" : "") + "'><td class='name'>" + (NAMES[id] || id) + "</td>";
+        keys.forEach(function (k) {
+          var n = OPTIONS[k].slides.indexOf(id);
+          html += n >= 0 ? "<td class='in' data-opt='" + k + "' data-pos='" + n + "'>" + (n + 1) + "</td>" : "<td></td>";
+        });
+        html += "<td class='tag'>" + (count === keys.length ? "shared" : "only " + keys.filter(function (k) { return OPTIONS[k].slides.indexOf(id) >= 0; }).join(", ").toUpperCase()) + "</td></tr>";
+      });
+      document.getElementById("ovtable").innerHTML = html;
+    }
+
+    function toggleOverview(force) {
+      var el = document.getElementById("overview");
+      el.hidden = (force === undefined) ? !el.hidden : !force;
+    }
+
+    // Clicking a filled cell opens that slide in that option.
+    document.getElementById("ovtable").addEventListener("click", function (e) {
+      var c = e.target.closest("td.in"); if (!c) return;
+      e.stopPropagation(); opt = c.dataset.opt; pos = parseInt(c.dataset.pos, 10); toggleOverview(false); show();
+    });
+    document.getElementById("overview").addEventListener("click", function (e) { e.stopPropagation(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "o") toggleOverview(); });
+
+    // An "overview" button next to the option buttons.
+    (function () {
+      var b = document.createElement("button"); b.textContent = "overview (o)";
+      b.onclick = function (e) { e.stopPropagation(); toggleOverview(); };
+      document.getElementById("opts").appendChild(b);
+    })();
+    buildOverview();
+    if (location.hash === "#overview") toggleOverview(true);
 
     window.addEventListener("hashchange", function () { readHash(); show(); });
     readHash(); show();
