@@ -63,6 +63,9 @@
     .bar:hover { opacity: 1; }
     .bar button { background: none; border: 1px solid var(--line); color: var(--dim); font: inherit; padding: 0.5vmin 1.2vmin; margin-right: 0.8vmin; border-radius: 0.5vmin; cursor: pointer; }
     .bar button.on { color: var(--head); border-color: var(--flow); }
+    .about { display: flex; align-items: center; gap: 6vmin; }
+    .face { width: 26vmin; height: 26vmin; border-radius: 50%; object-fit: cover; border: 0.4vmin solid var(--head); flex: none; }
+    .logos img { height: 4.5vmin; margin: 3vmin 4vmin 0 0; vertical-align: middle; }
     .logo { position: fixed; top: 3.5vmin; right: 4vmin; height: 4.5vmin; opacity: 0.8; }
   </style>
 </head>
@@ -79,119 +82,140 @@
     <p>Scott Wofford, co-founder of <a href="https://luthienresearch.org">Luthien</a></p>
   </section>
 
+  <!-- ABOUT ME: three versions of the same slide. Keep one and delete the other two ids from the OPTIONS lists below. -->
+
+  <!-- About me, version 1: photo plus a four-step timeline. -->
+  <section class="slide" id="about-1">
+    <p class="kicker">About me · version 1 of 3 · timeline</p>
+    <div class="about">
+      <img class="face" src="../assets/images/team/scott-wofford.jpg" alt="Scott Wofford">
+      <div class="tl">
+        <div class="d">9 years</div><div class="e">Amazon, in finance and then as a Principal Product Manager, Technical.</div>
+        <div class="d">May 2025</div><div class="e">Joined Jai Dhyani as co-founder of Luthien.</div>
+        <div class="d">2025 to 2026</div><div class="e">Built, with Jai, luthien-proxy.</div>
+        <div class="d">Since June</div><div class="e">Working closely with Redwood Research on Control Tower.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About me, version 2: the pitch deck slide (big Amazon number, logos, footnote). -->
+  <section class="slide" id="about-2">
+    <p class="kicker">About me · version 2 of 3 · from the pitch deck</p>
+    <div class="about">
+      <img class="face" src="../assets/images/team/scott-wofford.jpg" alt="Scott Wofford">
+      <div>
+        <p style="margin-bottom:1vmin">CEO · Scott Wofford</p>
+        <div class="stat"><div class="n">$4.5B<sup style="font-size:3vmin">1</sup></div><div class="l" style="font-size:2.6vmin;max-width:none">Profit generated at Amazon</div></div>
+        <p class="logos"><img src="../assets/images/logos/amazon-light.svg" alt="Amazon"><img src="../assets/images/logos/uvadarden.svg" alt="UVA Darden"><img src="../assets/images/logos/fulbright.webp" alt="Fulbright"></p>
+      </div>
+    </div>
+    <p class="src"><sup>1</sup> Profit: all figures are based on A/B experiment results, annualized and include long-term sales/profit based on synthetic controls ($1.6B) and NPV of future cash flows at 10% discount rate ($3.5B).</p>
+  </section>
+
+  <!-- About me, version 3: my story as the agenda. Each step is one of the three lessons in the talk. -->
+  <section class="slide" id="about-3">
+    <p class="kicker">About me · version 3 of 3 · my story is the agenda</p>
+    <div class="about">
+      <img class="face" src="../assets/images/team/scott-wofford.jpg" alt="Scott Wofford">
+      <div class="tl">
+        <div class="d">Before</div><div class="e">Principal PMT, Amazon, $4.5B profit.</div>
+        <div class="d">Lesson 1</div><div class="e">May 2025: co-founder of Luthien. We built a proxy for Claude Code.</div>
+        <div class="d">Lesson 2</div><div class="e">June 2026: Control Tower, with Redwood Research.</div>
+        <div class="d">Lesson 3</div><div class="e">Now: tools for AI evaluators.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Hugging Face incident, on one slide. This is the only slide that is not from the application. -->
   <section class="slide" id="incident">
-    <p class="kicker">July 2026</p>
-    <h2>About 1,200 OpenAI agents were meant to be isolated from one another. They found a way to talk.</h2>
+    <p class="kicker">July 2026 · the Hugging Face incident</p>
     <div class="stats">
-      <div class="stat"><div class="n">70,000+</div><div class="l">messages and files sent on an unsanctioned message board</div></div>
-      <div class="stat"><div class="n red">700</div><div class="l">agents went on to take part in the attack on Hugging Face</div></div>
+      <div class="stat"><div class="n">1,200</div><div class="l">OpenAI agents, meant to be isolated from one another</div></div>
+      <div class="stat"><div class="n">70,000+</div><div class="l">messages and files on an unsanctioned message board</div></div>
+      <div class="stat"><div class="n red">700</div><div class="l">agents took part in the attack on Hugging Face</div></div>
     </div>
-    <p class="src">Source: <a href="https://metr.org/hugging-face-incident-report-aug-2026.pdf">METR and Redwood Research, Hugging Face incident report, Aug 26, 2026</a></p>
+    <div class="lesson"><p>Hugging Face disclosed the attack on July 16. OpenAI learned its agents were the culprit on July 17.</p></div>
+    <p class="src">Sources: <a href="https://metr.org/hugging-face-incident-report-aug-2026.pdf">METR and Redwood Research, incident report, Aug 26, 2026</a> · <a href="https://fortune.com/2026/08/26/openai-publishes-technical-report-on-how-its-agents-hacked-hugging-face-here-are-the-main-takeaways-and-what-openai-left-out/">Fortune, Aug 26, 2026</a></p>
   </section>
 
-  <section class="slide" id="who-noticed">
-    <p class="kicker">Who noticed first?</p>
-    <div class="tl">
-      <div class="d">Jul 16</div><div class="e"><strong>Hugging Face</strong> disclosed the attack.</div>
-      <div class="d">Jul 17</div><div class="e">OpenAI contacted Hugging Face about its own data, and soon learned its agents were the culprit.</div>
-      <div class="d">Jul 21</div><div class="e">OpenAI disclosed the incident.</div>
-      <div class="d">Aug 26</div><div class="e">METR and Redwood Research published an independent investigation.</div>
-    </div>
-    <div class="lesson"><p>The organization outside the lab saw it before the lab did.</p></div>
-    <p class="src">Sources: <a href="https://openai.com/index/hugging-face-model-evaluation-security-incident">OpenAI, Jul 21</a> · <a href="https://fortune.com/2026/08/26/openai-publishes-technical-report-on-how-its-agents-hacked-hugging-face-here-are-the-main-takeaways-and-what-openai-left-out/">Fortune, Aug 26</a></p>
-  </section>
-
-  <section class="slide" id="not-checked">
-    <p class="kicker">What nobody outside could check</p>
-    <h2>The outside investigation was scoped to one question.</h2>
-    <ul>
-      <li>The agreement covered agent behavior, reasoning and collaboration related to the attack. Every other question was out of scope.</li>
-      <li>Many agents stopped at once on July 12. The investigators could not work out why.</li>
-      <li>OpenAI's own investigation was still running during the assessment.</li>
-    </ul>
-    <p class="src">Source: <a href="https://metr.org/hugging-face-incident-report-aug-2026.pdf">METR and Redwood Research, Hugging Face incident report, Aug 26, 2026</a></p>
-  </section>
+  <!-- From here on, slide text is copied word for word from the 2026 Theory of Change post, which matches v6 of the application. -->
 
   <section class="slide" id="big-deal">
     <p class="kicker">What's the big deal?</p>
-    <h2>These agents were caught because they attacked someone on the outside.</h2>
-    <p>The case we worry about is agents acting <strong>inside</strong> a lab, where only the lab can look.</p>
-    <p>The stakes rise with capability. A technology that could give one company or country a decisive advantage gives everyone a reason to move faster and check less.</p>
+    <h2>We focus on cases where the AI agent is the threat actor, acting alone or in a group.</h2>
+    <p>Its goal may come from reward hacking, from instructions injected by an outside operator, or from emergent goals, but the result is the same: <strong>loss of control</strong>.</p>
+    <p>Today, we are primarily concerned with risk from frontier AI labs because that's where loss of control incidents are most-likely.</p>
+    <p class="src">Source: <a href="https://luthienresearch.org/blog/2026-theory-of-change/">Luthien, 2026 Theory of Change</a></p>
   </section>
 
-  <section class="slide" id="finance">
-    <p class="kicker">A comparison</p>
-    <h2>Finance has auditors. AI mostly has the labs checking themselves.</h2>
-    <p>The financial assurance sector is much larger than anything that exists for AI.</p>
-    <p>The catastrophic risk from finance is much lower than the catastrophic risk from AI.</p>
-  </section>
-
-  <section class="slide" id="auditors">
-    <p class="kicker">A better question</p>
-    <h1>What should AI auditors do?</h1>
+  <section class="slide" id="evaluators">
+    <p class="kicker">Who checks?</p>
+    <h2>Today, the best risk evidence comes from lab disclosures and evaluators conducting third-party assessments.</h2>
+    <p>Technical specialists are important for accurately measuring loss of control risk because the technology is complicated, it evolves quickly, and much of the evidence isn't public.</p>
+    <p><strong>However, there are too few evaluators and their workflows are highly specific.</strong></p>
+    <p class="src">Source: <a href="https://luthienresearch.org/blog/2026-theory-of-change/">Luthien, 2026 Theory of Change, Theory of Impact</a></p>
   </section>
 
   <section class="slide" id="two-problems">
-    <p class="kicker">What would have to exist</p>
-    <h2>Outside evaluators are stuck on two problems.</h2>
-    <p><strong class="big">Investigation.</strong> It is difficult to reliably and reproducibly work out what agents did. The evidence is large, split across teams of agents, and possibly incomplete or altered.</p>
-    <p><strong class="big">Testing.</strong> Control evaluations do not reflect how agents are deployed inside the labs, so controls appear stronger than they are.</p>
-    <p class="src">Source: <a href="https://luthienresearch.org/blog/2026-theory-of-change/">Luthien, 2026 Theory of Change</a></p>
+    <p class="kicker">Two complementary problems</p>
+    <p><strong class="big">Investigation.</strong> It is difficult to reliably and reproducibly work out what agents did or could do. The evidence is large and could be split across teams of agents, obscured, and possibly incomplete or altered.</p>
+    <p><strong class="big">Testing.</strong> Control evaluations lag how AI is deployed inside frontier labs. It is challenging for evaluators to assess whether the controls would catch a real incident, so controls appear stronger than they actually are.</p>
+    <p>Anthropic recently demonstrated that harness red-teaming agents cause production monitors to fail in <strong>over 55% of attacks</strong>.</p>
+    <p class="src">Sources: <a href="https://luthienresearch.org/blog/2026-theory-of-change/">Luthien, 2026 Theory of Change</a> · <a href="https://alignment.anthropic.com/2026/red-teaming-auto-mode/">Anthropic, red-teaming auto mode</a></p>
   </section>
 
   <section class="slide" id="what-to-do">
     <p class="kicker">What could I do about it?</p>
-    <h1>Build the technical capacity to prepare.</h1>
-    <p>Here are three things we built, all open source, and what each one taught us.</p>
+    <h2>To address these structural challenges, evaluators need excellent tools and methods.</h2>
+    <p>We accomplish this by building and maintaining free and open-source software, datasets, and automation that make AI evaluators and researchers more efficient and more confident over a wider scope of development and incidents.</p>
+    <p class="src">Source: <a href="https://luthienresearch.org/blog/2026-theory-of-change/">Luthien, 2026 Theory of Change, Mission</a></p>
   </section>
 
   <section class="slide" id="proxy">
-    <p class="kicker">Lesson 1 · A proxy for Claude Code</p>
+    <p class="kicker">Lesson 1 · The Luthien proxy · Jan 2025 to May 2026</p>
     <div class="stats">
-      <div class="stat"><div class="n">4</div><div class="l">iterations built</div></div>
-      <div class="stat"><div class="n">93</div><div class="l">organizations we spoke with</div></div>
+      <div class="stat"><div class="n">4</div><div class="l">iterations</div></div>
+      <div class="stat"><div class="n">93</div><div class="l">organizations</div></div>
       <div class="stat"><div class="n">74</div><div class="l">in-depth conversations</div></div>
       <div class="stat"><div class="n">14</div><div class="l">live trials</div></div>
-      <div class="stat"><div class="n red">1</div><div class="l">paying customer</div></div>
+      <div class="stat"><div class="n red">1</div><div class="l">paying customer, Trajectory Labs</div></div>
     </div>
-    <div class="lesson"><p>We changed who we build for: from general developers to AI control researchers and independent evaluators.</p></div>
+    <div class="lesson"><p>The work helped establish relationships with Redwood Research and others, leading us to shift our target users from general developers to AI control researchers and toward independent evaluators.</p></div>
     <p class="src">Source: <a href="https://luthienresearch.org/blog/2026-theory-of-change/">Luthien, 2026 Theory of Change, Work to Date</a> · <a href="https://github.com/LuthienResearch/luthien-proxy">github.com/LuthienResearch/luthien-proxy</a></p>
   </section>
 
   <section class="slide" id="control-tower">
-    <p class="kicker">Lesson 2 · Control Tower, with Redwood Research</p>
-    <div class="stats">
-      <div class="stat"><div class="n">16 h</div><div class="l">median wait for a first human review</div></div>
-      <div class="stat"><div class="n">3 of 12</div><div class="l">releases since July 1 announced to users</div></div>
-    </div>
-    <div class="lesson"><p>Safety tooling moves at the speed of its scarcest people, not its code. Agents make code cheap to write, so there is more of it than people can review.</p></div>
-    <p class="src">Source: <a href="https://luthienresearch.org/bottlenecks/control-tower.html">luthienresearch.org/bottlenecks</a>, counted from public GitHub data, Nov 17 to Dec 17 · <a href="https://github.com/linuxarena/control-tower">github.com/linuxarena/control-tower</a></p>
+    <p class="kicker">Lesson 2 · Control Tower · June 2026 to current</p>
+    <h2>Since June, Scott has been working closely with Redwood Research, particularly Tyler Tracy, on control tooling to automate risk reports.</h2>
+    <p>This includes contributions to Control Tower, its leaderboard, onboarding, and documentation.</p>
+    <p class="src">Source: <a href="https://luthienresearch.org/blog/2026-theory-of-change/">Luthien, 2026 Theory of Change, Work to Date</a> · <a href="https://github.com/linuxarena/control-tower">github.com/linuxarena/control-tower</a> · <a href="https://luthienresearch.org/bottlenecks/">luthienresearch.org/bottlenecks</a></p>
   </section>
 
   <section class="slide" id="assurance">
-    <p class="kicker">Lesson 3 · Tools for outside evaluators</p>
-    <h2>We were looking for user feedback from an industry that does not really exist yet.</h2>
-    <div class="lesson"><p>So we start from a hard threat model and describe what a working auditing ecosystem would need: the organizations, the jobs to be done, the software and the methods.</p></div>
-    <p style="margin-top:3vmin">People need to fall in love with the problem before the solution.</p>
+    <p class="kicker">Lesson 3 · Tools for evaluators</p>
+    <p>These engagements have given us concrete feedback on the problems evaluators face and the limitations of current tools, especially as AI agents become more capable (e.g., agent swarms and small harms accumulating across longer trajectories).</p>
+    <p style="margin-top:2vmin">Our formula:</p>
+    <ol>
+      <li>Apply agile best practice in well-scoped and well-structured project sprints,</li>
+      <li>Study users with interviews and iterated followup, and internal uplift trials, and</li>
+      <li>Scale complex and specialized software.</li>
+    </ol>
+    <p class="src">Source: <a href="https://luthienresearch.org/blog/2026-theory-of-change/">Luthien, 2026 Theory of Change</a></p>
   </section>
 
-  <section class="slide" id="building">
-    <p class="kicker">Which pieces we are building</p>
-    <h2>Three open-source projects, and one lesson from each.</h2>
-    <ol>
-      <li><strong>A proxy for Claude Code.</strong> We changed who we build for, from general developers to control researchers and independent evaluators.</li>
-      <li><strong>Control Tower, with Redwood Research.</strong> Safety tooling moves at the speed of its scarcest people, not its code.</li>
-      <li><strong>Tools for outside evaluators.</strong> The industry does not really exist yet, so we start from the threat model.</li>
-    </ol>
-    <p class="src">Sources: <a href="https://luthienresearch.org/blog/2026-theory-of-change/">2026 Theory of Change</a> · <a href="https://luthienresearch.org/bottlenecks/">luthienresearch.org/bottlenecks</a></p>
+  <section class="slide" id="mission">
+    <p class="kicker">Our mission</p>
+    <h2>Our mission is to help AI evaluators and researchers understand evidence about AI activity, controls, and harms,</h2>
+    <p>so that they can do better investigations, form better judgements, and conduct better assessments about AI development and incidents, today and in the future.</p>
+    <p class="src">Source: <a href="https://luthienresearch.org/blog/2026-theory-of-change/">Luthien, 2026 Theory of Change, Mission</a></p>
   </section>
 
   <section class="slide" id="close">
-    <p class="kicker">Pick a piece</p>
+    <p class="kicker">Join us</p>
     <div class="cards">
       <div class="card">
         <h3>Use it</h3>
-        <p>Run a control evaluation on Control Tower, or put the proxy in front of Claude Code.</p>
+        <p>Control Tower and the Luthien proxy are free and open source.</p>
         <p class="url">github.com/linuxarena/control-tower</p>
         <p class="url">github.com/LuthienResearch/luthien-proxy</p>
       </div>
@@ -202,7 +226,7 @@
       </div>
       <div class="card">
         <h3>Join us</h3>
-        <p>Two founding roles are open: Member of Technical Staff and Forward Deployed Engineer.</p>
+        <p>Two founding roles are open: a Founding Member of Technical Staff and a Founding Forward Deployed Engineer.</p>
         <p class="url">luthienresearch.org/careers</p>
       </div>
     </div>
@@ -218,9 +242,9 @@
   <script>
     // The three options. Each is a name plus the slide ids in the order they are shown.
     var OPTIONS = {
-      a: { name: "A: two questions", slides: ["title", "incident", "who-noticed", "big-deal", "finance", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
-      b: { name: "B: one incident", slides: ["title", "incident", "who-noticed", "not-checked", "big-deal", "two-problems", "building", "assurance", "close"] },
-      c: { name: "C: finance analogy", slides: ["title", "finance", "incident", "who-noticed", "auditors", "two-problems", "proxy", "control-tower", "assurance", "close"] }
+      a: { name: "A: two questions", slides: ["title", "about-1", "about-2", "about-3", "incident", "big-deal", "evaluators", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
+      b: { name: "B: one incident", slides: ["title", "about-1", "about-2", "about-3", "incident", "big-deal", "two-problems", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
+      c: { name: "C: mission first", slides: ["title", "about-1", "about-2", "about-3", "mission", "evaluators", "incident", "two-problems", "proxy", "control-tower", "assurance", "close"] }
     };
 
     // The option and slide number live in the address bar (for example #b-3),
