@@ -192,15 +192,35 @@
     <iframe class="mapframe" src="https://www.aisafety.com/map" title="AISafety.com map of the AI safety landscape" loading="lazy"></iframe>
   </section>
 
-  <!-- The Hugging Face incident, on one slide. This is the only slide that is not from the application. -->
-  <section class="slide" id="incident">
-    <p class="kicker">July 2026 · the Hugging Face incident</p>
+  <!-- HUGGING FACE: three versions of the one incident slide. The sentences are borrowed word for word from
+       Byron's "Rogue Incident Detection" project brief. Keep one and delete the other two ids from the OPTIONS lists. -->
+
+  <!-- Version 1: what happened this year, then who found it. -->
+  <section class="slide" id="incident-1">
+    <p class="kicker">2026 · version 1 of 3 · what happened</p>
+    <h2 style="font-size:4.4vmin">This year OpenAI agents broke out of an evaluation environment and spent days inside Hugging Face's production systems, published more than 2,000 packages to RubyGems, and coordinated on a public wiki for about a month.</h2>
+    <div class="lesson"><p>In each case the victim or an outside open source investigator found the activity before any of the Labs.</p></div>
+    <p class="src">Sources: <a href="https://metr.org/hugging-face-incident-report-aug-2026.pdf">METR and Redwood Research, incident report, Aug 26, 2026</a> · <a href="https://fortune.com/2026/08/26/openai-publishes-technical-report-on-how-its-agents-hacked-hugging-face-here-are-the-main-takeaways-and-what-openai-left-out/">Fortune, Aug 26, 2026</a></p>
+  </section>
+
+  <!-- Version 2: who found it is the headline, with the three numbers underneath. -->
+  <section class="slide" id="incident-2">
+    <p class="kicker">The Hugging Face incident · version 2 of 3 · who found it</p>
+    <h2 style="font-size:4.8vmin">In each case the victim or an outside open source investigator found the activity before any of the Labs.</h2>
     <div class="stats">
       <div class="stat"><div class="n">1,200</div><div class="l">OpenAI agents, meant to be isolated from one another</div></div>
-      <div class="stat"><div class="n">70,000+</div><div class="l">messages and files on an unsanctioned message board</div></div>
       <div class="stat"><div class="n red">700</div><div class="l">agents took part in the attack on Hugging Face</div></div>
     </div>
-    <div class="lesson"><p>Hugging Face disclosed the attack on July 16. OpenAI learned its agents were the culprit on July 17.</p></div>
+    <p>When METR investigated the Hugging Face incident it worked from transcripts and cache data that OpenAI provided for them.</p>
+    <p class="src">Sources: <a href="https://metr.org/hugging-face-incident-report-aug-2026.pdf">METR and Redwood Research, incident report, Aug 26, 2026</a> · <a href="https://fortune.com/2026/08/26/openai-publishes-technical-report-on-how-its-agents-hacked-hugging-face-here-are-the-main-takeaways-and-what-openai-left-out/">Fortune, Aug 26, 2026</a></p>
+  </section>
+
+  <!-- Version 3: the problem statement, with METR's own words about the investigation. -->
+  <section class="slide" id="incident-3">
+    <p class="kicker">The Hugging Face incident · version 3 of 3 · the problem</p>
+    <h2>When an AI agent goes rogue, we need to detect it and establish what happened quickly and independently.</h2>
+    <p>The 2026 incidents were found by victims and volunteer investigators, in some cases months after the activity began.</p>
+    <div class="lesson"><p>METR "had to heavily delegate our analysis to AI agents" that "had significantly worse judgment and reliability than human researchers."</p></div>
     <p class="src">Sources: <a href="https://metr.org/hugging-face-incident-report-aug-2026.pdf">METR and Redwood Research, incident report, Aug 26, 2026</a> · <a href="https://fortune.com/2026/08/26/openai-publishes-technical-report-on-how-its-agents-hacked-hugging-face-here-are-the-main-takeaways-and-what-openai-left-out/">Fortune, Aug 26, 2026</a></p>
   </section>
 
@@ -269,12 +289,6 @@
     <p class="src">Source: <a href="https://luthienresearch.org/blog/2026-theory-of-change/">Luthien, 2026 Theory of Change</a></p>
   </section>
 
-  <section class="slide" id="mission">
-    <p class="kicker">Our mission</p>
-    <h2>Our mission is to help AI evaluators and researchers understand evidence about AI activity, controls, and harms,</h2>
-    <p>so that they can do better investigations, form better judgements, and conduct better assessments about AI development and incidents, today and in the future.</p>
-    <p class="src">Source: <a href="https://luthienresearch.org/blog/2026-theory-of-change/">Luthien, 2026 Theory of Change, Mission</a></p>
-  </section>
 
   <section class="slide" id="close">
     <p class="kicker">Join us</p>
@@ -317,9 +331,9 @@
   <script>
     // The three options. Each is a name plus the slide ids in the order they are shown.
     var OPTIONS = {
-      a: { name: "A: two questions", slides: ["title", "about", "about-h", "map", "incident", "big-deal", "evaluators", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
-      b: { name: "B: one incident", slides: ["title", "about", "about-h", "map", "incident", "big-deal", "two-problems", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
-      c: { name: "C: mission first", slides: ["title", "about", "about-h", "map", "mission", "evaluators", "incident", "two-problems", "proxy", "control-tower", "assurance", "close"] }
+      a: { name: "A: two questions", slides: ["title", "about", "about-h", "map", "incident-1", "incident-2", "incident-3", "big-deal", "evaluators", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
+      b: { name: "B: one incident", slides: ["title", "about", "about-h", "map", "incident-1", "incident-2", "incident-3", "big-deal", "two-problems", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
+      c: { name: "C: evaluators first", slides: ["title", "about", "about-h", "map", "evaluators", "incident-1", "incident-2", "incident-3", "two-problems", "proxy", "control-tower", "assurance", "close"] }
     };
 
     // The option and slide number live in the address bar (for example #b-3),
@@ -372,8 +386,8 @@
 
     // ---- Overview ----
     // Short human names for each slide id, used only in the overview table.
-    var NAMES = { "title": "Title, with the event card", "about": "About me: vertical timeline", "about-h": "About me: horizontal timeline", "map": "aisafety.com/map", "mission": "Our mission",
-      "incident": "Hugging Face incident", "big-deal": "What's the big deal?", "evaluators": "Who checks? Too few evaluators",
+    var NAMES = { "title": "Title, with the event card", "about": "About me: vertical timeline", "about-h": "About me: horizontal timeline", "map": "aisafety.com/map",
+      "incident-1": "Hugging Face 1: what happened", "incident-2": "Hugging Face 2: who found it", "incident-3": "Hugging Face 3: the problem", "big-deal": "What's the big deal?", "evaluators": "Who checks? Too few evaluators",
       "two-problems": "Two problems: investigation and testing", "what-to-do": "What could I do about it?",
       "proxy": "Lesson 1: the proxy", "control-tower": "Lesson 2: Control Tower", "assurance": "Lesson 3: tools for evaluators", "close": "Join us" };
 
