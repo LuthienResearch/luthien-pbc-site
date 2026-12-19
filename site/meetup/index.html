@@ -133,6 +133,7 @@
     .finders .role { font-family: 'JetBrains Mono', monospace; color: var(--dim); font-size: 1.7vmin; margin-top: 0.6vmin; }
     /* A screenshot shown as large as fits, with rounded corners. */
     .shot { max-height: 68vmin; max-width: 100%; align-self: flex-start; border-radius: 1.5vmin; border: 1px solid var(--line); }
+    .shot.chart { max-height: 72vmin; background: #fff; align-self: center; }
     .logo { position: fixed; top: 3.5vmin; right: 4vmin; height: 4.5vmin; opacity: 0.8; }
   </style>
 </head>
@@ -227,6 +228,29 @@
     <p class="src">Source: <a href="https://x.com/RyanGreenblatt/status/2092692685224325542">Ryan Greenblatt on X, Aug 26, 2026</a></p>
   </section>
 
+  <!-- THREAT MODEL: Paul Christiano's own words (Dwarkesh Podcast, Nov 16, 2026), then OpenAI's chart, then METR's extension of it. -->
+  <section class="slide" id="threat">
+    <p class="kicker">The threat model · Paul Christiano, Nov 2026</p>
+    <h2 style="font-size:4.4vmin">"It's quite likely that if we have a rapid intelligence explosion leading to superintelligence, at some point during that process we'll be <span class="hl-big" style="font-size:1.15em">unable to control</span> the AI systems we're producing."</h2>
+    <p>"Because you train those systems to get a high score on training environments over and over again, they will end up with a motivation to get a high score in training environments."</p>
+    <p>"In order to win the game, the AI has to make sure that you do not notice that it hacked your cluster."</p>
+    <p class="src">Source: <a href="https://www.dwarkesh.com/p/paul-christiano-2">Paul Christiano on the Dwarkesh Podcast, Nov 16, 2026</a></p>
+  </section>
+
+  <!-- OpenAI's chart, shown exactly as published (the image attached to Jakub Pachocki's announcement post). -->
+  <section class="slide" id="perplexity">
+    <p class="kicker">OpenAI, "Perplexity and Intelligence", Nov 22, 2026</p>
+    <img class="shot chart" src="openai-log-perplexity.jpg" alt="OpenAI chart titled Base model log-perplexity. Log-perplexity falls from about 0.99 for GPT-3.5 in 2022 to about 0.76 for GPT-6.2 Astra in late 2026, with an internal model at about 0.73. Dotted lines mark milestones from Fluent conversation to Solved a Millennium Prize math problem. A shaded band below 0.70 is labelled with a question mark.">
+    <p class="src">"I don't know what those capabilities will be, and we may not be testing for them today." Source: <a href="https://openai.com/index/perplexity-and-intelligence/">OpenAI, Perplexity and Intelligence</a></p>
+  </section>
+
+  <!-- METR's version of the same chart, with the recent trend continued as a dotted line into 2027. -->
+  <section class="slide" id="perplexity-metr">
+    <p class="kicker">METR's extension of the same chart, Nov 24, 2026</p>
+    <img class="shot chart" src="metr-log-perplexity-fit.jpg" alt="METR chart titled OpenAI base-model log-perplexity has fallen about 7 times faster since early 2026 than in 2022 to 2025. A two-segment linear fit, with the steeper recent segment continued as a dotted line below 0.70 into mid-2027.">
+    <p class="src">Source: <a href="https://x.com/METR_Evals/status/2125372372039741753">METR on X, Nov 24, 2026</a></p>
+  </section>
+
   <!-- From here on, slide text is copied word for word from the 2026 Theory of Change post, which matches v6 of the application. -->
 
   <section class="slide" id="big-deal">
@@ -261,15 +285,10 @@
   </section>
 
   <section class="slide" id="proxy">
-    <p class="kicker">Lesson 1 · The Luthien proxy · Jan 2025 to May 2026</p>
-    <div class="stats">
-      <div class="stat"><div class="n">4</div><div class="l">iterations</div></div>
-      <div class="stat"><div class="n">93</div><div class="l">organizations</div></div>
-      <div class="stat"><div class="n">74</div><div class="l">in-depth conversations</div></div>
-      <div class="stat"><div class="n">14</div><div class="l">live trials</div></div>
-      <div class="stat"><div class="n red">1</div><div class="l">paying customer, Trajectory Labs</div></div>
-    </div>
-    <div class="lesson"><p>The work helped establish relationships with Redwood Research and others, leading us to shift our target users from general developers to AI control researchers and toward independent evaluators.</p></div>
+    <p class="kicker">Lesson 1 · The Luthien proxy</p>
+    <!-- The "how it works" picture from the Tools page: coding agents on top, Luthien in the middle, the model providers below. -->
+    <img class="shot chart" style="max-height:60vmin" src="../assets/images/how-it-works-with.png" alt="Diagram: people using coding agents, whose requests all pass through Luthien before reaching Anthropic, OpenAI and Google.">
+    <p style="align-self:center;margin-top:2.5vmin;font-family:'JetBrains Mono',monospace;font-size:2.6vmin;color:var(--head)">93 organizations · 14 live trials · 1 paying customer</p>
     <p class="src">Source: <a href="https://luthienresearch.org/blog/2026-theory-of-change/">Luthien, 2026 Theory of Change, Work to Date</a> · <a href="https://github.com/LuthienResearch/luthien-proxy">github.com/LuthienResearch/luthien-proxy</a></p>
   </section>
 
@@ -334,9 +353,9 @@
   <script>
     // The three options. Each is a name plus the slide ids in the order they are shown.
     var OPTIONS = {
-      a: { name: "A: two questions", slides: ["title", "about-h", "map", "incident", "slop", "big-deal", "evaluators", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
-      b: { name: "B: one incident", slides: ["title", "about-h", "map", "incident", "slop", "big-deal", "two-problems", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
-      c: { name: "C: evaluators first", slides: ["title", "about-h", "map", "evaluators", "incident", "slop", "two-problems", "proxy", "control-tower", "assurance", "close"] }
+      a: { name: "A: two questions", slides: ["title", "about-h", "map", "incident", "slop", "threat", "perplexity", "perplexity-metr", "big-deal", "evaluators", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
+      b: { name: "B: one incident", slides: ["title", "about-h", "map", "incident", "slop", "threat", "perplexity", "perplexity-metr", "big-deal", "two-problems", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
+      c: { name: "C: evaluators first", slides: ["title", "about-h", "map", "evaluators", "incident", "slop", "threat", "perplexity", "perplexity-metr", "two-problems", "proxy", "control-tower", "assurance", "close"] }
     };
 
     // The option and slide number live in the address bar (for example #b-3),
@@ -390,7 +409,7 @@
     // ---- Overview ----
     // Short human names for each slide id, used only in the overview table.
     var NAMES = { "title": "Title, with the event card", "about": "About me: vertical timeline", "about-h": "About me: timeline", "map": "aisafety.com/map",
-      "incident": "Incidents: who found them", "slop": "Greenblatt: slop-vestigation post", "big-deal": "What's the big deal?", "evaluators": "Who checks? Too few evaluators",
+      "incident": "Incidents: who found them", "slop": "Greenblatt: slop-vestigation post", "threat": "Threat model: Christiano quotes", "perplexity": "OpenAI log-perplexity chart", "perplexity-metr": "METR extension of the chart", "big-deal": "What's the big deal?", "evaluators": "Who checks? Too few evaluators",
       "two-problems": "Two problems: investigation and testing", "what-to-do": "What could I do about it?",
       "proxy": "Lesson 1: the proxy", "control-tower": "Lesson 2: Control Tower", "assurance": "Lesson 3: tools for evaluators", "close": "Join us" };
 
