@@ -116,6 +116,11 @@
     .ht .pt img { height: 5vmin; }
     .ht .pt .word { font-family: 'Raleway', sans-serif; font-weight: 700; color: var(--head); font-size: 2.8vmin; margin-top: 0.5vmin; }
     .ht .pt .stem { flex: 1; width: 0.4vmin; background: var(--crit); margin-top: 1vmin; }
+    /* Full-bleed slide: no padding, a title strip on top, the embedded page underneath. */
+    .slide.full { padding: 0; justify-content: flex-start; }
+    .strip { flex: none; background: var(--bg); padding: 2vmin 9vmin; border-bottom: 1px solid var(--line); cursor: pointer; }
+    .strip a { font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 6vmin; color: var(--head); text-decoration: none; }
+    .mapframe { flex: 1; width: 100%; border: 0; background: #fff; margin-bottom: 3.5vmin; }
     .logo { position: fixed; top: 3.5vmin; right: 4vmin; height: 4.5vmin; opacity: 0.8; }
   </style>
 </head>
@@ -180,11 +185,11 @@
     </div>
   </section>
 
-  <!-- Transition slide: click the link to leave the deck and show the live map, then come back to this tab. -->
-  <section class="slide" id="map">
-    <p class="kicker">The AI safety landscape</p>
-    <h1><a href="https://www.aisafety.com/map" target="_blank" rel="noopener">aisafety.com/map</a></h1>
-    <p>A map of the organizations working on AI safety.</p>
+  <!-- The live AI safety map fills the slide, with the address in a title strip across the top.
+       The map is interactive, so clicks inside it go to the map. To move on, click the title strip or press an arrow key after clicking the strip. -->
+  <section class="slide full" id="map">
+    <div class="strip"><a href="https://www.aisafety.com/map" target="_blank" rel="noopener">aisafety.com/map</a></div>
+    <iframe class="mapframe" src="https://www.aisafety.com/map" title="AISafety.com map of the AI safety landscape" loading="lazy"></iframe>
   </section>
 
   <!-- The Hugging Face incident, on one slide. This is the only slide that is not from the application. -->
@@ -359,7 +364,8 @@
 
     // Click or tap: right two thirds of the screen goes forward, left third goes back. Links still work.
     document.addEventListener("click", function (e) {
-      if (e.target.closest("a, button")) return;
+      if (e.target.closest("a, button") && !e.target.closest(".strip")) return;
+      if (e.target.closest(".strip")) e.preventDefault();
       go(e.clientX < window.innerWidth / 3 ? -1 : 1);
     });
 
