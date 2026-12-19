@@ -150,6 +150,26 @@
     .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5vmin; align-items: start; }
     .pair img { width: 100%; border-radius: 1.2vmin; border: 1px solid var(--line); }
     .lessonline { font-size: 5.4vmin; line-height: 1.12; margin: 0 0 2.2vmin; max-width: none; padding-right: 26vmin; }
+    .outline li { font-family: 'Raleway', sans-serif; font-weight: 700; color: var(--head); font-size: 5vmin; line-height: 1.2; margin-bottom: 3vmin; max-width: none; }
+    .outline li::marker { color: var(--flow); }
+    .split.ct { grid-template-columns: 1fr 1fr; gap: 4vmin; align-items: center; }
+    .split.ct .shot { max-height: 52vmin; width: 100%; object-fit: contain; }
+    .subheads { margin: 0 0 0 1.2em; }
+    .subheads li { font-size: 3.2vmin; line-height: 1.3; margin-bottom: 1.8vmin; color: var(--head); max-width: none; }
+    .subheads li::marker { color: var(--flow); }
+    .subheads li.plain { list-style: none; margin-left: -1.2em; color: var(--text); }
+    .card .mini svg { width: 100%; height: auto; max-height: 22vmin; display: block; margin-bottom: 1.5vmin; }
+    .card h3 { font-size: 3.8vmin; }
+    .card .evt { width: 100%; height: 44vmin; border: 0; border-radius: 1vmin; background: var(--bg); margin-bottom: 1.2vmin; }
+    .card .growth { width: 100%; border-radius: 1vmin; display: block; margin-bottom: 1.5vmin; }
+    .cards { grid-template-columns: 1.5fr 1fr 1fr; }
+    #close .cards { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.15fr) minmax(0, 1.1fr); }
+    #close .card { padding: 3vmin; }
+    #close .card .url { overflow-wrap: anywhere; }
+    #close .card h3 { font-size: 4.8vmin; line-height: 1.15; margin-bottom: 2.2vmin; }
+    #close .card p { font-size: 3.6vmin; line-height: 1.3; color: var(--head); }
+    #close .card .url { font-size: 2.35vmin; color: var(--flow); }
+    #close .card .evt { height: 40vmin; }
     .logo { position: fixed; top: 3.5vmin; right: 4vmin; height: 4.5vmin; opacity: 0.8; }
   </style>
 </head>
@@ -172,6 +192,18 @@
     </div>
   </section>
 
+
+  <!-- Outline: the five parts of the talk, in order. -->
+  <section class="slide" id="outline">
+    <p class="kicker">Outline</p>
+    <ol class="outline">
+      <li>About me</li>
+      <li>What happened in 2026, and who noticed</li>
+      <li>The threat model</li>
+      <li>Three lessons: the proxy, Control Tower, tools for evaluators</li>
+      <li>What you can do</li>
+    </ol>
+  </section>
 
   <!-- About me, horizontal version of the same timeline. Time runs left to right, one year = 8vmin, drawn to scale.
        Keep either this slide or the vertical one ("about") and delete the other id from the OPTIONS lists. -->
@@ -289,10 +321,19 @@
 
   <section class="slide" id="control-tower">
     <p class="kicker">Lesson 2 · Control Tower, with Redwood Research</p>
-    <h2 class="lessonline">Safety tooling moves at the speed of its scarcest people, not its code.</h2>
-    <!-- Screenshot of the Control Leaderboard: safety against usefulness for each control protocol. -->
-    <img class="shot chart" style="max-height:54vmin" src="control-leaderboard.png" alt="Control Leaderboard, Control Evals tab: a Safety vs Usefulness chart at a 1% audit budget, with one line per control protocol and one marker shape per trusted model.">
-    <p class="src">Source: <a href="https://control-leaderboard.redwoodresearch.org">Control Leaderboard</a> · <a href="https://github.com/linuxarena/control-tower">github.com/linuxarena/control-tower</a></p>
+    <h2 class="lessonline">AI safety software infra is useful, but has unique development lifecycle</h2>
+    <!-- Left: the section headings of the "Announcing Control Tower" post, word for word. Right: the Control Leaderboard. -->
+    <div class="split ct">
+      <ol class="subheads">
+        <li>We port settings and protocols from existing research</li>
+        <li>Compare models, protocols and monitors plus download the data</li>
+        <li>We maintain the framework and the leaderboard, so ported work can be rerun as new models and environments arrive</li>
+        <li class="plain">Roadmap</li>
+        <li class="plain">Try it out and share your feedback</li>
+      </ol>
+      <img class="shot chart" src="control-leaderboard.png" alt="Control Leaderboard, Control Evals tab: a Safety vs Usefulness chart at a 1% audit budget, with one line per control protocol and one marker shape per trusted model.">
+    </div>
+    <p class="src">Source: <a href="https://www.lesswrong.com/posts/Yfm9AzioS9azgce8T/announcing-control-tower">Announcing Control Tower (LessWrong)</a> · <a href="https://control-leaderboard.redwoodresearch.org">Control Leaderboard</a> · <a href="https://github.com/linuxarena/control-tower">github.com/linuxarena/control-tower</a></p>
   </section>
 
   <section class="slide" id="assurance">
@@ -305,26 +346,27 @@
 
 
   <section class="slide" id="close">
-    <p class="kicker">Join us</p>
+    <p class="kicker">What you can do</p>
     <div class="cards">
       <div class="card">
-        <h3>Use it</h3>
-        <p>Control Tower and the Luthien proxy are free and open source.</p>
-        <p class="url">github.com/linuxarena/control-tower</p>
-        <p class="url">github.com/LuthienResearch/luthien-proxy</p>
+        <h3>Join the Slack</h3>
+        <!-- The full-history chart from luthienresearch.org/slack/growth/, captured at double resolution. -->
+<img class="growth" src="slack-growth.png" alt="Chart: Seattle AI Safety Slack total members, flat near 11 through August 2026, then rising to 126 by December 17, 2026.">
+        <p>Seattle AI Safety Slack</p>
+        <p class="url">luthienresearch.org/slack</p>
       </div>
       <div class="card">
-        <h3>Come by</h3>
-        <p>We are celebrating the new Seattle co-working space on Jan 20.</p>
-        <p class="url">luma.com/ry3azi9q</p>
+        <h3>Join lunch @ new co-working space</h3>
+        <!-- The same Luma event card the home page shows for the Jan 20 celebration. Live embed, needs internet. -->
+        <iframe class="evt" src="https://luma.com/embed/event/evt-Ppv5miW5LJBWhZE/simple" title="Celebrate new AI Safety Co-working space: register on Luma" allow="fullscreen"></iframe>
+        <p class="url">TEseattle.org</p>
       </div>
       <div class="card">
-        <h3>Join us</h3>
-        <p>Two founding roles are open: a Founding Member of Technical Staff and a Founding Forward Deployed Engineer.</p>
+        <h3>Work with us</h3>
+        <p>Founding Member of Technical Staff <br> Founding Forward Deployed Engineer.</p>
         <p class="url">luthienresearch.org/careers</p>
       </div>
     </div>
-    <p style="margin-top:4vmin">Scott Wofford · scott@luthienresearch.org · these slides: luthienresearch.org/meetup</p>
   </section>
 
 
@@ -345,7 +387,7 @@
   <script>
     // The three options. Each is a name plus the slide ids in the order they are shown.
     var OPTIONS = {
-      a: { name: "slides", slides: ["title", "about-h", "map", "incident", "slop", "threat", "perplexity-metr", "big-deal", "evaluators", "what-to-do", "proxy", "control-tower", "assurance", "close"] }
+      a: { name: "slides", slides: ["title", "outline", "about-h", "map", "incident", "slop", "threat", "perplexity-metr", "big-deal", "evaluators", "what-to-do", "proxy", "control-tower", "assurance", "close"] }
     };
 
     // The option and slide number live in the address bar (for example #b-3),
@@ -398,22 +440,22 @@
 
     // ---- Overview ----
     // Short human names for each slide id, used only in the overview table.
-    var NAMES = { "title": "Title, with the event card", "about": "About me: vertical timeline", "about-h": "About me: timeline", "map": "aisafety.com/map",
+    var NAMES = { "title": "Title, with the event card", "outline": "Outline", "about": "About me: vertical timeline", "about-h": "About me: timeline", "map": "aisafety.com/map",
       "incident": "Incidents: who found them", "slop": "Greenblatt: slop-vestigation post", "threat": "Threat model: Christiano quotes", "perplexity-metr": "METR log-perplexity chart", "big-deal": "What's the big deal?", "evaluators": "Who checks? Too few evaluators",
       "two-problems": "Two problems: investigation and testing", "what-to-do": "What could I do about it?",
       "proxy": "Lesson 1: the proxy", "control-tower": "Lesson 2: Control Tower", "assurance": "Lesson 3: tools for evaluators", "close": "Join us" };
 
 
     // Where each slide stands, shown as an extra column in the overview.
-    var STATUS = { "title": "done", "about-h": "done; Darden years inferred", "map": "done; needs internet", "incident": "done; 2 of 6 have no logo",
+    var STATUS = { "title": "done", "outline": "done", "about-h": "done; Darden years inferred", "map": "done; needs internet", "incident": "done; 2 of 6 have no logo",
       "slop": "done", "threat": "done", "perplexity-metr": "done; best match, not confirmed", "big-deal": "repeats the threat model slide?",
       "evaluators": "done", "two-problems": "done", "what-to-do": "done", "proxy": "done; side-by-side terminals", "control-tower": "done",
       "assurance": "done; Minerval screenshot", "close": "done" };
     // Decisions still open, listed under the table.
     var DECISIONS = [
-      "What to cut: 14 slides for 20 minutes is tight. Candidates: What's the big deal?, METR chart.",
+      "What to cut: 15 slides for 20 minutes is tight. Candidates: What's the big deal?, METR chart.",
             "Christiano's two Hinton slides (third-party engagements, legislation timeline): add or leave out.",
-      "Publish: the deck is only on this laptop until the pull request is merged."
+      "Published at luthienresearch.org/meetup."
     ];
 
     function buildOverview() {
