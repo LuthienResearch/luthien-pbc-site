@@ -260,16 +260,9 @@
     <p class="src">Source: <a href="https://www.dwarkesh.com/p/paul-christiano-2">Paul Christiano on the Dwarkesh Podcast, Nov 16, 2026</a></p>
   </section>
 
-  <!-- OpenAI's chart, shown exactly as published (the image attached to Jakub Pachocki's announcement post). -->
-  <section class="slide" id="perplexity">
-    <p class="kicker">OpenAI, "Perplexity and Intelligence", Nov 22, 2026</p>
-    <img class="shot chart" src="openai-log-perplexity.jpg" alt="OpenAI chart titled Base model log-perplexity. Log-perplexity falls from about 0.99 for GPT-3.5 in 2022 to about 0.76 for GPT-6.2 Astra in late 2026, with an internal model at about 0.73. Dotted lines mark milestones from Fluent conversation to Solved a Millennium Prize math problem. A shaded band below 0.70 is labelled with a question mark.">
-    <p class="src">"I don't know what those capabilities will be, and we may not be testing for them today." Source: <a href="https://openai.com/index/perplexity-and-intelligence/">OpenAI, Perplexity and Intelligence</a></p>
-  </section>
-
   <!-- METR's version of the same chart, with the recent trend continued as a dotted line into 2027. -->
   <section class="slide" id="perplexity-metr">
-    <p class="kicker">METR's extension of the same chart, Nov 24, 2026</p>
+    <p class="kicker">METR on OpenAI's log-perplexity, Nov 24, 2026</p>
     <img class="shot chart" src="metr-log-perplexity-fit.jpg" alt="METR chart titled OpenAI base-model log-perplexity has fallen about 7 times faster since early 2026 than in 2022 to 2025. A two-segment linear fit, with the steeper recent segment continued as a dotted line below 0.70 into mid-2027.">
     <p class="src">Source: <a href="https://x.com/METR_Evals/status/2125372372039741753">METR on X, Nov 24, 2026</a></p>
   </section>
@@ -376,9 +369,9 @@
   <script>
     // The three options. Each is a name plus the slide ids in the order they are shown.
     var OPTIONS = {
-      a: { name: "A: two questions", slides: ["title", "about-h", "map", "incident", "slop", "threat", "perplexity", "perplexity-metr", "big-deal", "evaluators", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
-      b: { name: "B: one incident", slides: ["title", "about-h", "map", "incident", "slop", "threat", "perplexity", "perplexity-metr", "big-deal", "two-problems", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
-      c: { name: "C: evaluators first", slides: ["title", "about-h", "map", "evaluators", "incident", "slop", "threat", "perplexity", "perplexity-metr", "two-problems", "proxy", "control-tower", "assurance", "close"] }
+      a: { name: "A: two questions", slides: ["title", "about-h", "map", "incident", "slop", "threat", "perplexity-metr", "big-deal", "evaluators", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
+      b: { name: "B: one incident", slides: ["title", "about-h", "map", "incident", "slop", "threat", "perplexity-metr", "big-deal", "two-problems", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
+      c: { name: "C: evaluators first", slides: ["title", "about-h", "map", "evaluators", "incident", "slop", "threat", "perplexity-metr", "two-problems", "proxy", "control-tower", "assurance", "close"] }
     };
 
     // The option and slide number live in the address bar (for example #b-3),
@@ -432,20 +425,20 @@
     // ---- Overview ----
     // Short human names for each slide id, used only in the overview table.
     var NAMES = { "title": "Title, with the event card", "about": "About me: vertical timeline", "about-h": "About me: timeline", "map": "aisafety.com/map",
-      "incident": "Incidents: who found them", "slop": "Greenblatt: slop-vestigation post", "threat": "Threat model: Christiano quotes", "perplexity": "OpenAI log-perplexity chart", "perplexity-metr": "METR extension of the chart", "big-deal": "What's the big deal?", "evaluators": "Who checks? Too few evaluators",
+      "incident": "Incidents: who found them", "slop": "Greenblatt: slop-vestigation post", "threat": "Threat model: Christiano quotes", "perplexity-metr": "METR log-perplexity chart", "big-deal": "What's the big deal?", "evaluators": "Who checks? Too few evaluators",
       "two-problems": "Two problems: investigation and testing", "what-to-do": "What could I do about it?",
       "proxy": "Lesson 1: the proxy", "control-tower": "Lesson 2: Control Tower", "assurance": "Lesson 3: tools for evaluators", "close": "Join us" };
 
 
     // Where each slide stands, shown as an extra column in the overview.
     var STATUS = { "title": "done", "about-h": "done; Darden years inferred", "map": "done; needs internet", "incident": "done; 2 of 6 have no logo",
-      "slop": "done", "threat": "done", "perplexity": "done", "perplexity-metr": "done; best match, not confirmed", "big-deal": "repeats the threat model slide?",
+      "slop": "done", "threat": "done", "perplexity-metr": "done; best match, not confirmed", "big-deal": "repeats the threat model slide?",
       "evaluators": "done", "two-problems": "done", "what-to-do": "done", "proxy": "done; image is a guess", "control-tower": "done",
       "assurance": "weak: still a paragraph and a list", "close": "done" };
     // Decisions still open, listed under the table.
     var DECISIONS = [
-      "Which option: A (15 slides), B (15) or C (14).",
-      "What to cut: 15 slides is too many for 20 minutes. Candidates: METR extension chart, What's the big deal?",
+      "Which option: A (14 slides), B (14) or C (13).",
+      "What to cut: 14 slides is too many for 20 minutes. Candidates: METR extension chart, What's the big deal?",
       "Lesson 3: keep the paragraph, swap in a picture, or drop it.",
       "Proxy slide: confirm the picture or send the one you meant.",
       "Christiano's two Hinton slides (third-party engagements, legislation timeline): add or leave out.",
