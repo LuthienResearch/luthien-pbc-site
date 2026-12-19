@@ -105,13 +105,13 @@
     #ovtable tr.shared td.tag { color: var(--flow); }
     .ovnote { font-size: 2.2vmin; color: var(--dim); margin-top: 2vmin; max-width: none; }
     /* Horizontal timeline on the about-me slide. */
-    .ht { position: relative; height: 40vmin; width: 114vmin; margin-top: 2vmin; }
-    .ht .blk { position: absolute; top: 16vmin; height: 14vmin; border-radius: 1vmin; display: flex; align-items: center; justify-content: center; border: 0.3vmin solid var(--bg); }
+    .ht { position: relative; height: 44vmin; width: 100%; margin-top: 2vmin; }
+    .ht .blk { position: absolute; top: 16vmin; height: 18vmin; border-radius: 1vmin; display: flex; align-items: center; justify-content: center; border: 0.3vmin solid var(--bg); }
     .ht .blk.light { background: #EDE5D8; }
     .ht .blk.dark { background: var(--panel); outline: 1px solid var(--line); }
-    .ht .blk img { max-height: 5vmin; max-width: 80%; }
-    .ht .blk.dark img { max-height: 8vmin; }
-    .ht .yr { position: absolute; top: 32vmin; transform: translateX(-50%); font-family: 'JetBrains Mono', monospace; font-size: 2.3vmin; color: var(--dim); }
+    .ht .blk img { max-height: 7vmin; max-width: 80%; }
+    .ht .blk.dark img { max-height: 11vmin; }
+    .ht .yr { position: absolute; top: 36vmin; transform: translateX(-50%); font-family: 'JetBrains Mono', monospace; font-size: 2.3vmin; color: var(--dim); }
     .ht .pt { position: absolute; top: 0; height: 16vmin; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; white-space: nowrap; }
     .ht .pt img { height: 5vmin; }
     .ht .pt .word { font-family: 'Raleway', sans-serif; font-weight: 700; color: var(--head); font-size: 2.8vmin; margin-top: 0.5vmin; }
@@ -173,17 +173,17 @@
     <p class="kicker">About me</p>
     <div class="ht">
       <!-- Point: 80,000 Hours sits above the bar at 2024 -->
-      <div class="pt" style="left:104vmin"><img src="../assets/images/logos/80000-hours.png" alt=""><span class="word">80,000 Hours</span><span class="stem"></span></div>
-      <!-- Ranges -->
-      <div class="blk light" style="left:0vmin;width:24vmin"><img src="../assets/images/logos/fulbright.webp" alt="Fulbright"></div>
-      <div class="blk light" style="left:24vmin;width:16vmin"><img src="../assets/images/logos/uvadarden.svg" alt="UVA Darden"></div>
-      <div class="blk dark" style="left:40vmin;width:72vmin"><img src="../assets/images/logos/amazon-light.svg" alt="Amazon"></div>
+      <div class="pt" style="left:92.86%"><img src="../assets/images/logos/80000-hours.png" alt=""><span class="word">80,000 Hours</span><span class="stem"></span></div>
+      <!-- Ranges: left = (start - 2011) / 14, width = (end - start) / 14 -->
+      <div class="blk light" style="left:0.00%;width:21.43%"><img src="../assets/images/logos/fulbright.webp" alt="Fulbright"></div>
+      <div class="blk light" style="left:21.43%;width:14.29%"><img src="../assets/images/logos/uvadarden.svg" alt="UVA Darden"></div>
+      <div class="blk dark" style="left:35.71%;width:64.29%"><img src="../assets/images/logos/amazon-light.svg" alt="Amazon"></div>
       <!-- Year labels under the bar -->
-      <div class="yr" style="left:0vmin">2011</div>
-      <div class="yr" style="left:24vmin">2014</div>
-      <div class="yr" style="left:40vmin">2016</div>
-      <div class="yr" style="left:104vmin">2024</div>
-      <div class="yr" style="left:112vmin">2025</div>
+      <div class="yr" style="left:0.00%">2011</div>
+      <div class="yr" style="left:21.43%">2014</div>
+      <div class="yr" style="left:35.71%">2016</div>
+      <div class="yr" style="left:92.86%">2024</div>
+      <div class="yr" style="left:100.00%">2025</div>
     </div>
   </section>
 
@@ -333,9 +333,9 @@
   <script>
     // The three options. Each is a name plus the slide ids in the order they are shown.
     var OPTIONS = {
-      a: { name: "A: two questions", slides: ["title", "about", "about-h", "map", "incident-1", "incident-2", "incident-3", "big-deal", "evaluators", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
-      b: { name: "B: one incident", slides: ["title", "about", "about-h", "map", "incident-1", "incident-2", "incident-3", "big-deal", "two-problems", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
-      c: { name: "C: evaluators first", slides: ["title", "about", "about-h", "map", "evaluators", "incident-1", "incident-2", "incident-3", "two-problems", "proxy", "control-tower", "assurance", "close"] }
+      a: { name: "A: two questions", slides: ["title", "about-h", "map", "incident-1", "incident-2", "incident-3", "big-deal", "evaluators", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
+      b: { name: "B: one incident", slides: ["title", "about-h", "map", "incident-1", "incident-2", "incident-3", "big-deal", "two-problems", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
+      c: { name: "C: evaluators first", slides: ["title", "about-h", "map", "evaluators", "incident-1", "incident-2", "incident-3", "two-problems", "proxy", "control-tower", "assurance", "close"] }
     };
 
     // The option and slide number live in the address bar (for example #b-3),
@@ -388,7 +388,7 @@
 
     // ---- Overview ----
     // Short human names for each slide id, used only in the overview table.
-    var NAMES = { "title": "Title, with the event card", "about": "About me: vertical timeline", "about-h": "About me: horizontal timeline", "map": "aisafety.com/map",
+    var NAMES = { "title": "Title, with the event card", "about": "About me: vertical timeline", "about-h": "About me: timeline", "map": "aisafety.com/map",
       "incident-1": "Hugging Face 1: what happened", "incident-2": "Hugging Face 2: who found it", "incident-3": "Hugging Face 3: the problem", "big-deal": "What's the big deal?", "evaluators": "Who checks? Too few evaluators",
       "two-problems": "Two problems: investigation and testing", "what-to-do": "What could I do about it?",
       "proxy": "Lesson 1: the proxy", "control-tower": "Lesson 2: Control Tower", "assurance": "Lesson 3: tools for evaluators", "close": "Join us" };
