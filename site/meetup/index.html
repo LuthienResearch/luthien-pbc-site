@@ -121,6 +121,8 @@
     .strip { flex: none; background: var(--bg); padding: 2vmin 9vmin; border-bottom: 1px solid var(--line); cursor: pointer; }
     .strip a { font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 6vmin; color: var(--head); text-decoration: none; }
     .mapframe { flex: 1; width: 100%; border: 0; background: #fff; margin-bottom: 3.5vmin; }
+    .hl { color: var(--flow); }
+    .hl-big { color: var(--crit); font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 1.6em; line-height: 1; }
     .logo { position: fixed; top: 3.5vmin; right: 4vmin; height: 4.5vmin; opacity: 0.8; }
   </style>
 </head>
@@ -228,8 +230,8 @@
 
   <section class="slide" id="big-deal">
     <p class="kicker">What's the big deal?</p>
-    <h2>We focus on cases where the AI agent is the threat actor, acting alone or in a group.</h2>
-    <p>Its goal may come from reward hacking, from instructions injected by an outside operator, or from emergent goals, but the result is the same: <strong>loss of control</strong>.</p>
+    <h2>We focus on cases where the AI agent is the <span class="hl">threat actor</span>, acting alone or in a group.</h2>
+    <p>Its goal may come from reward hacking, from instructions injected by an outside operator, or from emergent goals, but the result is the same: <span class="hl-big">loss of control</span>.</p>
     <p>Today, we are primarily concerned with risk from frontier AI labs because that's where loss of control incidents are most-likely.</p>
     <p class="src">Source: <a href="https://luthienresearch.org/blog/2026-theory-of-change/">Luthien, 2026 Theory of Change</a></p>
   </section>
