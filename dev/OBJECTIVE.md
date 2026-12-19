@@ -1,3 +1,3 @@
 # Objective
 
-Home page mission and the 2026 Theory of Change post match v6 of the CG application.
+Add `/meetup/`: slides for Scott's Dec 18 Seattle AI Safety Meetup talk, in three orderings.

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lessons building applied AI control - Luthien</title>
+  <link rel="canonical" href="https://luthienresearch.org/meetup/">
+  <!-- Talk slides, not a page we want in search results. -->
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Slides for Scott Wofford's talk at the Seattle AI Safety Meetup, Dec 18, 2026.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&family=Lora:wght@400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* Luthien palette: plum page, cream headings, verdigris links, signal red for the one thing to notice. */
+    :root { --bg: #141216; --panel: #201C2A; --line: #28243A; --text: #C9C1D6; --head: #EDE5D8; --dim: #7A7389; --flow: #3B9494; --crit: #C45050; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; background: var(--bg); color: var(--text); font-family: 'Lora', Georgia, serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
+
+    /* Each slide fills the screen. Only the current one is shown. Sizes use vmin so the text scales with the projector. */
+    .slide { display: none; position: absolute; inset: 0; padding: 7vmin 9vmin 9vmin; flex-direction: column; justify-content: center; }
+    .slide.on { display: flex; }
+    .kicker { font-family: 'JetBrains Mono', monospace; font-size: 2.1vmin; color: var(--flow); letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 2.5vmin; }
+    h1 { font-family: 'Raleway', sans-serif; color: var(--head); font-size: 7vmin; line-height: 1.12; margin: 0 0 3vmin; font-weight: 700; max-width: 22em; }
+    h2 { font-family: 'Raleway', sans-serif; color: var(--head); font-size: 5.4vmin; line-height: 1.15; margin: 0 0 3.5vmin; font-weight: 700; max-width: 24em; }
+    p, li { font-size: 3.5vmin; line-height: 1.45; max-width: 34em; }
+    p { margin: 0 0 2.2vmin; }
+    ul, ol { margin: 0 0 2.2vmin 1.2em; padding: 0; }
+    li { margin-bottom: 1.4vmin; }
+    strong { color: var(--head); font-weight: 400; }
+    .big { font-family: 'Raleway', sans-serif; font-weight: 700; color: var(--head); }
+    .red { color: var(--crit); }
+    a { color: var(--flow); }
+
+    /* Small source line at the bottom of a slide. Every number on a slide points here. */
+    .src { position: absolute; left: 9vmin; right: 9vmin; bottom: 4vmin; font-family: 'JetBrains Mono', monospace; font-size: 1.7vmin; color: var(--dim); max-width: none; }
+    .src a { color: var(--dim); }
+
+    /* Stat row: a few large numbers with a short label under each. */
+    .stats { display: flex; gap: 6vmin; flex-wrap: wrap; margin: 1vmin 0 3vmin; }
+    .stat .n { font-family: 'Raleway', sans-serif; font-weight: 700; color: var(--head); font-size: 8vmin; line-height: 1; }
+    .stat .l { font-family: 'JetBrains Mono', monospace; font-size: 1.9vmin; color: var(--dim); margin-top: 1vmin; max-width: 14em; }
+
+    /* Timeline rows: date on the left, what happened on the right. */
+    .tl { display: grid; grid-template-columns: 9em 1fr; gap: 1.6vmin 3vmin; margin: 0 0 3vmin; max-width: 60em; }
+    .tl .d { font-family: 'JetBrains Mono', monospace; font-size: 2.6vmin; color: var(--flow); padding-top: 0.6vmin; }
+    .tl .e { font-size: 3.4vmin; line-height: 1.35; }
+
+    /* The lesson line under each product slide. */
+    .lesson { border-left: 0.5vmin solid var(--crit); padding-left: 2.5vmin; margin-top: 1.5vmin; }
+    .lesson p { color: var(--head); font-size: 3.9vmin; }
+
+    /* Three cards for the closing "what you can do" slide. */
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3vmin; margin-top: 1vmin; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 1vmin; padding: 3vmin; }
+    .card h3 { font-family: 'Raleway', sans-serif; color: var(--head); font-size: 3.4vmin; margin: 0 0 1.5vmin; }
+    .card p { font-size: 2.6vmin; margin: 0 0 1.2vmin; }
+    .card .url { font-family: 'JetBrains Mono', monospace; font-size: 2vmin; color: var(--flow); }
+
+    /* Footer bar: option switcher on the left, slide counter on the right. Dim so it does not distract on the projector. */
+    .bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; padding: 1vmin 2vmin; font-family: 'JetBrains Mono', monospace; font-size: 1.6vmin; color: var(--dim); opacity: 0.55; z-index: 5; }
+    .bar:hover { opacity: 1; }
+    .bar button { background: none; border: 1px solid var(--line); color: var(--dim); font: inherit; padding: 0.5vmin 1.2vmin; margin-right: 0.8vmin; border-radius: 0.5vmin; cursor: pointer; }
+    .bar button.on { color: var(--head); border-color: var(--flow); }
+    .about { display: flex; align-items: center; gap: 6vmin; }
+    .face { width: 26vmin; height: 26vmin; border-radius: 50%; object-fit: cover; border: 0.4vmin solid var(--head); flex: none; }
+    .logos img { height: 4.5vmin; margin: 3vmin 4vmin 0 0; vertical-align: middle; }
+    .road { display: flex; align-items: flex-end; gap: 5vmin; flex-wrap: wrap; }
+    .stop { text-align: center; }
+    .stop .mark { height: 9vmin; display: flex; align-items: center; justify-content: center; }
+    .stop .mark img { max-height: 8vmin; max-width: 24vmin; }
+    .stop .chip { background: #EDE5D8; border-radius: 1vmin; padding: 0 2vmin; }
+    .stop .chip img { max-height: 5.5vmin; }
+    .stop .word { font-family: 'Raleway', sans-serif; font-weight: 700; color: var(--head); font-size: 3.4vmin; margin-left: 1.5vmin; white-space: nowrap; }
+    .stop .yrs { font-family: 'JetBrains Mono', monospace; font-size: 2.4vmin; color: var(--text); margin-top: 2vmin; }
+    /* Vertical timeline on the about-me slide. */
+    .vt { position: relative; height: 60vmin; margin-top: 1vmin; }
+    .vt .yr { position: absolute; left: 0; width: 9vmin; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 2.3vmin; color: var(--dim); transform: translateY(-50%); }
+    .vt .axis { position: absolute; left: 11vmin; top: 0; height: 56vmin; width: 0.3vmin; background: var(--line2, #3A3550); }
+    .vt .blk { position: absolute; left: 13vmin; width: 42vmin; border-radius: 1vmin; display: flex; align-items: center; justify-content: center; border: 0.3vmin solid var(--bg); }
+    .vt .blk.light { background: #EDE5D8; }
+    .vt .blk.dark { background: var(--panel); border-color: var(--bg); outline: 1px solid var(--line); }
+    .vt .blk img { max-height: 5.5vmin; max-width: 30vmin; }
+    .vt .blk.dark img { max-height: 9vmin; }
+    .vt .pt { position: absolute; left: 57vmin; transform: translateY(-50%); display: flex; align-items: center; gap: 1.5vmin; }
+    .vt .pt .dot { width: 2.4vmin; height: 2.4vmin; border-radius: 50%; background: var(--crit); margin-right: 1vmin; }
+    .vt .pt img { height: 6vmin; }
+    .vt .pt .word { font-family: 'Raleway', sans-serif; font-weight: 700; color: var(--head); font-size: 3.6vmin; white-space: nowrap; }
+    /* Title slide: talk title on the left, Luma event card on the right. */
+    .split { display: grid; grid-template-columns: 1fr 46vmin; gap: 5vmin; align-items: center; }
+    .split h1 { font-size: 6vmin; }
+    .luma { width: 46vmin; height: 74vmin; border: 1px solid var(--line); border-radius: 1.5vmin; background: var(--panel); }
+
+    /* Overview table. */
+    #overview { position: absolute; inset: 0; padding: 5vmin 9vmin 7vmin; overflow: auto; background: var(--bg); z-index: 4; }
+    #overview h2 { font-size: 4vmin; margin-bottom: 2vmin; }
+    #ovtable { border-collapse: collapse; font-family: 'JetBrains Mono', monospace; font-size: 2.1vmin; }
+    #ovtable th, #ovtable td { padding: 0.9vmin 1.6vmin; border-bottom: 1px solid var(--line); text-align: center; }
+    #ovtable th { color: var(--head); font-weight: 500; }
+    #ovtable td.name { text-align: left; color: var(--text); font-family: 'Lora', serif; font-size: 2.6vmin; }
+    #ovtable td.tag { color: var(--dim); text-align: left; }
+    #ovtable td.in { background: var(--flow); color: var(--bg); cursor: pointer; font-weight: 500; }
+    #ovtable tr.shared td.in { background: var(--panel); color: var(--head); outline: 1px solid var(--line); }
+    #ovtable tr.shared td.tag { color: var(--flow); }
+    .ovnote { font-size: 2.2vmin; color: var(--dim); margin-top: 2vmin; max-width: none; }
+    /* Horizontal timeline on the about-me slide. */
+    .ht { position: relative; height: 44vmin; width: 100%; margin-top: 2vmin; }
+    .ht .blk { position: absolute; top: 16vmin; height: 18vmin; border-radius: 1vmin; display: flex; align-items: center; justify-content: center; border: 0.3vmin solid var(--bg); }
+    .ht .blk.light { background: #EDE5D8; }
+    .ht .blk.dark { background: var(--panel); outline: 1px solid var(--line); }
+    .ht .blk img { max-height: 7vmin; max-width: 80%; }
+    .ht .blk.dark img { max-height: 11vmin; }
+    .ht .yr { position: absolute; top: 36vmin; transform: translateX(-50%); font-family: 'JetBrains Mono', monospace; font-size: 2.3vmin; color: var(--dim); }
+    .ht .pt { position: absolute; top: 0; height: 16vmin; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; white-space: nowrap; }
+    .ht .pt img { height: 5vmin; }
+    .ht .pt .word { font-family: 'Raleway', sans-serif; font-weight: 700; color: var(--head); font-size: 2.8vmin; margin-top: 0.5vmin; }
+    .ht .pt .stem { flex: 1; width: 0.4vmin; background: var(--crit); margin-top: 1vmin; }
+    /* Full-bleed slide: no padding, a title strip on top, the embedded page underneath. */
+    .slide.full { padding: 0; justify-content: flex-start; }
+    .strip { flex: none; background: var(--bg); padding: 2vmin 9vmin; border-bottom: 1px solid var(--line); cursor: pointer; }
+    .strip a { font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 6vmin; color: var(--head); text-decoration: none; }
+    .mapframe { flex: 1; width: 100%; border: 0; background: #fff; margin-bottom: 3.5vmin; }
+    .hl { color: var(--flow); }
+    .hl-big { color: var(--crit); font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 1.6em; line-height: 1; }
+    /* Row of organizations on the incident slide: logo tile, name, role. */
+    .finders { display: flex; gap: 3.5vmin; flex-wrap: wrap; margin-top: 2vmin; }
+    .finders .f { width: 20vmin; text-align: center; }
+    .finders .m { width: 13vmin; height: 13vmin; margin: 0 auto; background: #EDE5D8; border-radius: 2vmin; display: flex; align-items: center; justify-content: center; }
+    .finders .m img { max-width: 9vmin; max-height: 9vmin; }
+    .finders .m.txt { font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 7vmin; color: var(--bg); }
+    .finders .nm { font-family: 'Raleway', sans-serif; font-weight: 700; color: var(--head); font-size: 2.7vmin; margin-top: 1.5vmin; line-height: 1.15; }
+    .finders .role { font-family: 'JetBrains Mono', monospace; color: var(--dim); font-size: 1.7vmin; margin-top: 0.6vmin; }
+    /* A screenshot shown as large as fits, with rounded corners. */
+    .shot { max-height: 68vmin; max-width: 100%; align-self: flex-start; border-radius: 1.5vmin; border: 1px solid var(--line); }
+    .shot.chart { max-height: 72vmin; background: #fff; align-self: center; }
+    .ovwrap { display: flex; gap: 4vmin; align-items: flex-start; flex-wrap: wrap; }
+    #ovtable { font-size: 1.8vmin; } #ovtable td.name { font-size: 2.1vmin; } #ovtable th, #ovtable td { padding: 0.6vmin 1.2vmin; }
+    #ovtable td.st { text-align: left; color: var(--dim); font-size: 1.7vmin; } #ovtable td.st.warn { color: var(--crit); }
+    #ovdec { max-width: 46vmin; } #ovdec h3 { font-family: 'Raleway', sans-serif; color: var(--head); font-size: 2.6vmin; margin: 0 0 1vmin; }
+    #ovdec li { font-size: 2.1vmin; line-height: 1.35; margin-bottom: 1.2vmin; max-width: none; }
+    .wide { width: 100%; height: 72vmin; overflow: hidden; border-radius: 1.5vmin; border: 1px solid var(--line); background: #000; }
+    .wide .pic { position: relative; width: 100%; }
+    .wide .pic img { width: 100%; display: block; }
+    .wide .mark { position: absolute; border: 0.5vmin solid var(--crit); border-radius: 0.8vmin; background: rgba(196, 80, 80, 0.28); }
+    .split.quote { grid-template-columns: 1fr 60vmin; align-items: center; }
+    .split.quote h2 { font-size: 3.6vmin !important; }
+    .split.quote p { font-size: 2.7vmin; }
+    .card-img { width: 60vmin; border-radius: 1.2vmin; border: 1px solid var(--line); }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5vmin; align-items: start; }
+    .pair img { width: 100%; border-radius: 1.2vmin; border: 1px solid var(--line); }
+    .lessonline { font-size: 5.4vmin; line-height: 1.12; margin: 0 0 2.2vmin; max-width: none; padding-right: 26vmin; }
+    .logo { position: fixed; top: 3.5vmin; right: 4vmin; height: 4.5vmin; opacity: 0.8; }
+  </style>
+</head>
+<body>
+  <img class="logo" src="../assets/images/luthien-new.svg" alt="Luthien">
+
+  <!-- ============ SLIDE LIBRARY ============
+       Every slide is written once here and has an id.
+       The OPTIONS list at the bottom of the file sets the order of these ids. -->
+
+  <section class="slide" id="title">
+    <div class="split">
+      <div>
+        <p class="kicker">Seattle AI Safety Meetup · Dec 18, 2026</p>
+        <h1>Lessons building applied AI control</h1>
+        <p>Scott Wofford, co-founder of <a href="https://luthienresearch.org">Luthien</a></p>
+      </div>
+      <!-- The event card from Luma. It is a live embed, so it needs an internet connection. -->
+      <iframe class="luma" src="https://luma.com/embed/event/evt-D7yzPpADVi1BveI/simple" title="Seattle AI Safety/Alignment Claude Meetup on Luma" allow="fullscreen"></iframe>
+    </div>
+  </section>
+
+
+  <!-- About me, horizontal version of the same timeline. Time runs left to right, one year = 8vmin, drawn to scale.
+       Keep either this slide or the vertical one ("about") and delete the other id from the OPTIONS lists. -->
+  <section class="slide" id="about-h">
+    <p class="kicker">About me</p>
+    <div class="ht">
+      <!-- Point: 80,000 Hours sits above the bar at 2024 -->
+      <div class="pt" style="left:92.86%"><img src="../assets/images/logos/80000-hours.png" alt=""><span class="word">80,000 Hours</span><span class="stem"></span></div>
+      <!-- Ranges: left = (start - 2011) / 14, width = (end - start) / 14 -->
+      <div class="blk light" style="left:0.00%;width:21.43%"><img src="../assets/images/logos/fulbright.webp" alt="Fulbright"></div>
+      <div class="blk light" style="left:21.43%;width:14.29%"><img src="../assets/images/logos/uvadarden.svg" alt="UVA Darden"></div>
+      <div class="blk dark" style="left:35.71%;width:64.29%"><img src="../assets/images/logos/amazon-light.svg" alt="Amazon"></div>
+      <!-- Year labels under the bar -->
+      <div class="yr" style="left:0.00%">2011</div>
+      <div class="yr" style="left:21.43%">2014</div>
+      <div class="yr" style="left:35.71%">2016</div>
+      <div class="yr" style="left:92.86%">2024</div>
+      <div class="yr" style="left:100.00%">2025</div>
+    </div>
+  </section>
+
+  <!-- The live AI safety map fills the slide, with the address in a title strip across the top.
+       The map is interactive, so clicks inside it go to the map. To move on, click the title strip or press an arrow key after clicking the strip. -->
+  <section class="slide full" id="map">
+    <div class="strip"><a href="https://www.aisafety.com/map" target="_blank" rel="noopener">aisafety.com/map</a></div>
+    <iframe class="mapframe" src="https://www.aisafety.com/map" title="AISafety.com map of the AI safety landscape" loading="lazy"></iframe>
+  </section>
+
+  <!-- The incident slide: one headline (borrowed from Byron's project brief), then the organizations that found the activity.
+       Each has its logo and its name written underneath so it is readable from the back of the room. -->
+  <section class="slide" id="incident">
+    <p class="kicker">2026 · rogue agent incidents</p>
+    <h2 style="font-size:5.4vmin">In each case the victim or an outside open source investigator found the activity before any of the Labs.</h2>
+    <div class="finders">
+      <div class="f"><div class="m"><img src="../assets/images/logos/huggingface.svg" alt=""></div><div class="nm">Hugging Face</div><div class="role">victim</div></div>
+      <div class="f"><div class="m"><img src="../assets/images/logos/rubygems.png" alt=""></div><div class="nm">RubyGems</div><div class="role">victim</div></div>
+      <div class="f"><div class="m"><img src="../assets/images/logos/asymmetric-security.png" alt=""></div><div class="nm">Asymmetric Security</div><div class="role">outside investigator</div></div>
+      <div class="f"><div class="m"><img src="../assets/images/logos/transluce.ico" alt=""></div><div class="nm">Transluce</div><div class="role">outside investigator</div></div>
+      <div class="f"><div class="m txt">N</div><div class="nm">Nightingale</div><div class="role">outside investigator</div></div>
+      <div class="f"><div class="m txt">S</div><div class="nm">SwarmTraces</div><div class="role">outside investigator</div></div>
+    </div>
+    <p class="src">Sources: <a href="https://metr.org/hugging-face-incident-report-aug-2026.pdf">METR and Redwood Research, incident report, Aug 26, 2026</a> · <a href="https://fortune.com/2026/08/26/openai-publishes-technical-report-on-how-its-agents-hacked-hugging-face-here-are-the-main-takeaways-and-what-openai-left-out/">Fortune, Aug 26, 2026</a></p>
+  </section>
+
+  <!-- Screenshot of Ryan Greenblatt's post about the Hugging Face investigation (the "slop-vestigation" post). -->
+  <section class="slide" id="slop">
+    <p class="kicker">The investigation · Ryan Greenblatt, Aug 26, 2026</p>
+    <!-- The screenshot is as wide as the slide and cropped at the bottom. The red box is drawn over the word
+         "slop-vestigation"; its position is a percentage of the picture, so it stays on the word at any size. -->
+    <div class="wide"><div class="pic">
+      <img src="greenblatt-slop-vestigation.png" alt="Ryan Greenblatt on X: I was the main person doing transcript analysis for this investigation of the Hugging Face incident. My main takeaway: We don't have good approaches for understanding/overseeing the activity and aims of AI 'swarms'. I semi-jokingly called our efforts a slop-vestigation because we were so reliant on AIs to analyze what happened.">
+      <span class="mark" style="left:46.6%;top:45.6%;width:24.6%;height:5.4%"></span>
+    </div></div>
+    <p class="src">Source: <a href="https://x.com/RyanGreenblatt/status/2092692685224325542">Ryan Greenblatt on X, Aug 26, 2026</a></p>
+  </section>
+
+  <!-- THREAT MODEL: Paul Christiano's own words (Dwarkesh Podcast, Nov 16, 2026), then OpenAI's chart, then METR's extension of it. -->
+  <section class="slide" id="threat">
+    <p class="kicker">The threat model · Paul Christiano, Nov 2026</p>
+    <div class="split quote">
+      <div>
+    <h2 style="font-size:4.4vmin">"It's quite likely that if we have a rapid intelligence explosion leading to superintelligence, at some point during that process we'll be <span class="hl-big" style="font-size:1.15em">unable to control</span> the AI systems we're producing."</h2>
+    <p>"Because you train those systems to get a high score on training environments over and over again, they will end up with a motivation to get a high score in training environments."</p>
+    <p>"In order to win the game, the AI has to make sure that you do not notice that it hacked your cluster."</p>
+  </div>
+      <img class="card-img" src="christiano-dwarkesh-card.png" alt="Dwarkesh Podcast episode card: Paul Christiano, We could be 12 months away from AIs that can overthrow the government. Nov 16, Dwarkesh Patel.">
+    </div>
+    <p class="src">Source: <a href="https://www.dwarkesh.com/p/paul-christiano-2">Paul Christiano on the Dwarkesh Podcast, Nov 16, 2026</a></p>
+  </section>
+
+  <!-- METR's version of the same chart, with the recent trend continued as a dotted line into 2027. -->
+  <section class="slide" id="perplexity-metr">
+    <p class="kicker">METR on OpenAI's log-perplexity, Nov 24, 2026</p>
+    <img class="shot chart" src="metr-log-perplexity-fit.jpg" alt="METR chart titled OpenAI base-model log-perplexity has fallen about 7 times faster since early 2026 than in 2022 to 2025. A two-segment linear fit, with the steeper recent segment continued as a dotted line below 0.70 into mid-2027.">
+    <p class="src">Source: <a href="https://x.com/METR_Evals/status/2125372372039741753">METR on X, Nov 24, 2026</a></p>
+  </section>
+
+  <!-- From here on, slide text is copied word for word from the 2026 Theory of Change post, which matches v6 of the application. -->
+
+  <section class="slide" id="big-deal">
+    <p class="kicker">What's the big deal?</p>
+    <h2>We focus on cases where the AI agent is the <span class="hl">threat actor</span>, acting alone or in a group.</h2>
+    <p>Its goal may come from reward hacking, from instructions injected by an outside operator, or from emergent goals, but the result is the same: <span class="hl-big">loss of control</span>.</p>
+    <p>Today, we are primarily concerned with risk from frontier AI labs because that's where loss of control incidents are most-likely.</p>
+    <p class="src">Source: <a href="https://luthienresearch.org/blog/2026-theory-of-change/">Luthien, 2026 Theory of Change</a></p>
+  </section>
+
+  <section class="slide" id="evaluators">
+    <p class="kicker">Who checks?</p>
+    <h2>Today, the best risk <span class="hl">evidence</span> comes from <span class="hl">lab disclosures</span> and evaluators conducting <span class="hl">third-party assessments</span>.</h2>
+    <p>Technical specialists are important for accurately measuring loss of control risk because the technology is complicated, it evolves quickly, and much of the evidence isn't public.</p>
+    <p><strong>However, there are too few evaluators and their workflows are highly specific.</strong></p>
+    <p class="src">Source: <a href="https://luthienresearch.org/blog/2026-theory-of-change/">Luthien, 2026 Theory of Change, Theory of Impact</a></p>
+  </section>
+
+
+  <section class="slide" id="what-to-do">
+    <p class="kicker">What could I do about it?</p>
+    <h2>To address these structural challenges, evaluators need excellent tools and methods.</h2>
+    <p>We accomplish this by building and maintaining free and open-source software, datasets, and automation that make AI evaluators and researchers more efficient and more confident over a wider scope of development and incidents.</p>
+    <p class="src">Source: <a href="https://luthienresearch.org/blog/2026-theory-of-change/">Luthien, 2026 Theory of Change, Mission</a></p>
+  </section>
+
+  <section class="slide" id="proxy">
+    <p class="kicker">Lesson 1 · The Luthien proxy</p>
+    <h2 class="lessonline">We changed who we build for: from general developers to AI control researchers and independent evaluators.</h2>
+    <!-- The two terminal pictures from the Tools page, side by side: without Luthien on the left, with Luthien on the right. -->
+    <div class="pair" style="max-width:100vmin;align-self:center">
+      <img src="../assets/images/terminal-without-luthien.svg" alt="Claude Code without Luthien: Claude ignores the CLAUDE.md rule and runs pip install, twice.">
+      <img src="../assets/images/terminal-with-luthien.svg" alt="Claude Code with Luthien: Luthien catches pip install and auto-corrects it to uv add.">
+    </div>
+    <p style="align-self:center;margin-top:2.5vmin;font-family:'JetBrains Mono',monospace;font-size:2.6vmin;color:var(--head)">93 organizations · 14 live trials · 1 paying customer</p>
+    <p class="src">Source: <a href="https://luthienresearch.org/blog/2026-theory-of-change/">Luthien, 2026 Theory of Change, Work to Date</a> · <a href="https://github.com/LuthienResearch/luthien-proxy">github.com/LuthienResearch/luthien-proxy</a></p>
+  </section>
+
+  <section class="slide" id="control-tower">
+    <p class="kicker">Lesson 2 · Control Tower, with Redwood Research</p>
+    <h2 class="lessonline">Safety tooling moves at the speed of its scarcest people, not its code.</h2>
+    <!-- Screenshot of the Control Leaderboard: safety against usefulness for each control protocol. -->
+    <img class="shot chart" style="max-height:54vmin" src="control-leaderboard.png" alt="Control Leaderboard, Control Evals tab: a Safety vs Usefulness chart at a 1% audit budget, with one line per control protocol and one marker shape per trusted model.">
+    <p class="src">Source: <a href="https://control-leaderboard.redwoodresearch.org">Control Leaderboard</a> · <a href="https://github.com/linuxarena/control-tower">github.com/linuxarena/control-tower</a></p>
+  </section>
+
+  <section class="slide" id="assurance">
+    <p class="kicker">Lesson 3 · Tools for evaluators</p>
+    <h2 class="lessonline">We were looking for user feedback from an industry that does not really exist yet.</h2>
+    <!-- Screenshot of Minerval: the completed assessment of Google DeepMind's Gemini 4 Argon Safety & Security Report. -->
+    <img class="shot chart" style="max-height:54vmin;background:#000" src="minerval-gemini-4-argon.png" alt="Minerval, Completed work: 172 assessments of claims in Google DeepMind's Gemini 4 Argon Safety and Security Report, each marked verified, supported, doubtful, inconclusive or contradicted, with 12 findings listed on the right.">
+    <p class="src">Source: <a href="https://minerval.ai/mandates/c91f6a58-2184-460a-acda-bf6ddfd6470a">Minerval: assessment of the Gemini 4 Argon Safety &amp; Security Report</a></p>
+  </section>
+
+
+  <section class="slide" id="close">
+    <p class="kicker">Join us</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Use it</h3>
+        <p>Control Tower and the Luthien proxy are free and open source.</p>
+        <p class="url">github.com/linuxarena/control-tower</p>
+        <p class="url">github.com/LuthienResearch/luthien-proxy</p>
+      </div>
+      <div class="card">
+        <h3>Come by</h3>
+        <p>We are celebrating the new Seattle co-working space on Jan 20.</p>
+        <p class="url">luma.com/ry3azi9q</p>
+      </div>
+      <div class="card">
+        <h3>Join us</h3>
+        <p>Two founding roles are open: a Founding Member of Technical Staff and a Founding Forward Deployed Engineer.</p>
+        <p class="url">luthienresearch.org/careers</p>
+      </div>
+    </div>
+    <p style="margin-top:4vmin">Scott Wofford · scott@luthienresearch.org · these slides: luthienresearch.org/meetup</p>
+  </section>
+
+
+  <!-- OVERVIEW: one row per slide, one column per option. A filled cell shows where that slide comes in that option.
+       Rows used by all three options are marked "shared". Click a cell to jump to that slide. Press o to open or close. -->
+  <div id="overview" hidden>
+    <h2>Where the deck stands</h2>
+    <div class="ovwrap"><table id="ovtable"></table><div id="ovdec"></div></div>
+    <p class="ovnote">Click a number to open that slide. Press <strong>o</strong> to close.</p>
+  </div>
+
+  <!-- Footer: pick an option (A, B or C) and see where you are. -->
+  <div class="bar">
+    <div id="opts"></div>
+    <div id="count"></div>
+  </div>
+
+  <script>
+    // The three options. Each is a name plus the slide ids in the order they are shown.
+    var OPTIONS = {
+      a: { name: "slides", slides: ["title", "about-h", "map", "incident", "slop", "threat", "perplexity-metr", "big-deal", "evaluators", "what-to-do", "proxy", "control-tower", "assurance", "close"] }
+    };
+
+    // The option and slide number live in the address bar (for example #b-3),
+    // so a reload or a shared link opens the same slide.
+    var opt = "a", pos = 0;
+
+    function readHash() {
+      var m = /^#([abc])(?:-(\d+))?$/.exec(location.hash);
+      if (m) { opt = m[1]; pos = Math.max(0, (parseInt(m[2] || "1", 10) || 1) - 1); }
+      pos = Math.min(pos, OPTIONS[opt].slides.length - 1);
+    }
+
+    // Show the current slide, hide the rest, and refresh the footer.
+    function show() {
+      var ids = OPTIONS[opt].slides;
+      document.querySelectorAll(".slide").forEach(function (s) { s.classList.toggle("on", s.id === ids[pos]); });
+      document.getElementById("count").textContent = (pos + 1) + " / " + ids.length;
+      document.querySelectorAll("#opts button").forEach(function (b) { b.classList.toggle("on", b.dataset.opt === opt); });
+      history.replaceState(null, "", "#" + opt + "-" + (pos + 1));
+    }
+
+    function go(step) {
+      pos = Math.max(0, Math.min(OPTIONS[opt].slides.length - 1, pos + step));
+      show();
+    }
+
+    // Build the A / B / C buttons.
+    Object.keys(OPTIONS).forEach(function (k) {
+      var b = document.createElement("button");
+      b.textContent = OPTIONS[k].name; b.dataset.opt = k;
+      b.onclick = function (e) { e.stopPropagation(); opt = k; pos = 0; show(); };
+      document.getElementById("opts").appendChild(b);
+    });
+
+    // Arrow keys, space and a presentation clicker (which sends Page Up / Page Down) move between slides.
+    // The letter f toggles full screen.
+    document.addEventListener("keydown", function (e) {
+      if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].indexOf(e.key) >= 0) { e.preventDefault(); go(1); }
+      else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].indexOf(e.key) >= 0) { e.preventDefault(); go(-1); }
+      else if (e.key === "f") { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+    });
+
+    // Click or tap: right two thirds of the screen goes forward, left third goes back. Links still work.
+    document.addEventListener("click", function (e) {
+      if (e.target.closest("a, button") && !e.target.closest(".strip")) return;
+      if (e.target.closest(".strip")) e.preventDefault();
+      go(e.clientX < window.innerWidth / 3 ? -1 : 1);
+    });
+
+
+    // ---- Overview ----
+    // Short human names for each slide id, used only in the overview table.
+    var NAMES = { "title": "Title, with the event card", "about": "About me: vertical timeline", "about-h": "About me: timeline", "map": "aisafety.com/map",
+      "incident": "Incidents: who found them", "slop": "Greenblatt: slop-vestigation post", "threat": "Threat model: Christiano quotes", "perplexity-metr": "METR log-perplexity chart", "big-deal": "What's the big deal?", "evaluators": "Who checks? Too few evaluators",
+      "two-problems": "Two problems: investigation and testing", "what-to-do": "What could I do about it?",
+      "proxy": "Lesson 1: the proxy", "control-tower": "Lesson 2: Control Tower", "assurance": "Lesson 3: tools for evaluators", "close": "Join us" };
+
+
+    // Where each slide stands, shown as an extra column in the overview.
+    var STATUS = { "title": "done", "about-h": "done; Darden years inferred", "map": "done; needs internet", "incident": "done; 2 of 6 have no logo",
+      "slop": "done", "threat": "done", "perplexity-metr": "done; best match, not confirmed", "big-deal": "repeats the threat model slide?",
+      "evaluators": "done", "two-problems": "done", "what-to-do": "done", "proxy": "done; side-by-side terminals", "control-tower": "done",
+      "assurance": "done; Minerval screenshot", "close": "done" };
+    // Decisions still open, listed under the table.
+    var DECISIONS = [
+      "What to cut: 14 slides for 20 minutes is tight. Candidates: What's the big deal?, METR chart.",
+            "Christiano's two Hinton slides (third-party engagements, legislation timeline): add or leave out.",
+      "Publish: the deck is only on this laptop until the pull request is merged."
+    ];
+
+    function buildOverview() {
+      var keys = Object.keys(OPTIONS);
+      // Row order: follow option A, then add slides that only the other options use, each after the slide that precedes it there.
+      var rows = OPTIONS.a.slides.slice();
+      keys.forEach(function (k) {
+        OPTIONS[k].slides.forEach(function (id, i) {
+          if (rows.indexOf(id) < 0) { var prev = rows.indexOf(OPTIONS[k].slides[i - 1]); rows.splice(prev + 1, 0, id); }
+        });
+      });
+      var html = "<tr><th></th>" + keys.map(function (k) { return "<th>" + OPTIONS[k].name + "</th>"; }).join("") + "<th></th><th style='text-align:left'>Status</th></tr>";
+      rows.forEach(function (id) {
+        var count = keys.filter(function (k) { return OPTIONS[k].slides.indexOf(id) >= 0; }).length;
+        html += "<tr class='" + (count === keys.length ? "shared" : "") + "'><td class='name'>" + (NAMES[id] || id) + "</td>";
+        keys.forEach(function (k) {
+          var n = OPTIONS[k].slides.indexOf(id);
+          html += n >= 0 ? "<td class='in' data-opt='" + k + "' data-pos='" + n + "'>" + (n + 1) + "</td>" : "<td></td>";
+        });
+        html += "<td class='tag'>" + (count === keys.length ? "" : "only " + keys.filter(function (k) { return OPTIONS[k].slides.indexOf(id) >= 0; }).join(", ").toUpperCase()) + "</td><td class='st" + (/done/.test(STATUS[id] || "") ? "" : " warn") + "'>" + (STATUS[id] || "") + "</td></tr>";
+      });
+      document.getElementById("ovtable").innerHTML = html;
+      document.getElementById("ovdec").innerHTML = "<h3>Decisions that remain</h3><ol>" + DECISIONS.map(function (d) { return "<li>" + d + "</li>"; }).join("") + "</ol>";
+    }
+
+    function toggleOverview(force) {
+      var el = document.getElementById("overview");
+      el.hidden = (force === undefined) ? !el.hidden : !force;
+    }
+
+    // Clicking a filled cell opens that slide in that option.
+    document.getElementById("ovtable").addEventListener("click", function (e) {
+      var c = e.target.closest("td.in"); if (!c) return;
+      e.stopPropagation(); opt = c.dataset.opt; pos = parseInt(c.dataset.pos, 10); toggleOverview(false); show();
+    });
+    document.getElementById("overview").addEventListener("click", function (e) { e.stopPropagation(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "o") toggleOverview(); });
+
+    // An "overview" button next to the option buttons.
+    (function () {
+      var b = document.createElement("button"); b.textContent = "overview (o)";
+      b.onclick = function (e) { e.stopPropagation(); toggleOverview(); };
+      document.getElementById("opts").appendChild(b);
+    })();
+    buildOverview();
+    if (location.hash === "#overview") toggleOverview(true);
+
+    window.addEventListener("hashchange", function () { readHash(); show(); });
+    readHash(); show();
+  </script>
+</body>
+</html>
