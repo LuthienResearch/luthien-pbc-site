@@ -150,6 +150,8 @@
     .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5vmin; align-items: start; }
     .pair img { width: 100%; border-radius: 1.2vmin; border: 1px solid var(--line); }
     .lessonline { font-size: 5.4vmin; line-height: 1.12; margin: 0 0 2.2vmin; max-width: none; padding-right: 26vmin; }
+    .outline li { font-family: 'Raleway', sans-serif; font-weight: 700; color: var(--head); font-size: 5vmin; line-height: 1.2; margin-bottom: 3vmin; max-width: none; }
+    .outline li::marker { color: var(--flow); }
     .logo { position: fixed; top: 3.5vmin; right: 4vmin; height: 4.5vmin; opacity: 0.8; }
   </style>
 </head>
@@ -172,6 +174,18 @@
     </div>
   </section>
 
+
+  <!-- Outline: the five parts of the talk, in order. -->
+  <section class="slide" id="outline">
+    <p class="kicker">Outline</p>
+    <ol class="outline">
+      <li>About me</li>
+      <li>What happened in 2026, and who noticed</li>
+      <li>The threat model</li>
+      <li>Three lessons: the proxy, Control Tower, tools for evaluators</li>
+      <li>What you can do</li>
+    </ol>
+  </section>
 
   <!-- About me, horizontal version of the same timeline. Time runs left to right, one year = 8vmin, drawn to scale.
        Keep either this slide or the vertical one ("about") and delete the other id from the OPTIONS lists. -->
@@ -345,7 +359,7 @@
   <script>
     // The three options. Each is a name plus the slide ids in the order they are shown.
     var OPTIONS = {
-      a: { name: "slides", slides: ["title", "about-h", "map", "incident", "slop", "threat", "perplexity-metr", "big-deal", "evaluators", "what-to-do", "proxy", "control-tower", "assurance", "close"] }
+      a: { name: "slides", slides: ["title", "outline", "about-h", "map", "incident", "slop", "threat", "perplexity-metr", "big-deal", "evaluators", "what-to-do", "proxy", "control-tower", "assurance", "close"] }
     };
 
     // The option and slide number live in the address bar (for example #b-3),
@@ -398,22 +412,22 @@
 
     // ---- Overview ----
     // Short human names for each slide id, used only in the overview table.
-    var NAMES = { "title": "Title, with the event card", "about": "About me: vertical timeline", "about-h": "About me: timeline", "map": "aisafety.com/map",
+    var NAMES = { "title": "Title, with the event card", "outline": "Outline", "about": "About me: vertical timeline", "about-h": "About me: timeline", "map": "aisafety.com/map",
       "incident": "Incidents: who found them", "slop": "Greenblatt: slop-vestigation post", "threat": "Threat model: Christiano quotes", "perplexity-metr": "METR log-perplexity chart", "big-deal": "What's the big deal?", "evaluators": "Who checks? Too few evaluators",
       "two-problems": "Two problems: investigation and testing", "what-to-do": "What could I do about it?",
       "proxy": "Lesson 1: the proxy", "control-tower": "Lesson 2: Control Tower", "assurance": "Lesson 3: tools for evaluators", "close": "Join us" };
 
 
     // Where each slide stands, shown as an extra column in the overview.
-    var STATUS = { "title": "done", "about-h": "done; Darden years inferred", "map": "done; needs internet", "incident": "done; 2 of 6 have no logo",
+    var STATUS = { "title": "done", "outline": "done", "about-h": "done; Darden years inferred", "map": "done; needs internet", "incident": "done; 2 of 6 have no logo",
       "slop": "done", "threat": "done", "perplexity-metr": "done; best match, not confirmed", "big-deal": "repeats the threat model slide?",
       "evaluators": "done", "two-problems": "done", "what-to-do": "done", "proxy": "done; side-by-side terminals", "control-tower": "done",
       "assurance": "done; Minerval screenshot", "close": "done" };
     // Decisions still open, listed under the table.
     var DECISIONS = [
-      "What to cut: 14 slides for 20 minutes is tight. Candidates: What's the big deal?, METR chart.",
+      "What to cut: 15 slides for 20 minutes is tight. Candidates: What's the big deal?, METR chart.",
             "Christiano's two Hinton slides (third-party engagements, legislation timeline): add or leave out.",
-      "Publish: the deck is only on this laptop until the pull request is merged."
+      "Published at luthienresearch.org/meetup."
     ];
 
     function buildOverview() {
