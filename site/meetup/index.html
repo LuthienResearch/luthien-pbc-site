@@ -139,6 +139,10 @@
     #ovtable td.st { text-align: left; color: var(--dim); font-size: 1.7vmin; } #ovtable td.st.warn { color: var(--crit); }
     #ovdec { max-width: 46vmin; } #ovdec h3 { font-family: 'Raleway', sans-serif; color: var(--head); font-size: 2.6vmin; margin: 0 0 1vmin; }
     #ovdec li { font-size: 2.1vmin; line-height: 1.35; margin-bottom: 1.2vmin; max-width: none; }
+    .wide { width: 100%; height: 72vmin; overflow: hidden; border-radius: 1.5vmin; border: 1px solid var(--line); background: #000; }
+    .wide .pic { position: relative; width: 100%; }
+    .wide .pic img { width: 100%; display: block; }
+    .wide .mark { position: absolute; border: 0.5vmin solid var(--crit); border-radius: 0.8vmin; background: rgba(196, 80, 80, 0.28); }
     .logo { position: fixed; top: 3.5vmin; right: 4vmin; height: 4.5vmin; opacity: 0.8; }
   </style>
 </head>
@@ -229,7 +233,12 @@
   <!-- Screenshot of Ryan Greenblatt's post about the Hugging Face investigation (the "slop-vestigation" post). -->
   <section class="slide" id="slop">
     <p class="kicker">The investigation · Ryan Greenblatt, Aug 26, 2026</p>
-    <img class="shot" src="greenblatt-slop-vestigation.png" alt="Ryan Greenblatt on X: I was the main person doing transcript analysis for this investigation of the Hugging Face incident. My main takeaway: We don't have good approaches for understanding/overseeing the activity and aims of AI 'swarms'. I semi-jokingly called our efforts a slop-vestigation because we were so reliant on AIs to analyze what happened.">
+    <!-- The screenshot is as wide as the slide and cropped at the bottom. The red box is drawn over the word
+         "slop-vestigation"; its position is a percentage of the picture, so it stays on the word at any size. -->
+    <div class="wide"><div class="pic">
+      <img src="greenblatt-slop-vestigation.png" alt="Ryan Greenblatt on X: I was the main person doing transcript analysis for this investigation of the Hugging Face incident. My main takeaway: We don't have good approaches for understanding/overseeing the activity and aims of AI 'swarms'. I semi-jokingly called our efforts a slop-vestigation because we were so reliant on AIs to analyze what happened.">
+      <span class="mark" style="left:46.6%;top:45.6%;width:24.6%;height:5.4%"></span>
+    </div></div>
     <p class="src">Source: <a href="https://x.com/RyanGreenblatt/status/2092692685224325542">Ryan Greenblatt on X, Aug 26, 2026</a></p>
   </section>
 
