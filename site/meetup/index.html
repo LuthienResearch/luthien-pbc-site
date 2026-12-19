@@ -104,6 +104,18 @@
     #ovtable tr.shared td.in { background: var(--panel); color: var(--head); outline: 1px solid var(--line); }
     #ovtable tr.shared td.tag { color: var(--flow); }
     .ovnote { font-size: 2.2vmin; color: var(--dim); margin-top: 2vmin; max-width: none; }
+    /* Horizontal timeline on the about-me slide. */
+    .ht { position: relative; height: 40vmin; width: 114vmin; margin-top: 2vmin; }
+    .ht .blk { position: absolute; top: 16vmin; height: 14vmin; border-radius: 1vmin; display: flex; align-items: center; justify-content: center; border: 0.3vmin solid var(--bg); }
+    .ht .blk.light { background: #EDE5D8; }
+    .ht .blk.dark { background: var(--panel); outline: 1px solid var(--line); }
+    .ht .blk img { max-height: 5vmin; max-width: 80%; }
+    .ht .blk.dark img { max-height: 8vmin; }
+    .ht .yr { position: absolute; top: 32vmin; transform: translateX(-50%); font-family: 'JetBrains Mono', monospace; font-size: 2.3vmin; color: var(--dim); }
+    .ht .pt { position: absolute; top: 0; height: 16vmin; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; white-space: nowrap; }
+    .ht .pt img { height: 5vmin; }
+    .ht .pt .word { font-family: 'Raleway', sans-serif; font-weight: 700; color: var(--head); font-size: 2.8vmin; margin-top: 0.5vmin; }
+    .ht .pt .stem { flex: 1; width: 0.4vmin; background: var(--crit); margin-top: 1vmin; }
     .logo { position: fixed; top: 3.5vmin; right: 4vmin; height: 4.5vmin; opacity: 0.8; }
   </style>
 </head>
@@ -145,6 +157,26 @@
       <div class="blk dark" style="top:20vmin;height:36vmin"><img src="../assets/images/logos/amazon-light.svg" alt="Amazon"></div>
       <!-- Point: 80,000 Hours at 2024 -->
       <div class="pt" style="top:52vmin"><span class="dot"></span><img src="../assets/images/logos/80000-hours.png" alt=""><span class="word">80,000 Hours</span></div>
+    </div>
+  </section>
+
+  <!-- About me, horizontal version of the same timeline. Time runs left to right, one year = 8vmin, drawn to scale.
+       Keep either this slide or the vertical one ("about") and delete the other id from the OPTIONS lists. -->
+  <section class="slide" id="about-h">
+    <p class="kicker">About me</p>
+    <div class="ht">
+      <!-- Point: 80,000 Hours sits above the bar at 2024 -->
+      <div class="pt" style="left:104vmin"><img src="../assets/images/logos/80000-hours.png" alt=""><span class="word">80,000 Hours</span><span class="stem"></span></div>
+      <!-- Ranges -->
+      <div class="blk light" style="left:0vmin;width:24vmin"><img src="../assets/images/logos/fulbright.webp" alt="Fulbright"></div>
+      <div class="blk light" style="left:24vmin;width:16vmin"><img src="../assets/images/logos/uvadarden.svg" alt="UVA Darden"></div>
+      <div class="blk dark" style="left:40vmin;width:72vmin"><img src="../assets/images/logos/amazon-light.svg" alt="Amazon"></div>
+      <!-- Year labels under the bar -->
+      <div class="yr" style="left:0vmin">2011</div>
+      <div class="yr" style="left:24vmin">2014</div>
+      <div class="yr" style="left:40vmin">2016</div>
+      <div class="yr" style="left:104vmin">2024</div>
+      <div class="yr" style="left:112vmin">2025</div>
     </div>
   </section>
 
@@ -280,9 +312,9 @@
   <script>
     // The three options. Each is a name plus the slide ids in the order they are shown.
     var OPTIONS = {
-      a: { name: "A: two questions", slides: ["title", "about", "map", "incident", "big-deal", "evaluators", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
-      b: { name: "B: one incident", slides: ["title", "about", "map", "incident", "big-deal", "two-problems", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
-      c: { name: "C: mission first", slides: ["title", "about", "map", "mission", "evaluators", "incident", "two-problems", "proxy", "control-tower", "assurance", "close"] }
+      a: { name: "A: two questions", slides: ["title", "about", "about-h", "map", "incident", "big-deal", "evaluators", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
+      b: { name: "B: one incident", slides: ["title", "about", "about-h", "map", "incident", "big-deal", "two-problems", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
+      c: { name: "C: mission first", slides: ["title", "about", "about-h", "map", "mission", "evaluators", "incident", "two-problems", "proxy", "control-tower", "assurance", "close"] }
     };
 
     // The option and slide number live in the address bar (for example #b-3),
@@ -334,7 +366,7 @@
 
     // ---- Overview ----
     // Short human names for each slide id, used only in the overview table.
-    var NAMES = { "title": "Title, with the event card", "about": "About me: timeline", "map": "aisafety.com/map", "mission": "Our mission",
+    var NAMES = { "title": "Title, with the event card", "about": "About me: vertical timeline", "about-h": "About me: horizontal timeline", "map": "aisafety.com/map", "mission": "Our mission",
       "incident": "Hugging Face incident", "big-deal": "What's the big deal?", "evaluators": "Who checks? Too few evaluators",
       "two-problems": "Two problems: investigation and testing", "what-to-do": "What could I do about it?",
       "proxy": "Lesson 1: the proxy", "control-tower": "Lesson 2: Control Tower", "assurance": "Lesson 3: tools for evaluators", "close": "Join us" };
