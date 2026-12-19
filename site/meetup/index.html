@@ -143,6 +143,10 @@
     .wide .pic { position: relative; width: 100%; }
     .wide .pic img { width: 100%; display: block; }
     .wide .mark { position: absolute; border: 0.5vmin solid var(--crit); border-radius: 0.8vmin; background: rgba(196, 80, 80, 0.28); }
+    .split.quote { grid-template-columns: 1fr 34vmin; align-items: center; }
+    .split.quote h2 { font-size: 4vmin !important; }
+    .split.quote p { font-size: 3vmin; }
+    .card-img { width: 34vmin; border-radius: 1.2vmin; border: 1px solid var(--line); }
     .logo { position: fixed; top: 3.5vmin; right: 4vmin; height: 4.5vmin; opacity: 0.8; }
   </style>
 </head>
@@ -245,9 +249,14 @@
   <!-- THREAT MODEL: Paul Christiano's own words (Dwarkesh Podcast, Nov 16, 2026), then OpenAI's chart, then METR's extension of it. -->
   <section class="slide" id="threat">
     <p class="kicker">The threat model · Paul Christiano, Nov 2026</p>
+    <div class="split quote">
+      <div>
     <h2 style="font-size:4.4vmin">"It's quite likely that if we have a rapid intelligence explosion leading to superintelligence, at some point during that process we'll be <span class="hl-big" style="font-size:1.15em">unable to control</span> the AI systems we're producing."</h2>
     <p>"Because you train those systems to get a high score on training environments over and over again, they will end up with a motivation to get a high score in training environments."</p>
     <p>"In order to win the game, the AI has to make sure that you do not notice that it hacked your cluster."</p>
+  </div>
+      <img class="card-img" src="christiano-dwarkesh-card.png" alt="Dwarkesh Podcast episode card: Paul Christiano, We could be 12 months away from AIs that can overthrow the government. Nov 16, Dwarkesh Patel.">
+    </div>
     <p class="src">Source: <a href="https://www.dwarkesh.com/p/paul-christiano-2">Paul Christiano on the Dwarkesh Podcast, Nov 16, 2026</a></p>
   </section>
 
