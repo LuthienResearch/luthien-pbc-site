@@ -147,6 +147,8 @@
     .split.quote h2 { font-size: 4vmin !important; }
     .split.quote p { font-size: 3vmin; }
     .card-img { width: 34vmin; border-radius: 1.2vmin; border: 1px solid var(--line); }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5vmin; align-items: start; }
+    .pair img { width: 100%; border-radius: 1.2vmin; border: 1px solid var(--line); }
     .logo { position: fixed; top: 3.5vmin; right: 4vmin; height: 4.5vmin; opacity: 0.8; }
   </style>
 </head>
@@ -302,8 +304,11 @@
 
   <section class="slide" id="proxy">
     <p class="kicker">Lesson 1 · The Luthien proxy</p>
-    <!-- The terminal picture from the Tools page: Claude Code tries pip install, Luthien catches it and corrects it to uv add. -->
-    <img class="shot" style="max-height:66vmin;align-self:center" src="../assets/images/terminal-with-luthien.svg" alt="A Claude Code terminal session with Luthien: Claude tries pip install, which the project's CLAUDE.md forbids; Luthien catches it and auto-corrects it to uv add.">
+    <!-- The two terminal pictures from the Tools page, side by side: without Luthien on the left, with Luthien on the right. -->
+    <div class="pair">
+      <img src="../assets/images/terminal-without-luthien.svg" alt="Claude Code without Luthien: Claude ignores the CLAUDE.md rule and runs pip install, twice.">
+      <img src="../assets/images/terminal-with-luthien.svg" alt="Claude Code with Luthien: Luthien catches pip install and auto-corrects it to uv add.">
+    </div>
     <p style="align-self:center;margin-top:2.5vmin;font-family:'JetBrains Mono',monospace;font-size:2.6vmin;color:var(--head)">93 organizations · 14 live trials · 1 paying customer</p>
     <p class="src">Source: <a href="https://luthienresearch.org/blog/2026-theory-of-change/">Luthien, 2026 Theory of Change, Work to Date</a> · <a href="https://github.com/LuthienResearch/luthien-proxy">github.com/LuthienResearch/luthien-proxy</a></p>
   </section>
