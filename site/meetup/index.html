@@ -134,6 +134,11 @@
     /* A screenshot shown as large as fits, with rounded corners. */
     .shot { max-height: 68vmin; max-width: 100%; align-self: flex-start; border-radius: 1.5vmin; border: 1px solid var(--line); }
     .shot.chart { max-height: 72vmin; background: #fff; align-self: center; }
+    .ovwrap { display: flex; gap: 4vmin; align-items: flex-start; flex-wrap: wrap; }
+    #ovtable { font-size: 1.8vmin; } #ovtable td.name { font-size: 2.1vmin; } #ovtable th, #ovtable td { padding: 0.6vmin 1.2vmin; }
+    #ovtable td.st { text-align: left; color: var(--dim); font-size: 1.7vmin; } #ovtable td.st.warn { color: var(--crit); }
+    #ovdec { max-width: 46vmin; } #ovdec h3 { font-family: 'Raleway', sans-serif; color: var(--head); font-size: 2.6vmin; margin: 0 0 1vmin; }
+    #ovdec li { font-size: 2.1vmin; line-height: 1.35; margin-bottom: 1.2vmin; max-width: none; }
     .logo { position: fixed; top: 3.5vmin; right: 4vmin; height: 4.5vmin; opacity: 0.8; }
   </style>
 </head>
@@ -339,8 +344,8 @@
   <!-- OVERVIEW: one row per slide, one column per option. A filled cell shows where that slide comes in that option.
        Rows used by all three options are marked "shared". Click a cell to jump to that slide. Press o to open or close. -->
   <div id="overview" hidden>
-    <h2>Which slides each option uses</h2>
-    <table id="ovtable"></table>
+    <h2>Where the deck stands</h2>
+    <div class="ovwrap"><table id="ovtable"></table><div id="ovdec"></div></div>
     <p class="ovnote">Filled cell = the slide is in that option, and the number is its position. Click a cell to open that slide. Press <strong>o</strong> to close.</p>
   </div>
 
@@ -413,6 +418,22 @@
       "two-problems": "Two problems: investigation and testing", "what-to-do": "What could I do about it?",
       "proxy": "Lesson 1: the proxy", "control-tower": "Lesson 2: Control Tower", "assurance": "Lesson 3: tools for evaluators", "close": "Join us" };
 
+
+    // Where each slide stands, shown as an extra column in the overview.
+    var STATUS = { "title": "done", "about-h": "done; Darden years inferred", "map": "done; needs internet", "incident": "done; 2 of 6 have no logo",
+      "slop": "done", "threat": "done", "perplexity": "done", "perplexity-metr": "done; best match, not confirmed", "big-deal": "repeats the threat model slide?",
+      "evaluators": "done", "two-problems": "done", "what-to-do": "done", "proxy": "done; image is a guess", "control-tower": "done",
+      "assurance": "weak: still a paragraph and a list", "close": "done" };
+    // Decisions still open, listed under the table.
+    var DECISIONS = [
+      "Which option: A (15 slides), B (15) or C (14).",
+      "What to cut: 15 slides is too many for 20 minutes. Candidates: METR extension chart, What's the big deal?",
+      "Lesson 3: keep the paragraph, swap in a picture, or drop it.",
+      "Proxy slide: confirm the picture or send the one you meant.",
+      "Christiano's two Hinton slides (third-party engagements, legislation timeline): add or leave out.",
+      "Publish: the deck is only on this laptop until the pull request is merged."
+    ];
+
     function buildOverview() {
       var keys = Object.keys(OPTIONS);
       // Row order: follow option A, then add slides that only the other options use, each after the slide that precedes it there.
@@ -422,7 +443,7 @@
           if (rows.indexOf(id) < 0) { var prev = rows.indexOf(OPTIONS[k].slides[i - 1]); rows.splice(prev + 1, 0, id); }
         });
       });
-      var html = "<tr><th></th>" + keys.map(function (k) { return "<th>" + OPTIONS[k].name + "</th>"; }).join("") + "<th></th></tr>";
+      var html = "<tr><th></th>" + keys.map(function (k) { return "<th>" + OPTIONS[k].name + "</th>"; }).join("") + "<th></th><th style='text-align:left'>Status</th></tr>";
       rows.forEach(function (id) {
         var count = keys.filter(function (k) { return OPTIONS[k].slides.indexOf(id) >= 0; }).length;
         html += "<tr class='" + (count === keys.length ? "shared" : "") + "'><td class='name'>" + (NAMES[id] || id) + "</td>";
@@ -430,9 +451,10 @@
           var n = OPTIONS[k].slides.indexOf(id);
           html += n >= 0 ? "<td class='in' data-opt='" + k + "' data-pos='" + n + "'>" + (n + 1) + "</td>" : "<td></td>";
         });
-        html += "<td class='tag'>" + (count === keys.length ? "shared" : "only " + keys.filter(function (k) { return OPTIONS[k].slides.indexOf(id) >= 0; }).join(", ").toUpperCase()) + "</td></tr>";
+        html += "<td class='tag'>" + (count === keys.length ? "shared" : "only " + keys.filter(function (k) { return OPTIONS[k].slides.indexOf(id) >= 0; }).join(", ").toUpperCase()) + "</td><td class='st" + (/done/.test(STATUS[id] || "") ? "" : " warn") + "'>" + (STATUS[id] || "") + "</td></tr>";
       });
       document.getElementById("ovtable").innerHTML = html;
+      document.getElementById("ovdec").innerHTML = "<h3>Decisions that remain</h3><ol>" + DECISIONS.map(function (d) { return "<li>" + d + "</li>"; }).join("") + "</ol>";
     }
 
     function toggleOverview(force) {
