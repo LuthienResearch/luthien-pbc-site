@@ -149,6 +149,7 @@
     .card-img { width: 60vmin; border-radius: 1.2vmin; border: 1px solid var(--line); }
     .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5vmin; align-items: start; }
     .pair img { width: 100%; border-radius: 1.2vmin; border: 1px solid var(--line); }
+    .lessonline { font-size: 5.4vmin; line-height: 1.12; margin: 0 0 2.2vmin; max-width: none; padding-right: 26vmin; }
     .logo { position: fixed; top: 3.5vmin; right: 4vmin; height: 4.5vmin; opacity: 0.8; }
   </style>
 </head>
@@ -203,7 +204,7 @@
        Each has its logo and its name written underneath so it is readable from the back of the room. -->
   <section class="slide" id="incident">
     <p class="kicker">2026 · rogue agent incidents</p>
-    <h2 style="font-size:4.8vmin">In each case the victim or an outside open source investigator found the activity before any of the Labs.</h2>
+    <h2 style="font-size:5.4vmin">In each case the victim or an outside open source investigator found the activity before any of the Labs.</h2>
     <div class="finders">
       <div class="f"><div class="m"><img src="../assets/images/logos/huggingface.svg" alt=""></div><div class="nm">Hugging Face</div><div class="role">victim</div></div>
       <div class="f"><div class="m"><img src="../assets/images/logos/rubygems.png" alt=""></div><div class="nm">RubyGems</div><div class="role">victim</div></div>
@@ -276,8 +277,9 @@
 
   <section class="slide" id="proxy">
     <p class="kicker">Lesson 1 · The Luthien proxy</p>
+    <h2 class="lessonline">We changed who we build for: from general developers to AI control researchers and independent evaluators.</h2>
     <!-- The two terminal pictures from the Tools page, side by side: without Luthien on the left, with Luthien on the right. -->
-    <div class="pair">
+    <div class="pair" style="max-width:100vmin;align-self:center">
       <img src="../assets/images/terminal-without-luthien.svg" alt="Claude Code without Luthien: Claude ignores the CLAUDE.md rule and runs pip install, twice.">
       <img src="../assets/images/terminal-with-luthien.svg" alt="Claude Code with Luthien: Luthien catches pip install and auto-corrects it to uv add.">
     </div>
@@ -287,15 +289,17 @@
 
   <section class="slide" id="control-tower">
     <p class="kicker">Lesson 2 · Control Tower, with Redwood Research</p>
+    <h2 class="lessonline">Safety tooling moves at the speed of its scarcest people, not its code.</h2>
     <!-- Screenshot of the Control Leaderboard: safety against usefulness for each control protocol. -->
-    <img class="shot chart" style="max-height:74vmin" src="control-leaderboard.png" alt="Control Leaderboard, Control Evals tab: a Safety vs Usefulness chart at a 1% audit budget, with one line per control protocol and one marker shape per trusted model.">
+    <img class="shot chart" style="max-height:54vmin" src="control-leaderboard.png" alt="Control Leaderboard, Control Evals tab: a Safety vs Usefulness chart at a 1% audit budget, with one line per control protocol and one marker shape per trusted model.">
     <p class="src">Source: <a href="https://control-leaderboard.redwoodresearch.org">Control Leaderboard</a> · <a href="https://github.com/linuxarena/control-tower">github.com/linuxarena/control-tower</a></p>
   </section>
 
   <section class="slide" id="assurance">
     <p class="kicker">Lesson 3 · Tools for evaluators</p>
+    <h2 class="lessonline">We were looking for user feedback from an industry that does not really exist yet.</h2>
     <!-- Screenshot of Minerval: the completed assessment of Google DeepMind's Gemini 4 Argon Safety & Security Report. -->
-    <img class="shot chart" style="max-height:76vmin;background:#000" src="minerval-gemini-4-argon.png" alt="Minerval, Completed work: 172 assessments of claims in Google DeepMind's Gemini 4 Argon Safety and Security Report, each marked verified, supported, doubtful, inconclusive or contradicted, with 12 findings listed on the right.">
+    <img class="shot chart" style="max-height:54vmin;background:#000" src="minerval-gemini-4-argon.png" alt="Minerval, Completed work: 172 assessments of claims in Google DeepMind's Gemini 4 Argon Safety and Security Report, each marked verified, supported, doubtful, inconclusive or contradicted, with 12 findings listed on the right.">
     <p class="src">Source: <a href="https://minerval.ai/mandates/c91f6a58-2184-460a-acda-bf6ddfd6470a">Minerval: assessment of the Gemini 4 Argon Safety &amp; Security Report</a></p>
   </section>
 
