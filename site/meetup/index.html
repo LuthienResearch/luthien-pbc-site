@@ -74,6 +74,19 @@
     .stop .chip img { max-height: 5.5vmin; }
     .stop .word { font-family: 'Raleway', sans-serif; font-weight: 700; color: var(--head); font-size: 3.4vmin; margin-left: 1.5vmin; white-space: nowrap; }
     .stop .yrs { font-family: 'JetBrains Mono', monospace; font-size: 2.4vmin; color: var(--text); margin-top: 2vmin; }
+    /* Vertical timeline on the about-me slide. */
+    .vt { position: relative; height: 60vmin; margin-top: 1vmin; }
+    .vt .yr { position: absolute; left: 0; width: 9vmin; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 2.3vmin; color: var(--dim); transform: translateY(-50%); }
+    .vt .axis { position: absolute; left: 11vmin; top: 0; height: 56vmin; width: 0.3vmin; background: var(--line2, #3A3550); }
+    .vt .blk { position: absolute; left: 13vmin; width: 42vmin; border-radius: 1vmin; display: flex; align-items: center; justify-content: center; border: 0.3vmin solid var(--bg); }
+    .vt .blk.light { background: #EDE5D8; }
+    .vt .blk.dark { background: var(--panel); border-color: var(--bg); outline: 1px solid var(--line); }
+    .vt .blk img { max-height: 5.5vmin; max-width: 30vmin; }
+    .vt .blk.dark img { max-height: 9vmin; }
+    .vt .pt { position: absolute; left: 57vmin; transform: translateY(-50%); display: flex; align-items: center; gap: 1.5vmin; }
+    .vt .pt .dot { width: 2.4vmin; height: 2.4vmin; border-radius: 50%; background: var(--crit); margin-right: 1vmin; }
+    .vt .pt img { height: 6vmin; }
+    .vt .pt .word { font-family: 'Raleway', sans-serif; font-weight: 700; color: var(--head); font-size: 3.6vmin; white-space: nowrap; }
     .logo { position: fixed; top: 3.5vmin; right: 4vmin; height: 4.5vmin; opacity: 0.8; }
   </style>
 </head>
@@ -90,18 +103,25 @@
     <p>Scott Wofford, co-founder of <a href="https://luthienresearch.org">Luthien</a></p>
   </section>
 
-  <!-- About me, before Luthien: photo, then four logos in time order with the years under each.
-       Starting point is the team slide of the pitch deck. The proxy and Control Tower stories live in the lesson slides. -->
+  <!-- About me, before Luthien. Time runs down the page (the y axis), one year = 4vmin.
+       Each coloured block is drawn to scale from its start and end year.
+       80,000 Hours is a single point at 2024, near where the timeline stops. No photo. -->
   <section class="slide" id="about">
     <p class="kicker">About me</p>
-    <div class="about">
-      <img class="face" src="../assets/images/team/scott-wofford.jpg" alt="Scott Wofford">
-      <div class="road">
-        <div class="stop"><div class="mark chip"><img src="../assets/images/logos/fulbright.webp" alt="Fulbright"></div><div class="yrs">2011 - 2014</div></div>
-        <div class="stop"><div class="mark chip"><img src="../assets/images/logos/uvadarden.svg" alt="UVA Darden"></div><div class="yrs">2014 - 2016</div></div>
-        <div class="stop"><div class="mark"><img src="../assets/images/logos/amazon-light.svg" alt="Amazon"></div><div class="yrs">2016 - 2025</div></div>
-        <div class="stop"><div class="mark"><img src="../assets/images/logos/80000-hours.png" alt=""><span class="word">80,000 Hours</span></div><div class="yrs">2024 - 2025</div></div>
-      </div>
+    <div class="vt">
+      <!-- Year labels on the axis, placed at (year - 2011) * 4vmin from the top. -->
+      <div class="yr" style="top:0vmin">2011</div>
+      <div class="yr" style="top:12vmin">2014</div>
+      <div class="yr" style="top:20vmin">2016</div>
+      <div class="yr" style="top:52vmin">2024</div>
+      <div class="yr" style="top:56vmin">2025</div>
+      <div class="axis"></div>
+      <!-- Ranges -->
+      <div class="blk light" style="top:0vmin;height:12vmin"><img src="../assets/images/logos/fulbright.webp" alt="Fulbright"></div>
+      <div class="blk light" style="top:12vmin;height:8vmin"><img src="../assets/images/logos/uvadarden.svg" alt="UVA Darden"></div>
+      <div class="blk dark" style="top:20vmin;height:36vmin"><img src="../assets/images/logos/amazon-light.svg" alt="Amazon"></div>
+      <!-- Point: 80,000 Hours at 2024 -->
+      <div class="pt" style="top:52vmin"><span class="dot"></span><img src="../assets/images/logos/80000-hours.png" alt=""><span class="word">80,000 Hours</span></div>
     </div>
   </section>
 
