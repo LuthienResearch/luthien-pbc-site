@@ -66,6 +66,14 @@
     .about { display: flex; align-items: center; gap: 6vmin; }
     .face { width: 26vmin; height: 26vmin; border-radius: 50%; object-fit: cover; border: 0.4vmin solid var(--head); flex: none; }
     .logos img { height: 4.5vmin; margin: 3vmin 4vmin 0 0; vertical-align: middle; }
+    .road { display: flex; align-items: flex-end; gap: 5vmin; flex-wrap: wrap; }
+    .stop { text-align: center; }
+    .stop .mark { height: 9vmin; display: flex; align-items: center; justify-content: center; }
+    .stop .mark img { max-height: 8vmin; max-width: 24vmin; }
+    .stop .chip { background: #EDE5D8; border-radius: 1vmin; padding: 0 2vmin; }
+    .stop .chip img { max-height: 5.5vmin; }
+    .stop .word { font-family: 'Raleway', sans-serif; font-weight: 700; color: var(--head); font-size: 3.4vmin; margin-left: 1.5vmin; white-space: nowrap; }
+    .stop .yrs { font-family: 'JetBrains Mono', monospace; font-size: 2.4vmin; color: var(--text); margin-top: 2vmin; }
     .logo { position: fixed; top: 3.5vmin; right: 4vmin; height: 4.5vmin; opacity: 0.8; }
   </style>
 </head>
@@ -82,46 +90,17 @@
     <p>Scott Wofford, co-founder of <a href="https://luthienresearch.org">Luthien</a></p>
   </section>
 
-  <!-- ABOUT ME: three versions of the same slide. Keep one and delete the other two ids from the OPTIONS lists below. -->
-
-  <!-- About me, version 1: photo plus a four-step timeline. -->
-  <section class="slide" id="about-1">
-    <p class="kicker">About me · version 1 of 3 · timeline</p>
+  <!-- About me, before Luthien: photo, then four logos in time order with the years under each.
+       Starting point is the team slide of the pitch deck. The proxy and Control Tower stories live in the lesson slides. -->
+  <section class="slide" id="about">
+    <p class="kicker">About me</p>
     <div class="about">
       <img class="face" src="../assets/images/team/scott-wofford.jpg" alt="Scott Wofford">
-      <div class="tl">
-        <div class="d">9 years</div><div class="e">Amazon, in finance and then as a Principal Product Manager, Technical.</div>
-        <div class="d">May 2025</div><div class="e">Joined Jai Dhyani as co-founder of Luthien.</div>
-        <div class="d">2025 to 2026</div><div class="e">Built, with Jai, luthien-proxy.</div>
-        <div class="d">Since June</div><div class="e">Working closely with Redwood Research on Control Tower.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- About me, version 2: the pitch deck slide (big Amazon number, logos, footnote). -->
-  <section class="slide" id="about-2">
-    <p class="kicker">About me · version 2 of 3 · from the pitch deck</p>
-    <div class="about">
-      <img class="face" src="../assets/images/team/scott-wofford.jpg" alt="Scott Wofford">
-      <div>
-        <p style="margin-bottom:1vmin">CEO · Scott Wofford</p>
-        <div class="stat"><div class="n">$4.5B<sup style="font-size:3vmin">1</sup></div><div class="l" style="font-size:2.6vmin;max-width:none">Profit generated at Amazon</div></div>
-        <p class="logos"><img src="../assets/images/logos/amazon-light.svg" alt="Amazon"><img src="../assets/images/logos/uvadarden.svg" alt="UVA Darden"><img src="../assets/images/logos/fulbright.webp" alt="Fulbright"></p>
-      </div>
-    </div>
-    <p class="src"><sup>1</sup> Profit: all figures are based on A/B experiment results, annualized and include long-term sales/profit based on synthetic controls ($1.6B) and NPV of future cash flows at 10% discount rate ($3.5B).</p>
-  </section>
-
-  <!-- About me, version 3: my story as the agenda. Each step is one of the three lessons in the talk. -->
-  <section class="slide" id="about-3">
-    <p class="kicker">About me · version 3 of 3 · my story is the agenda</p>
-    <div class="about">
-      <img class="face" src="../assets/images/team/scott-wofford.jpg" alt="Scott Wofford">
-      <div class="tl">
-        <div class="d">Before</div><div class="e">Principal PMT, Amazon, $4.5B profit.</div>
-        <div class="d">Lesson 1</div><div class="e">May 2025: co-founder of Luthien. We built a proxy for Claude Code.</div>
-        <div class="d">Lesson 2</div><div class="e">June 2026: Control Tower, with Redwood Research.</div>
-        <div class="d">Lesson 3</div><div class="e">Now: tools for AI evaluators.</div>
+      <div class="road">
+        <div class="stop"><div class="mark chip"><img src="../assets/images/logos/fulbright.webp" alt="Fulbright"></div><div class="yrs">2011 - 2014</div></div>
+        <div class="stop"><div class="mark chip"><img src="../assets/images/logos/uvadarden.svg" alt="UVA Darden"></div><div class="yrs">2014 - 2016</div></div>
+        <div class="stop"><div class="mark"><img src="../assets/images/logos/amazon-light.svg" alt="Amazon"></div><div class="yrs">2016 - 2025</div></div>
+        <div class="stop"><div class="mark"><img src="../assets/images/logos/80000-hours.png" alt=""><span class="word">80,000 Hours</span></div><div class="yrs">2024 - 2025</div></div>
       </div>
     </div>
   </section>
@@ -249,9 +228,9 @@
   <script>
     // The three options. Each is a name plus the slide ids in the order they are shown.
     var OPTIONS = {
-      a: { name: "A: two questions", slides: ["title", "about-1", "about-2", "about-3", "map", "incident", "big-deal", "evaluators", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
-      b: { name: "B: one incident", slides: ["title", "about-1", "about-2", "about-3", "map", "incident", "big-deal", "two-problems", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
-      c: { name: "C: mission first", slides: ["title", "about-1", "about-2", "about-3", "map", "mission", "evaluators", "incident", "two-problems", "proxy", "control-tower", "assurance", "close"] }
+      a: { name: "A: two questions", slides: ["title", "about", "map", "incident", "big-deal", "evaluators", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
+      b: { name: "B: one incident", slides: ["title", "about", "map", "incident", "big-deal", "two-problems", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
+      c: { name: "C: mission first", slides: ["title", "about", "map", "mission", "evaluators", "incident", "two-problems", "proxy", "control-tower", "assurance", "close"] }
     };
 
     // The option and slide number live in the address bar (for example #b-3),
