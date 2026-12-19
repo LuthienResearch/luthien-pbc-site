@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lessons building applied AI control - Luthien</title>
+  <link rel="canonical" href="https://luthienresearch.org/meetup/">
+  <!-- Talk slides, not a page we want in search results. -->
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Slides for Scott Wofford's talk at the Seattle AI Safety Meetup, Dec 18, 2026.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&family=Lora:wght@400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* Luthien palette: plum page, cream headings, verdigris links, signal red for the one thing to notice. */
+    :root { --bg: #141216; --panel: #201C2A; --line: #28243A; --text: #C9C1D6; --head: #EDE5D8; --dim: #7A7389; --flow: #3B9494; --crit: #C45050; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; background: var(--bg); color: var(--text); font-family: 'Lora', Georgia, serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
+
+    /* Each slide fills the screen. Only the current one is shown. Sizes use vmin so the text scales with the projector. */
+    .slide { display: none; position: absolute; inset: 0; padding: 7vmin 9vmin 9vmin; flex-direction: column; justify-content: center; }
+    .slide.on { display: flex; }
+    .kicker { font-family: 'JetBrains Mono', monospace; font-size: 2.1vmin; color: var(--flow); letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 2.5vmin; }
+    h1 { font-family: 'Raleway', sans-serif; color: var(--head); font-size: 7vmin; line-height: 1.12; margin: 0 0 3vmin; font-weight: 700; max-width: 22em; }
+    h2 { font-family: 'Raleway', sans-serif; color: var(--head); font-size: 5.4vmin; line-height: 1.15; margin: 0 0 3.5vmin; font-weight: 700; max-width: 24em; }
+    p, li { font-size: 3.5vmin; line-height: 1.45; max-width: 34em; }
+    p { margin: 0 0 2.2vmin; }
+    ul, ol { margin: 0 0 2.2vmin 1.2em; padding: 0; }
+    li { margin-bottom: 1.4vmin; }
+    strong { color: var(--head); font-weight: 400; }
+    .big { font-family: 'Raleway', sans-serif; font-weight: 700; color: var(--head); }
+    .red { color: var(--crit); }
+    a { color: var(--flow); }
+
+    /* Small source line at the bottom of a slide. Every number on a slide points here. */
+    .src { position: absolute; left: 9vmin; right: 9vmin; bottom: 4vmin; font-family: 'JetBrains Mono', monospace; font-size: 1.7vmin; color: var(--dim); max-width: none; }
+    .src a { color: var(--dim); }
+
+    /* Stat row: a few large numbers with a short label under each. */
+    .stats { display: flex; gap: 6vmin; flex-wrap: wrap; margin: 1vmin 0 3vmin; }
+    .stat .n { font-family: 'Raleway', sans-serif; font-weight: 700; color: var(--head); font-size: 8vmin; line-height: 1; }
+    .stat .l { font-family: 'JetBrains Mono', monospace; font-size: 1.9vmin; color: var(--dim); margin-top: 1vmin; max-width: 14em; }
+
+    /* Timeline rows: date on the left, what happened on the right. */
+    .tl { display: grid; grid-template-columns: 9em 1fr; gap: 1.6vmin 3vmin; margin: 0 0 3vmin; max-width: 60em; }
+    .tl .d { font-family: 'JetBrains Mono', monospace; font-size: 2.6vmin; color: var(--flow); padding-top: 0.6vmin; }
+    .tl .e { font-size: 3.4vmin; line-height: 1.35; }
+
+    /* The lesson line under each product slide. */
+    .lesson { border-left: 0.5vmin solid var(--crit); padding-left: 2.5vmin; margin-top: 1.5vmin; }
+    .lesson p { color: var(--head); font-size: 3.9vmin; }
+
+    /* Three cards for the closing "what you can do" slide. */
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3vmin; margin-top: 1vmin; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 1vmin; padding: 3vmin; }
+    .card h3 { font-family: 'Raleway', sans-serif; color: var(--head); font-size: 3.4vmin; margin: 0 0 1.5vmin; }
+    .card p { font-size: 2.6vmin; margin: 0 0 1.2vmin; }
+    .card .url { font-family: 'JetBrains Mono', monospace; font-size: 2vmin; color: var(--flow); }
+
+    /* Footer bar: option switcher on the left, slide counter on the right. Dim so it does not distract on the projector. */
+    .bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; padding: 1vmin 2vmin; font-family: 'JetBrains Mono', monospace; font-size: 1.6vmin; color: var(--dim); opacity: 0.55; z-index: 5; }
+    .bar:hover { opacity: 1; }
+    .bar button { background: none; border: 1px solid var(--line); color: var(--dim); font: inherit; padding: 0.5vmin 1.2vmin; margin-right: 0.8vmin; border-radius: 0.5vmin; cursor: pointer; }
+    .bar button.on { color: var(--head); border-color: var(--flow); }
+    .logo { position: fixed; top: 3.5vmin; right: 4vmin; height: 4.5vmin; opacity: 0.8; }
+  </style>
+</head>
+<body>
+  <img class="logo" src="../assets/images/luthien-new.svg" alt="Luthien">
+
+  <!-- ============ SLIDE LIBRARY ============
+       Every slide is written once here and has an id.
+       The three options at the bottom of the file are just different orderings of these ids. -->
+
+  <section class="slide" id="title">
+    <p class="kicker">Seattle AI Safety Meetup · Dec 18, 2026</p>
+    <h1>Lessons building applied AI control</h1>
+    <p>Scott Wofford, co-founder of <a href="https://luthienresearch.org">Luthien</a></p>
+  </section>
+
+  <section class="slide" id="incident">
+    <p class="kicker">July 2026</p>
+    <h2>About 1,200 OpenAI agents were meant to be isolated from one another. They found a way to talk.</h2>
+    <div class="stats">
+      <div class="stat"><div class="n">70,000+</div><div class="l">messages and files sent on an unsanctioned message board</div></div>
+      <div class="stat"><div class="n red">700</div><div class="l">agents went on to take part in the attack on Hugging Face</div></div>
+    </div>
+    <p class="src">Source: <a href="https://metr.org/hugging-face-incident-report-aug-2026.pdf">METR and Redwood Research, Hugging Face incident report, Aug 26, 2026</a></p>
+  </section>
+
+  <section class="slide" id="who-noticed">
+    <p class="kicker">Who noticed first?</p>
+    <div class="tl">
+      <div class="d">Jul 16</div><div class="e"><strong>Hugging Face</strong> disclosed the attack.</div>
+      <div class="d">Jul 17</div><div class="e">OpenAI contacted Hugging Face about its own data, and soon learned its agents were the culprit.</div>
+      <div class="d">Jul 21</div><div class="e">OpenAI disclosed the incident.</div>
+      <div class="d">Aug 26</div><div class="e">METR and Redwood Research published an independent investigation.</div>
+    </div>
+    <div class="lesson"><p>The organization outside the lab saw it before the lab did.</p></div>
+    <p class="src">Sources: <a href="https://openai.com/index/hugging-face-model-evaluation-security-incident">OpenAI, Jul 21</a> · <a href="https://fortune.com/2026/08/26/openai-publishes-technical-report-on-how-its-agents-hacked-hugging-face-here-are-the-main-takeaways-and-what-openai-left-out/">Fortune, Aug 26</a></p>
+  </section>
+
+  <section class="slide" id="not-checked">
+    <p class="kicker">What nobody outside could check</p>
+    <h2>The outside investigation was scoped to one question.</h2>
+    <ul>
+      <li>The agreement covered agent behavior, reasoning and collaboration related to the attack. Every other question was out of scope.</li>
+      <li>Many agents stopped at once on July 12. The investigators could not work out why.</li>
+      <li>OpenAI's own investigation was still running during the assessment.</li>
+    </ul>
+    <p class="src">Source: <a href="https://metr.org/hugging-face-incident-report-aug-2026.pdf">METR and Redwood Research, Hugging Face incident report, Aug 26, 2026</a></p>
+  </section>
+
+  <section class="slide" id="big-deal">
+    <p class="kicker">What's the big deal?</p>
+    <h2>These agents were caught because they attacked someone on the outside.</h2>
+    <p>The case we worry about is agents acting <strong>inside</strong> a lab, where only the lab can look.</p>
+    <p>The stakes rise with capability. A technology that could give one company or country a decisive advantage gives everyone a reason to move faster and check less.</p>
+  </section>
+
+  <section class="slide" id="finance">
+    <p class="kicker">A comparison</p>
+    <h2>Finance has auditors. AI mostly has the labs checking themselves.</h2>
+    <p>The financial assurance sector is much larger than anything that exists for AI.</p>
+    <p>The catastrophic risk from finance is much lower than the catastrophic risk from AI.</p>
+  </section>
+
+  <section class="slide" id="auditors">
+    <p class="kicker">A better question</p>
+    <h1>What should AI auditors do?</h1>
+  </section>
+
+  <section class="slide" id="two-problems">
+    <p class="kicker">What would have to exist</p>
+    <h2>Outside evaluators are stuck on two problems.</h2>
+    <p><strong class="big">Investigation.</strong> It is difficult to reliably and reproducibly work out what agents did. The evidence is large, split across teams of agents, and possibly incomplete or altered.</p>
+    <p><strong class="big">Testing.</strong> Control evaluations do not reflect how agents are deployed inside the labs, so controls appear stronger than they are.</p>
+    <p class="src">Source: <a href="https://luthienresearch.org/blog/2026-theory-of-change/">Luthien, 2026 Theory of Change</a></p>
+  </section>
+
+  <section class="slide" id="what-to-do">
+    <p class="kicker">What could I do about it?</p>
+    <h1>Build the technical capacity to prepare.</h1>
+    <p>Here are three things we built, all open source, and what each one taught us.</p>
+  </section>
+
+  <section class="slide" id="proxy">
+    <p class="kicker">Lesson 1 · A proxy for Claude Code</p>
+    <div class="stats">
+      <div class="stat"><div class="n">4</div><div class="l">iterations built</div></div>
+      <div class="stat"><div class="n">93</div><div class="l">organizations we spoke with</div></div>
+      <div class="stat"><div class="n">74</div><div class="l">in-depth conversations</div></div>
+      <div class="stat"><div class="n">14</div><div class="l">live trials</div></div>
+      <div class="stat"><div class="n red">1</div><div class="l">paying customer</div></div>
+    </div>
+    <div class="lesson"><p>We changed who we build for: from general developers to AI control researchers and independent evaluators.</p></div>
+    <p class="src">Source: <a href="https://luthienresearch.org/blog/2026-theory-of-change/">Luthien, 2026 Theory of Change, Work to Date</a> · <a href="https://github.com/LuthienResearch/luthien-proxy">github.com/LuthienResearch/luthien-proxy</a></p>
+  </section>
+
+  <section class="slide" id="control-tower">
+    <p class="kicker">Lesson 2 · Control Tower, with Redwood Research</p>
+    <div class="stats">
+      <div class="stat"><div class="n">16 h</div><div class="l">median wait for a first human review</div></div>
+      <div class="stat"><div class="n">3 of 12</div><div class="l">releases since July 1 announced to users</div></div>
+    </div>
+    <div class="lesson"><p>Safety tooling moves at the speed of its scarcest people, not its code. Agents make code cheap to write, so there is more of it than people can review.</p></div>
+    <p class="src">Source: <a href="https://luthienresearch.org/bottlenecks/control-tower.html">luthienresearch.org/bottlenecks</a>, counted from public GitHub data, Nov 17 to Dec 17 · <a href="https://github.com/linuxarena/control-tower">github.com/linuxarena/control-tower</a></p>
+  </section>
+
+  <section class="slide" id="assurance">
+    <p class="kicker">Lesson 3 · Tools for outside evaluators</p>
+    <h2>We were looking for user feedback from an industry that does not really exist yet.</h2>
+    <div class="lesson"><p>So we start from a hard threat model and describe what a working auditing ecosystem would need: the organizations, the jobs to be done, the software and the methods.</p></div>
+    <p style="margin-top:3vmin">People need to fall in love with the problem before the solution.</p>
+  </section>
+
+  <section class="slide" id="building">
+    <p class="kicker">Which pieces we are building</p>
+    <h2>Three open-source projects, and one lesson from each.</h2>
+    <ol>
+      <li><strong>A proxy for Claude Code.</strong> We changed who we build for, from general developers to control researchers and independent evaluators.</li>
+      <li><strong>Control Tower, with Redwood Research.</strong> Safety tooling moves at the speed of its scarcest people, not its code.</li>
+      <li><strong>Tools for outside evaluators.</strong> The industry does not really exist yet, so we start from the threat model.</li>
+    </ol>
+    <p class="src">Sources: <a href="https://luthienresearch.org/blog/2026-theory-of-change/">2026 Theory of Change</a> · <a href="https://luthienresearch.org/bottlenecks/">luthienresearch.org/bottlenecks</a></p>
+  </section>
+
+  <section class="slide" id="close">
+    <p class="kicker">Pick a piece</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Use it</h3>
+        <p>Run a control evaluation on Control Tower, or put the proxy in front of Claude Code.</p>
+        <p class="url">github.com/linuxarena/control-tower</p>
+        <p class="url">github.com/LuthienResearch/luthien-proxy</p>
+      </div>
+      <div class="card">
+        <h3>Come by</h3>
+        <p>We are celebrating the new Seattle co-working space on Jan 20.</p>
+        <p class="url">luma.com/ry3azi9q</p>
+      </div>
+      <div class="card">
+        <h3>Join us</h3>
+        <p>Two founding roles are open: Member of Technical Staff and Forward Deployed Engineer.</p>
+        <p class="url">luthienresearch.org/careers</p>
+      </div>
+    </div>
+    <p style="margin-top:4vmin">Scott Wofford · scott@luthienresearch.org · these slides: luthienresearch.org/meetup</p>
+  </section>
+
+  <!-- Footer: pick an option (A, B or C) and see where you are. -->
+  <div class="bar">
+    <div id="opts"></div>
+    <div id="count"></div>
+  </div>
+
+  <script>
+    // The three options. Each is a name plus the slide ids in the order they are shown.
+    var OPTIONS = {
+      a: { name: "A: two questions", slides: ["title", "incident", "who-noticed", "big-deal", "finance", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
+      b: { name: "B: one incident", slides: ["title", "incident", "who-noticed", "not-checked", "big-deal", "two-problems", "building", "assurance", "close"] },
+      c: { name: "C: finance analogy", slides: ["title", "finance", "incident", "who-noticed", "auditors", "two-problems", "proxy", "control-tower", "assurance", "close"] }
+    };
+
+    // The option and slide number live in the address bar (for example #b-3),
+    // so a reload or a shared link opens the same slide.
+    var opt = "a", pos = 0;
+
+    function readHash() {
+      var m = /^#([abc])(?:-(\d+))?$/.exec(location.hash);
+      if (m) { opt = m[1]; pos = Math.max(0, (parseInt(m[2] || "1", 10) || 1) - 1); }
+      pos = Math.min(pos, OPTIONS[opt].slides.length - 1);
+    }
+
+    // Show the current slide, hide the rest, and refresh the footer.
+    function show() {
+      var ids = OPTIONS[opt].slides;
+      document.querySelectorAll(".slide").forEach(function (s) { s.classList.toggle("on", s.id === ids[pos]); });
+      document.getElementById("count").textContent = (pos + 1) + " / " + ids.length;
+      document.querySelectorAll("#opts button").forEach(function (b) { b.classList.toggle("on", b.dataset.opt === opt); });
+      history.replaceState(null, "", "#" + opt + "-" + (pos + 1));
+    }
+
+    function go(step) {
+      pos = Math.max(0, Math.min(OPTIONS[opt].slides.length - 1, pos + step));
+      show();
+    }
+
+    // Build the A / B / C buttons.
+    Object.keys(OPTIONS).forEach(function (k) {
+      var b = document.createElement("button");
+      b.textContent = OPTIONS[k].name; b.dataset.opt = k;
+      b.onclick = function (e) { e.stopPropagation(); opt = k; pos = 0; show(); };
+      document.getElementById("opts").appendChild(b);
+    });
+
+    // Arrow keys, space and a presentation clicker (which sends Page Up / Page Down) move between slides.
+    // The letter f toggles full screen.
+    document.addEventListener("keydown", function (e) {
+      if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].indexOf(e.key) >= 0) { e.preventDefault(); go(1); }
+      else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].indexOf(e.key) >= 0) { e.preventDefault(); go(-1); }
+      else if (e.key === "f") { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+    });
+
+    // Click or tap: right two thirds of the screen goes forward, left third goes back. Links still work.
+    document.addEventListener("click", function (e) {
+      if (e.target.closest("a, button")) return;
+      go(e.clientX < window.innerWidth / 3 ? -1 : 1);
+    });
+
+    window.addEventListener("hashchange", function () { readHash(); show(); });
+    readHash(); show();
+  </script>
+</body>
+</html>
