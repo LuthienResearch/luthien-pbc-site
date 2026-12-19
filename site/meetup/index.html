@@ -126,6 +126,13 @@
     </div>
   </section>
 
+  <!-- Transition slide: click the link to leave the deck and show the live map, then come back to this tab. -->
+  <section class="slide" id="map">
+    <p class="kicker">The AI safety landscape</p>
+    <h1><a href="https://www.aisafety.com/map" target="_blank" rel="noopener">aisafety.com/map</a></h1>
+    <p>A map of the organizations working on AI safety.</p>
+  </section>
+
   <!-- The Hugging Face incident, on one slide. This is the only slide that is not from the application. -->
   <section class="slide" id="incident">
     <p class="kicker">July 2026 · the Hugging Face incident</p>
@@ -242,9 +249,9 @@
   <script>
     // The three options. Each is a name plus the slide ids in the order they are shown.
     var OPTIONS = {
-      a: { name: "A: two questions", slides: ["title", "about-1", "about-2", "about-3", "incident", "big-deal", "evaluators", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
-      b: { name: "B: one incident", slides: ["title", "about-1", "about-2", "about-3", "incident", "big-deal", "two-problems", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
-      c: { name: "C: mission first", slides: ["title", "about-1", "about-2", "about-3", "mission", "evaluators", "incident", "two-problems", "proxy", "control-tower", "assurance", "close"] }
+      a: { name: "A: two questions", slides: ["title", "about-1", "about-2", "about-3", "map", "incident", "big-deal", "evaluators", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
+      b: { name: "B: one incident", slides: ["title", "about-1", "about-2", "about-3", "map", "incident", "big-deal", "two-problems", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
+      c: { name: "C: mission first", slides: ["title", "about-1", "about-2", "about-3", "map", "mission", "evaluators", "incident", "two-problems", "proxy", "control-tower", "assurance", "close"] }
     };
 
     // The option and slide number live in the address bar (for example #b-3),
