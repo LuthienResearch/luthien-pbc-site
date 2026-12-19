@@ -131,6 +131,8 @@
     .finders .m.txt { font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 7vmin; color: var(--bg); }
     .finders .nm { font-family: 'Raleway', sans-serif; font-weight: 700; color: var(--head); font-size: 2.7vmin; margin-top: 1.5vmin; line-height: 1.15; }
     .finders .role { font-family: 'JetBrains Mono', monospace; color: var(--dim); font-size: 1.7vmin; margin-top: 0.6vmin; }
+    /* A screenshot shown as large as fits, with rounded corners. */
+    .shot { max-height: 68vmin; max-width: 100%; align-self: flex-start; border-radius: 1.5vmin; border: 1px solid var(--line); }
     .logo { position: fixed; top: 3.5vmin; right: 4vmin; height: 4.5vmin; opacity: 0.8; }
   </style>
 </head>
@@ -216,6 +218,13 @@
       <div class="f"><div class="m txt">S</div><div class="nm">SwarmTraces</div><div class="role">outside investigator</div></div>
     </div>
     <p class="src">Sources: <a href="https://metr.org/hugging-face-incident-report-aug-2026.pdf">METR and Redwood Research, incident report, Aug 26, 2026</a> · <a href="https://fortune.com/2026/08/26/openai-publishes-technical-report-on-how-its-agents-hacked-hugging-face-here-are-the-main-takeaways-and-what-openai-left-out/">Fortune, Aug 26, 2026</a></p>
+  </section>
+
+  <!-- Screenshot of Ryan Greenblatt's post about the Hugging Face investigation (the "slop-vestigation" post). -->
+  <section class="slide" id="slop">
+    <p class="kicker">The investigation · Ryan Greenblatt, Aug 26, 2026</p>
+    <img class="shot" src="greenblatt-slop-vestigation.png" alt="Ryan Greenblatt on X: I was the main person doing transcript analysis for this investigation of the Hugging Face incident. My main takeaway: We don't have good approaches for understanding/overseeing the activity and aims of AI 'swarms'. I semi-jokingly called our efforts a slop-vestigation because we were so reliant on AIs to analyze what happened.">
+    <p class="src">Source: <a href="https://x.com/RyanGreenblatt/status/2092692685224325542">Ryan Greenblatt on X, Aug 26, 2026</a></p>
   </section>
 
   <!-- From here on, slide text is copied word for word from the 2026 Theory of Change post, which matches v6 of the application. -->
@@ -325,9 +334,9 @@
   <script>
     // The three options. Each is a name plus the slide ids in the order they are shown.
     var OPTIONS = {
-      a: { name: "A: two questions", slides: ["title", "about-h", "map", "incident", "big-deal", "evaluators", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
-      b: { name: "B: one incident", slides: ["title", "about-h", "map", "incident", "big-deal", "two-problems", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
-      c: { name: "C: evaluators first", slides: ["title", "about-h", "map", "evaluators", "incident", "two-problems", "proxy", "control-tower", "assurance", "close"] }
+      a: { name: "A: two questions", slides: ["title", "about-h", "map", "incident", "slop", "big-deal", "evaluators", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
+      b: { name: "B: one incident", slides: ["title", "about-h", "map", "incident", "slop", "big-deal", "two-problems", "what-to-do", "proxy", "control-tower", "assurance", "close"] },
+      c: { name: "C: evaluators first", slides: ["title", "about-h", "map", "evaluators", "incident", "slop", "two-problems", "proxy", "control-tower", "assurance", "close"] }
     };
 
     // The option and slide number live in the address bar (for example #b-3),
@@ -381,7 +390,7 @@
     // ---- Overview ----
     // Short human names for each slide id, used only in the overview table.
     var NAMES = { "title": "Title, with the event card", "about": "About me: vertical timeline", "about-h": "About me: timeline", "map": "aisafety.com/map",
-      "incident": "Incidents: who found them", "big-deal": "What's the big deal?", "evaluators": "Who checks? Too few evaluators",
+      "incident": "Incidents: who found them", "slop": "Greenblatt: slop-vestigation post", "big-deal": "What's the big deal?", "evaluators": "Who checks? Too few evaluators",
       "two-problems": "Two problems: investigation and testing", "what-to-do": "What could I do about it?",
       "proxy": "Lesson 1: the proxy", "control-tower": "Lesson 2: Control Tower", "assurance": "Lesson 3: tools for evaluators", "close": "Join us" };
 
